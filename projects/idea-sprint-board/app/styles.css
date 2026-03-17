@@ -1,0 +1,338 @@
+:root {
+  --bg: #04070f;
+  --panel: #111b37;
+  --panel-strong: #0f172a;
+  --border: rgba(255, 255, 255, 0.08);
+  --text: #edf2ff;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --shadow: 0 25px 45px rgba(5, 6, 20, 0.65);
+  --radius: 1.25rem;
+  --radius-tight: 0.75rem;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: inherit;
+  background: radial-gradient(circle at 20% -10%, rgba(56, 189, 248, 0.35), transparent 40%),
+    radial-gradient(circle at 80% 0%, rgba(165, 180, 252, 0.2), transparent 45%),
+    var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 1.5rem 1rem 3rem;
+}
+
+.app-shell {
+  width: min(1120px, 100%);
+  display: grid;
+  gap: 1.5rem;
+}
+
+.site-header,
+.board-summary,
+.idea-form-section,
+.filters,
+.idea-board {
+  background: rgba(17, 27, 55, 0.88);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+}
+
+.site-header h1,
+.idea-form-section h2,
+.filters h2,
+.board-header h2 {
+  margin: 0;
+}
+
+.meta-label,
+.metric-label,
+.lead,
+.board-header p,
+.empty-state,
+.idea-card p,
+.idea-form label,
+.filter-group label {
+  color: var(--muted);
+}
+
+.meta-label {
+  margin: 0 0 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.site-header h1 {
+  font-size: clamp(2.2rem, 5vw, 4.2rem);
+  line-height: 0.95;
+}
+
+.lead {
+  max-width: 52rem;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.board-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.9rem;
+}
+
+.metric {
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-tight);
+  padding: 1rem;
+}
+
+.metric-label {
+  margin: 0 0 0.35rem;
+  font-size: 0.85rem;
+}
+
+.metric-value {
+  margin: 0;
+  font-size: 1.85rem;
+  font-weight: 700;
+}
+
+.idea-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.idea-form label,
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.92rem;
+}
+
+.idea-form input,
+.idea-form textarea,
+.idea-form select,
+.filters select {
+  width: 100%;
+  border-radius: var(--radius-tight);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(15, 23, 42, 0.6);
+  padding: 0.8rem 0.95rem;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.idea-form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.idea-form button {
+  margin-top: 0.25rem;
+  border: none;
+  border-radius: var(--radius-tight);
+  background: linear-gradient(120deg, #38bdf8, #2563eb);
+  color: #fff;
+  font-weight: 700;
+  padding: 0.85rem 1rem;
+  cursor: pointer;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+  box-shadow: 0 15px 25px rgba(56, 189, 248, 0.25);
+}
+
+.idea-form button:focus-visible,
+.idea-form button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 25px 40px rgba(56, 189, 248, 0.35);
+}
+
+.filters {
+  display: grid;
+  gap: 1rem;
+}
+
+.filters h2 {
+  font-size: 1.25rem;
+}
+
+.filters .filter-group {
+  min-width: 0;
+}
+
+.idea-board {
+  display: grid;
+  gap: 1rem;
+}
+
+.board-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem;
+}
+
+.board-header p {
+  margin: 0;
+}
+
+.idea-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.idea-card {
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.72));
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 35px rgba(3, 7, 18, 0.75);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.idea-card header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 0.75rem;
+}
+
+.idea-card h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.idea-card p {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.badge-row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.priority-badge,
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.priority-badge[data-priority="High"],
+.priority-badge--high {
+  background: rgba(248, 113, 113, 0.15);
+  color: #fecaca;
+}
+
+.priority-badge[data-priority="Medium"],
+.priority-badge--medium {
+  background: rgba(251, 191, 36, 0.14);
+  color: #fde68a;
+}
+
+.priority-badge[data-priority="Low"],
+.priority-badge--low {
+  background: rgba(34, 197, 94, 0.15);
+  color: #bbf7d0;
+}
+
+.status-badge[data-status="Planned"],
+.status-badge--planned {
+  background: rgba(59, 130, 246, 0.12);
+  color: #93c5fd;
+}
+
+.status-badge[data-status="Active"],
+.status-badge--active {
+  background: rgba(14, 165, 233, 0.15);
+  color: #bae6fd;
+}
+
+.status-badge[data-status="Done"],
+.status-badge--done {
+  background: rgba(16, 185, 129, 0.16);
+  color: #a7f3d0;
+}
+
+#empty-state {
+  text-align: center;
+  padding: 2rem 1rem;
+  border: 1px dashed rgba(148, 163, 184, 0.6);
+  border-radius: var(--radius-tight);
+  background: rgba(148, 163, 184, 0.08);
+  color: var(--muted);
+}
+
+@media (min-width: 960px) {
+  body {
+    padding-top: 2.25rem;
+  }
+
+  .app-shell {
+    grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+    grid-template-areas:
+      "header header"
+      "summary summary"
+      "form filters"
+      "form board";
+  }
+
+  .site-header {
+    grid-area: header;
+  }
+
+  .board-summary {
+    grid-area: summary;
+  }
+
+  .idea-form-section {
+    grid-area: form;
+  }
+
+  .filters {
+    grid-area: filters;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+  }
+
+  .filters h2 {
+    grid-column: 1 / -1;
+  }
+
+  .idea-board {
+    grid-area: board;
+  }
+}
+
+@media (max-width: 620px) {
+  .site-header,
+  .board-summary,
+  .idea-form-section,
+  .filters,
+  .idea-board {
+    padding: 1.2rem;
+  }
+}

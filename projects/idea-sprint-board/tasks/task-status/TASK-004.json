@@ -1,0 +1,31 @@
+{
+  "task_id": "TASK-004",
+  "title": "Document and verify the sample app",
+  "source_prd_id": "PRD-BASE-001",
+  "requirement_refs": ["FR-001", "FR-003", "FR-005"],
+  "dependencies": ["TASK-001", "TASK-002", "TASK-003"],
+  "status": "done",
+  "priority": 4,
+  "agent_id": "AGENT-004",
+  "assignment_id": "ASN-004",
+  "session_id": "SESSION-2026-03-17-004",
+  "created_at": "2026-03-17T09:00:00Z",
+  "updated_at": "2026-03-17T10:35:00Z",
+  "progress_notes": [
+    "Task created from TM-001.",
+    "Assigned to AGENT-004 for documentation and QA notes.",
+    "Documented run steps and PRD-aligned QA checklist in README.md.",
+    "README was aligned to the verified localStorage key and counter behavior during integration."
+  ],
+  "artifacts_changed": [
+    "projects/idea-sprint-board/app/README.md"
+  ],
+  "blocked_by": [],
+  "next_steps": [],
+  "handoff_summary": "README reflects the final verified behavior of the sample app.",
+  "done_criteria": [
+    "README explains how to run the sample app.",
+    "README includes a manual QA checklist.",
+    "Checklist covers create, filter, and persistence flows."
+  ]
+}

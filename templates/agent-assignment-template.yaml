@@ -13,5 +13,6 @@ handoff_summary: ""
 constraints:
   - Keep task scope limited to the referenced requirement IDs.
   - Update task status before ending the session.
+  - If you do not own the interface contract, consume it instead of redefining it.
 artifacts_expected:
   - path/to/file

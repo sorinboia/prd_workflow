@@ -79,11 +79,21 @@ Output:
 - updated assignment state
 - optional session note
 
-### Stage 5: Review and merge
+### Stage 5: Integrate and review
+
+Parallel task completion is not the same as system completion. Before declaring a manifest complete, run an integration pass that checks whether each task consumed the agreed interfaces instead of recreating them in parallel.
+
+Output:
+
+- integrated artifacts
+- updated task status if coordination fixes were needed
+- explicit verification result
+
+### Stage 6: Review and merge
 
 When a task is complete, review it and mark the status accordingly. Do not treat implementation as complete until state files reflect that.
 
-### Stage 6: Accept change PRDs
+### Stage 7: Accept change PRDs
 
 Later PRDs do not replace the baseline. They create delta scope.
 
@@ -137,7 +147,22 @@ That means every task status must answer:
 - what is blocked
 - where to resume
 
-### Rule D: Change PRDs Are First-Class
+### Rule D: Interface Contracts Need Ownership Boundaries
+
+Stable IDs alone are not enough for parallel UI work. The manifest should also say which layer owns the DOM structure, which layer owns presentation, and which layer is only allowed to bind behavior to existing elements.
+
+Bad contract:
+
+- HTML task owns `index.html`
+- JS task uses the same IDs
+
+Better contract:
+
+- HTML task owns DOM structure and required IDs
+- CSS task styles that structure
+- JS task must not replace the structure and may only bind behavior to the existing contract
+
+### Rule E: Change PRDs Are First-Class
 
 Do not collapse new requirements into the original base PRD. Preserve history by keeping change PRDs separate and linked.
 
@@ -187,6 +212,7 @@ The framework is complete enough to start once these are true:
 2. Templates are stable.
 3. One sample project has been run through the workflow.
 4. The task decomposition rules are clear enough that separate agents produce similar outputs.
+5. The manifest template includes interface ownership rules for parallel tasks.
 
 Automation should come after that:
 

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Idea Sprint Board</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="site-header">
+        <p class="meta-label">Idea Sprint Board</p>
+        <h1>Capture, prioritize, and review product sparks</h1>
+        <p class="lead">
+          Add concepts, watch them persist, and filter instantly as you plan the next sprint.
+        </p>
+      </header>
+
+      <section class="board-summary" aria-label="idea summary">
+        <article class="metric">
+          <p class="metric-label">Total ideas</p>
+          <p id="total-count" class="metric-value">0</p>
+        </article>
+        <article class="metric">
+          <p class="metric-label">Planned</p>
+          <p id="planned-count" class="metric-value">0</p>
+        </article>
+        <article class="metric">
+          <p class="metric-label">Active</p>
+          <p id="active-count" class="metric-value">0</p>
+        </article>
+        <article class="metric">
+          <p class="metric-label">Done</p>
+          <p id="done-count" class="metric-value">0</p>
+        </article>
+      </section>
+
+      <section class="idea-form-section" aria-labelledby="capture-idea">
+        <h2 id="capture-idea">Capture a new idea</h2>
+        <form id="idea-form" class="idea-form">
+          <label for="idea-title">Title</label>
+          <input type="text" id="idea-title" name="title" placeholder="What are you building?" required />
+
+          <label for="idea-summary">Summary</label>
+          <textarea id="idea-summary" name="summary" rows="3" placeholder="Describe why it matters" required></textarea>
+
+          <label for="idea-priority">Priority</label>
+          <select id="idea-priority" name="priority" required>
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+          </select>
+
+          <label for="idea-status">Status</label>
+          <select id="idea-status" name="status" required>
+            <option value="planned">Planned</option>
+            <option value="active">Active</option>
+            <option value="done">Done</option>
+          </select>
+
+          <button type="submit">Add idea</button>
+        </form>
+      </section>
+
+      <section class="filters" aria-label="filters">
+        <h2>Filter the board</h2>
+        <div class="filter-group">
+          <label for="filter-status">Status</label>
+          <select id="filter-status">
+            <option value="">All statuses</option>
+            <option value="planned">Planned</option>
+            <option value="active">Active</option>
+            <option value="done">Done</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="filter-priority">Priority</label>
+          <select id="filter-priority">
+            <option value="">All priorities</option>
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="idea-board" aria-label="idea board">
+        <header class="board-header">
+          <h2>Idea board</h2>
+          <p>Cards update as you add ideas or change filters.</p>
+        </header>
+        <div id="idea-list" class="idea-list" aria-live="polite"></div>
+        <p id="empty-state" class="empty-state">No ideas yet. Add one to get started.</p>
+      </section>
+    </div>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "task_id": "TASK-201",
+  "title": "Extend backend item shape for priority and tags",
+  "source_prd_id": "CPRD-001",
+  "requirement_refs": ["CFR-001"],
+  "dependencies": ["TASK-001"],
+  "status": "done",
+  "priority": 1,
+  "agent_id": "AGENT-201",
+  "assignment_id": "ASN-201",
+  "session_id": "SESSION-2026-03-17-201",
+  "created_at": "2026-03-17T11:00:00Z",
+  "updated_at": "2026-03-17T12:40:00Z",
+  "progress_notes": [
+    "Change backend task created from TM-002.",
+    "Assigned to AGENT-201 for implementation.",
+    "Extended the backend to normalize priority and tags and updated seed data.",
+    "Backend change accepted as the contract source for priority and tags.",
+    "Verified that legacy items are normalized with default priority and empty tags."
+  ],
+  "artifacts_changed": [
+    "projects/roadmap-lab/app/server.js",
+    "projects/roadmap-lab/app/data/items.json"
+  ],
+  "blocked_by": [],
+  "next_steps": [],
+  "handoff_summary": "Extended API contract is ready for frontend consumption.",
+  "done_criteria": [
+    "Existing stored items remain readable.",
+    "New items persist priority and tags."
+  ]
+}

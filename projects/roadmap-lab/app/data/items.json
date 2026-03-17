@@ -1,0 +1,32 @@
+[
+  {
+    "id": "7e041450-ffac-4720-af0e-b00b473020ab",
+    "title": "Baseline API",
+    "summary": "Verify baseline persistence",
+    "status": "active",
+    "priority": "medium",
+    "tags": [],
+    "createdAt": "2026-03-17T11:13:05.987Z"
+  },
+  {
+    "id": "fa5318f5-89ed-46a4-a870-2fb387fe0ae6",
+    "title": "Browser baseline",
+    "summary": "Verify full baseline flow",
+    "status": "planned",
+    "priority": "medium",
+    "tags": [],
+    "createdAt": "2026-03-17T11:14:17.618Z"
+  },
+  {
+    "id": "2e9285c9-0604-42f9-8e06-a76abc3dfc79",
+    "title": "Change PRD item",
+    "summary": "Verify priority and tags flow",
+    "status": "done",
+    "priority": "high",
+    "tags": [
+      "alpha",
+      "beta"
+    ],
+    "createdAt": "2026-03-17T11:25:00.331Z"
+  }
+]

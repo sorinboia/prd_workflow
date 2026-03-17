@@ -16,3 +16,6 @@ constraints:
   - If you do not own the interface contract, consume it instead of redefining it.
 artifacts_expected:
   - path/to/file
+
+# If a blocked task resumes in a later session, create a new assignment file
+# instead of overwriting the old one. Example: ASN-001B.

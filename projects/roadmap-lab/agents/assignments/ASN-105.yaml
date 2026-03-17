@@ -1,0 +1,18 @@
+assignment_id: ASN-105
+task_id: TASK-005
+agent_id: AGENT-105
+agent_role: reviewer
+status: completed
+started_at: 2026-03-17T11:00:00Z
+updated_at: 2026-03-17T12:30:00Z
+session_id: SESSION-2026-03-17-105
+source_prd_id: PRD-BASE-001
+requires_handoff: false
+handoff_to: ""
+handoff_summary: Baseline README updated to match the verified app.
+constraints:
+  - Only edit the app README for TASK-005.
+  - Update the task status before ending the session.
+  - Document the baseline app as implemented, not as imagined.
+artifacts_expected:
+  - projects/roadmap-lab/app/README.md

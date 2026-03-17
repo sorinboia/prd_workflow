@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Roadmap Lab</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <p class="eyebrow">Roadmap Lab</p>
+        <h1>Plan the next steps</h1>
+        <p class="lead">
+          Capture roadmap items, assign a status, and stay on top of what matters
+          right now.
+        </p>
+      </header>
+
+      <section class="summary">
+        <div class="counters" aria-label="Roadmap counts">
+          <div class="counter">
+            <p class="counter-label">Total</p>
+            <p class="counter-value" id="count-total">0</p>
+          </div>
+          <div class="counter">
+            <p class="counter-label">Planned</p>
+            <p class="counter-value" id="count-planned">0</p>
+          </div>
+          <div class="counter">
+            <p class="counter-label">Active</p>
+            <p class="counter-value" id="count-active">0</p>
+          </div>
+          <div class="counter">
+            <p class="counter-label">Done</p>
+            <p class="counter-value" id="count-done">0</p>
+          </div>
+        </div>
+        <div class="filter">
+          <p class="filter-title">Filter roadmap</p>
+          <p class="hint">Limit the list by status, priority, or tag text.</p>
+          <div class="filter-grid">
+            <div class="filter-control">
+              <label for="filter-status">Filter by status</label>
+              <select id="filter-status">
+                <option value="all">All</option>
+                <option value="planned">Planned</option>
+                <option value="active">Active</option>
+                <option value="done">Done</option>
+              </select>
+            </div>
+            <div class="filter-control">
+              <label for="filter-priority">Filter by priority</label>
+              <select id="filter-priority">
+                <option value="all">All</option>
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+              </select>
+            </div>
+            <div class="filter-control">
+              <label for="filter-tag">Filter by tag</label>
+              <input id="filter-tag" type="text" placeholder="Search tags" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="form-card">
+        <h2>Add a roadmap item</h2>
+        <form id="item-form">
+          <label for="item-title">Title</label>
+          <input id="item-title" name="title" type="text" required />
+
+          <label for="item-summary">Summary</label>
+          <textarea
+            id="item-summary"
+            name="summary"
+            rows="3"
+            required
+          ></textarea>
+
+          <label for="item-status">Status</label>
+          <select id="item-status" name="status" required>
+            <option value="planned">Planned</option>
+            <option value="active">Active</option>
+            <option value="done">Done</option>
+          </select>
+
+          <label for="item-priority">
+            Priority
+            <span class="hint">Optional</span>
+          </label>
+          <select id="item-priority" name="priority">
+            <option value="high">High</option>
+            <option value="medium" selected>Medium</option>
+            <option value="low">Low</option>
+          </select>
+
+          <label for="item-tags">
+            Tags
+            <span class="hint">Comma-separated</span>
+          </label>
+          <input
+            id="item-tags"
+            name="tags"
+            type="text"
+            placeholder="e.g. onboarding, ai"
+          />
+
+          <button type="submit">Add item</button>
+        </form>
+      </section>
+
+      <section class="list-card">
+        <div class="list-header">
+          <div>
+            <h2>Roadmap items</h2>
+            <p class="hint">Items show title, summary, and status badges.</p>
+          </div>
+          <p id="empty-state">No roadmap items yet.</p>
+        </div>
+        <ul id="item-list" class="item-list" aria-live="polite"></ul>
+      </section>
+    </div>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>

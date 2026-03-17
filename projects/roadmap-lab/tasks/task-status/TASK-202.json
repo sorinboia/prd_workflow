@@ -1,0 +1,33 @@
+{
+  "task_id": "TASK-202",
+  "title": "Extend the frontend shell for priority and tags",
+  "source_prd_id": "CPRD-001",
+  "requirement_refs": ["CFR-002", "CFR-003"],
+  "dependencies": ["TASK-002"],
+  "status": "done",
+  "priority": 2,
+  "agent_id": "AGENT-202",
+  "assignment_id": "ASN-202",
+  "session_id": "SESSION-2026-03-17-202",
+  "created_at": "2026-03-17T11:00:00Z",
+  "updated_at": "2026-03-17T12:40:00Z",
+  "progress_notes": [
+    "Change frontend-shell task created from TM-002.",
+    "Assigned to AGENT-202 for implementation.",
+    "Added priority and tag controls to the item form and filter section.",
+    "Extended DOM contract accepted as the source for priority and tag inputs.",
+    "Verified in the live app that the new controls render and are available to the behavior layer."
+  ],
+  "artifacts_changed": [
+    "projects/roadmap-lab/app/public/index.html",
+    "projects/roadmap-lab/app/public/styles.css"
+  ],
+  "blocked_by": [],
+  "next_steps": [],
+  "handoff_summary": "Extended DOM contract is ready for behavior wiring.",
+  "done_criteria": [
+    "The form includes priority and tags inputs.",
+    "The filter area includes priority and tag controls.",
+    "The layout still works on mobile and desktop."
+  ]
+}

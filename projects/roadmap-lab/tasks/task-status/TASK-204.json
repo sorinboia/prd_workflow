@@ -1,0 +1,28 @@
+{
+  "task_id": "TASK-204",
+  "title": "Update docs and verification for the change PRD",
+  "source_prd_id": "CPRD-001",
+  "requirement_refs": ["CFR-001", "CFR-002", "CFR-003"],
+  "dependencies": ["TASK-201", "TASK-202", "TASK-203"],
+  "status": "done",
+  "priority": 4,
+  "agent_id": "AGENT-204",
+  "assignment_id": "ASN-204",
+  "session_id": "session-204-20260317T112026Z",
+  "created_at": "2026-03-17T11:00:00Z",
+  "updated_at": "2026-03-17T12:55:00Z",
+  "progress_notes": [
+    "Change documentation task created from TM-002.",
+    "Documented priority/tag verification steps and final behavior for CPRD-001.",
+    "Documentation was confirmed against the verified live app behavior."
+  ],
+  "artifacts_changed": [
+    "projects/roadmap-lab/app/README.md"
+  ],
+  "blocked_by": [],
+  "next_steps": [],
+  "handoff_summary": "Change-PRD documentation matches the verified live behavior.",
+  "done_criteria": [
+    "README includes change-PRD verification steps for priority and tags."
+  ]
+}

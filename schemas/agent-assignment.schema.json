@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Agent Assignment",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "assignment_id",
+    "task_id",
+    "agent_id",
+    "agent_role",
+    "status",
+    "started_at",
+    "updated_at",
+    "session_id",
+    "source_prd_id",
+    "requires_handoff",
+    "handoff_to",
+    "handoff_summary",
+    "constraints",
+    "artifacts_expected"
+  ],
+  "properties": {
+    "assignment_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task_id": {
+      "type": "string",
+      "pattern": "^TASK-[0-9]{3,}[A-Z]?$"
+    },
+    "agent_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "agent_role": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "unassigned",
+        "assigned",
+        "active",
+        "handoff_needed",
+        "completed",
+        "abandoned"
+      ]
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "session_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_prd_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "requires_handoff": {
+      "type": "boolean"
+    },
+    "handoff_to": {
+      "type": "string"
+    },
+    "handoff_summary": {
+      "type": "string"
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "artifacts_expected": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

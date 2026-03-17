@@ -36,6 +36,30 @@ Example:
 
 When that boundary is missing, integration risk is high even if every agent stayed inside its file.
 
+## Verification Discipline
+
+Do not run state-mutating verification steps in parallel with dependent reads.
+
+Examples:
+
+- Do not run `POST` and dependent `GET` checks in parallel and treat the result as authoritative.
+- Do not read final UI state immediately after reload if the page still needs to fetch data.
+
+Verification for mutable flows should be ordered and should wait for the relevant lifecycle step to settle.
+
+## State Validation
+
+After a worker updates machine-readable state, validate the result before sign-off if a schema exists.
+
+Minimum checks:
+
+- file parses successfully
+- required fields still exist
+- timestamps do not move backwards across handoffs
+- assignment transitions are coherent
+
+If a handoff resumes later work, prefer a new assignment record for the resumed session rather than silently overwriting the previous assignment.
+
 ## Required Behavior For Task Work
 
 When an agent starts a task, it must:

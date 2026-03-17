@@ -1,0 +1,18 @@
+assignment_id: ASN-104
+task_id: TASK-004
+agent_id: AGENT-104
+agent_role: frontend
+status: completed
+started_at: 2026-03-17T11:00:00Z
+updated_at: 2026-03-17T12:30:00Z
+session_id: SESSION-2026-03-17-104
+source_prd_id: PRD-BASE-001
+requires_handoff: false
+handoff_to: ""
+handoff_summary: Baseline behavior verified after consuming the owned DOM contract.
+constraints:
+  - Only edit the frontend behavior file for TASK-004.
+  - Update the task status before ending the session.
+  - Consume both the API contract from TASK-001 and the DOM contract from TASK-002.
+artifacts_expected:
+  - projects/roadmap-lab/app/public/app.js

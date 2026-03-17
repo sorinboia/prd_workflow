@@ -1,0 +1,17 @@
+assignment_id: ASN-001
+task_id: TASK-001
+agent_id: AGENT-001
+agent_role: backend
+status: assigned
+started_at: 2026-03-17T00:00:00Z
+updated_at: 2026-03-17T00:00:00Z
+session_id: SESSION-2026-03-17-001
+source_prd_id: PRD-BASE-001
+requires_handoff: false
+handoff_to: ""
+handoff_summary: ""
+constraints:
+  - Keep task scope limited to the referenced requirement IDs.
+  - Update task status before ending the session.
+artifacts_expected:
+  - path/to/file

@@ -1,0 +1,196 @@
+# Workflow Specification
+
+## 1. Objective
+
+Create a repeatable system where product intent begins as a PRD, is decomposed into small executable tasks, and is carried out by agents that can pause and resume across sessions without losing state.
+
+## 2. Concepts
+
+### Base PRD
+
+The initial definition of the project. This is the baseline source of scope.
+
+### Change PRD
+
+A later requirement set that modifies or extends the baseline. Change PRDs should be additive and traceable.
+
+### Task Manifest
+
+A PRD-to-task decomposition document. It is the planning layer between requirements and execution.
+
+### Task Status
+
+A machine-readable file for one task. It is the authoritative source for resumability.
+
+### Agent Assignment
+
+A machine-readable record of which agent owns a task, which session last touched it, and whether handoff is required.
+
+## 3. Why Separate These Layers
+
+If you combine intent, execution, and history into one file, the system stops being reliable:
+
+- PRDs become polluted with temporary implementation detail.
+- Agents cannot resume cleanly.
+- Change requests become hard to audit.
+- Parallel work creates ambiguity.
+
+The framework should enforce these distinctions:
+
+- PRD answers: what should exist
+- task manifest answers: what needs to be done
+- task status answers: what has happened so far
+- agent assignment answers: who owns the next move
+
+## 4. Lifecycle
+
+### Stage 1: Define baseline
+
+Write a base PRD with stable requirement IDs.
+
+Output:
+
+- one base PRD file
+
+### Stage 2: Decompose baseline
+
+Translate the base PRD into implementation-sized tasks. Each task should be small enough for one agent to complete or meaningfully advance in one focused session.
+
+Output:
+
+- one task manifest linked to the base PRD
+- one task status file per task
+
+### Stage 3: Assign execution
+
+Create an agent assignment record for each active task.
+
+Output:
+
+- one assignment file per active task
+
+### Stage 4: Execute and persist
+
+Agents work task by task and must update durable state before ending the session.
+
+Output:
+
+- updated task status
+- updated assignment state
+- optional session note
+
+### Stage 5: Review and merge
+
+When a task is complete, review it and mark the status accordingly. Do not treat implementation as complete until state files reflect that.
+
+### Stage 6: Accept change PRDs
+
+Later PRDs do not replace the baseline. They create delta scope.
+
+Output:
+
+- new change PRD
+- new task manifest for that change PRD
+- updated project state if accepted
+
+## 5. Design Rules
+
+### Rule A: Stable IDs
+
+All key records need durable identifiers:
+
+- PRDs: `PRD-BASE-001`, `CPRD-001`
+- tasks: `TASK-001`
+- agents: `AGENT-001`
+- sessions: `SESSION-2026-03-17-001`
+
+### Rule B: Small Tasks
+
+Tasks should target one clear deliverable:
+
+- implement one endpoint
+- add one schema change
+- build one screen
+- write one validation flow
+
+Bad task example:
+
+- "Build the whole authentication system"
+
+Better task split:
+
+- add user table
+- add session table
+- create login API
+- create login form
+- add logout flow
+
+### Rule C: Resumability Over Elegance
+
+If an agent stops mid-task, another agent should be able to continue from files alone.
+
+That means every task status must answer:
+
+- what was attempted
+- what changed
+- what remains
+- what is blocked
+- where to resume
+
+### Rule D: Change PRDs Are First-Class
+
+Do not collapse new requirements into the original base PRD. Preserve history by keeping change PRDs separate and linked.
+
+## 6. Minimal Data Model
+
+Each task should track at least:
+
+- task ID
+- title
+- source PRD
+- requirement references
+- dependencies
+- owner agent
+- current status
+- latest session
+- files touched
+- blocker list
+- next steps
+
+Each assignment should track at least:
+
+- assignment ID
+- task ID
+- agent ID
+- status
+- started at
+- last updated at
+- handoff summary
+
+## 7. Merge Strategy For New PRDs
+
+Use this model:
+
+1. Base PRD remains unchanged.
+2. New change PRD is added.
+3. Change PRD gets its own task manifest.
+4. Completed changes are reflected in `project-state.json`.
+5. If needed, create a merged summary document for humans, but preserve the original source PRDs.
+
+This gives you traceability without rewriting history.
+
+## 8. Recommended Next Milestones
+
+The framework is complete enough to start once these are true:
+
+1. The repository layout exists.
+2. Templates are stable.
+3. One sample project has been run through the workflow.
+4. The task decomposition rules are clear enough that separate agents produce similar outputs.
+
+Automation should come after that:
+
+1. PRD-to-task generation
+2. task validation against schema
+3. agent status update helpers
+4. merged project summary generation

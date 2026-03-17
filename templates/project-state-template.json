@@ -1,0 +1,18 @@
+{
+  "project_id": "PROJECT-001",
+  "name": "Replace with project name",
+  "base_prd_id": "PRD-BASE-001",
+  "accepted_change_prds": [],
+  "active_manifests": [],
+  "task_summary": {
+    "todo": 0,
+    "ready": 0,
+    "in_progress": 0,
+    "blocked": 0,
+    "review": 0,
+    "done": 0,
+    "cancelled": 0
+  },
+  "updated_at": "2026-03-17T00:00:00Z",
+  "notes": []
+}

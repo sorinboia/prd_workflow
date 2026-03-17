@@ -1,0 +1,22 @@
+{
+  "task_id": "TASK-001",
+  "title": "Replace with task title",
+  "source_prd_id": "PRD-BASE-001",
+  "requirement_refs": ["FR-001"],
+  "dependencies": [],
+  "status": "todo",
+  "priority": 1,
+  "agent_id": "",
+  "assignment_id": "",
+  "session_id": "",
+  "created_at": "2026-03-17T00:00:00Z",
+  "updated_at": "2026-03-17T00:00:00Z",
+  "progress_notes": [],
+  "artifacts_changed": [],
+  "blocked_by": [],
+  "next_steps": [],
+  "handoff_summary": "",
+  "done_criteria": [
+    "Replace with criterion"
+  ]
+}

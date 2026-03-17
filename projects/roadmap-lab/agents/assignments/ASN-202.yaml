@@ -1,0 +1,19 @@
+assignment_id: ASN-202
+task_id: TASK-202
+agent_id: AGENT-202
+agent_role: frontend
+status: completed
+started_at: 2026-03-17T11:00:00Z
+updated_at: 2026-03-17T12:40:00Z
+session_id: SESSION-2026-03-17-202
+source_prd_id: CPRD-001
+requires_handoff: false
+handoff_to: ""
+handoff_summary: Extended DOM contract completed and handed off to frontend behavior.
+constraints:
+  - Only edit the HTML and CSS files for TASK-202.
+  - Update the task status before ending the session.
+  - Own the extended DOM controls and their presentation.
+artifacts_expected:
+  - projects/roadmap-lab/app/public/index.html
+  - projects/roadmap-lab/app/public/styles.css

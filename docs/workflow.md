@@ -89,6 +89,12 @@ Output:
 - updated task status if coordination fixes were needed
 - explicit verification result
 
+Verification should also be lifecycle-aware:
+
+- sequence state-mutating checks instead of parallelizing them
+- wait for async UI reload/fetch cycles before reading final state
+- inspect persisted artifacts directly when the check depends on them
+
 ### Stage 6: Review and merge
 
 When a task is complete, review it and mark the status accordingly. Do not treat implementation as complete until state files reflect that.
@@ -162,7 +168,15 @@ Better contract:
 - CSS task styles that structure
 - JS task must not replace the structure and may only bind behavior to the existing contract
 
-### Rule E: Change PRDs Are First-Class
+### Rule E: Handoffs Should Create New Assignment Records
+
+If a task is blocked and later resumed, preserve the blocked session as its own assignment record and create a new assignment for the resumed session. That keeps ownership and timestamps auditable across sessions.
+
+### Rule F: State Files Need Validation, Not Trust
+
+Machine-readable state files are critical enough that they should be validated after worker completion. A worker can finish the intended code task and still leave behind malformed JSON, stale notes, or inconsistent timestamps.
+
+### Rule G: Change PRDs Are First-Class
 
 Do not collapse new requirements into the original base PRD. Preserve history by keeping change PRDs separate and linked.
 
@@ -213,6 +227,7 @@ The framework is complete enough to start once these are true:
 3. One sample project has been run through the workflow.
 4. The task decomposition rules are clear enough that separate agents produce similar outputs.
 5. The manifest template includes interface ownership rules for parallel tasks.
+6. The workflow includes validation of task and assignment state after worker completion.
 
 Automation should come after that:
 
@@ -220,3 +235,4 @@ Automation should come after that:
 2. task validation against schema
 3. agent status update helpers
 4. merged project summary generation
+5. ordered verification helpers for mutable workflows

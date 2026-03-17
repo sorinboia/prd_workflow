@@ -1,0 +1,30 @@
+{
+  "task_id": "TASK-005",
+  "title": "Document and verify the baseline app",
+  "source_prd_id": "PRD-BASE-001",
+  "requirement_refs": ["FR-001", "FR-002", "FR-003", "FR-005"],
+  "dependencies": ["TASK-001", "TASK-002", "TASK-003", "TASK-004"],
+  "status": "done",
+  "priority": 5,
+  "agent_id": "AGENT-105",
+  "assignment_id": "ASN-105",
+  "session_id": "SESSION-2026-03-17-105",
+  "created_at": "2026-03-17T11:00:00Z",
+  "updated_at": "2026-03-17T12:30:00Z",
+  "progress_notes": [
+    "Baseline documentation task created from TM-001.",
+    "Assigned to AGENT-105 for documentation.",
+    "Initial documentation was written against stale scaffold assumptions and did not match the integrated baseline.",
+    "Integration updated the README to match the real baseline app and its run steps."
+  ],
+  "artifacts_changed": [
+    "projects/roadmap-lab/app/README.md"
+  ],
+  "blocked_by": [],
+  "next_steps": [],
+  "handoff_summary": "README reflects the verified baseline app and run steps.",
+  "done_criteria": [
+    "The README explains how to run the server and manually test the app.",
+    "The QA checklist covers create, filter, reload, and API persistence."
+  ]
+}

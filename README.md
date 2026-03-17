@@ -25,6 +25,8 @@ This separation matters. The PRD is the source of intent. Tasks are the source o
 
 One practical lesson from the sample run: when tasks are parallel, the task manifest must define interface ownership, not only file ownership. Otherwise two agents can both satisfy their prompts and still produce incompatible results.
 
+Another lesson from the second run: verification needs ordering and state validation. If a check mutates state, do not parallelize it with dependent reads, and validate state artifacts after workers finish before treating them as authoritative.
+
 ## Recommended Workflow
 
 1. Create a project folder under `projects/`.
@@ -66,6 +68,7 @@ docs/
 - `docs/workflow.md`: lifecycle and operating model
 - `templates/`: starter files for PRDs, task manifests, task state, and assignments
 - `schemas/task-status.schema.json`: machine-readable task state schema
+- `schemas/agent-assignment.schema.json`: machine-readable agent assignment schema
 - `AGENTS.md`: rules for agents operating inside this workflow repo
 
 ## Suggested First Real Run

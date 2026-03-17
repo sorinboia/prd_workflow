@@ -1,0 +1,19 @@
+assignment_id: ASN-201
+task_id: TASK-201
+agent_id: AGENT-201
+agent_role: backend
+status: completed
+started_at: 2026-03-17T11:00:00Z
+updated_at: 2026-03-17T12:40:00Z
+session_id: SESSION-2026-03-17-201
+source_prd_id: CPRD-001
+requires_handoff: false
+handoff_to: ""
+handoff_summary: Extended API contract completed and handed off to frontend consumers.
+constraints:
+  - Only edit the backend-owned files for TASK-201.
+  - Update the task status before ending the session.
+  - Own the API shape extension and normalization rules.
+artifacts_expected:
+  - projects/roadmap-lab/app/server.js
+  - projects/roadmap-lab/app/data/items.json

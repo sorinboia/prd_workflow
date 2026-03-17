@@ -1,0 +1,18 @@
+assignment_id: ASN-204
+task_id: TASK-204
+agent_id: AGENT-204
+agent_role: reviewer
+status: completed
+started_at: 2026-03-17T11:00:00Z
+updated_at: 2026-03-17T12:50:00Z
+session_id: session-204-20260317T112026Z
+source_prd_id: CPRD-001
+requires_handoff: false
+handoff_to: ""
+handoff_summary: Change-PRD documentation completed after behavior implementation.
+constraints:
+  - Only edit the app README for TASK-204.
+  - Update the task status before ending the session.
+  - Document the final changed behavior after verification.
+artifacts_expected:
+  - projects/roadmap-lab/app/README.md

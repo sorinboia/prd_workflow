@@ -1,0 +1,9 @@
+project_id: PROJECT-002
+name: Roadmap Lab
+slug: roadmap-lab
+base_prd_id: PRD-BASE-001
+active_manifest_ids:
+  - TM-001
+  - TM-002
+app_path: projects/roadmap-lab/app
+api_entry: projects/roadmap-lab/app/server.js

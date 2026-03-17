@@ -1,0 +1,30 @@
+{
+  "task_id": "TASK-002",
+  "title": "Build the frontend shell",
+  "source_prd_id": "PRD-BASE-001",
+  "requirement_refs": ["FR-001", "FR-004", "FR-005"],
+  "dependencies": [],
+  "status": "done",
+  "priority": 2,
+  "agent_id": "AGENT-102",
+  "assignment_id": "ASN-102",
+  "session_id": "SESSION-2026-03-17-102",
+  "created_at": "2026-03-17T11:00:00Z",
+  "updated_at": "2026-03-17T12:30:00Z",
+  "progress_notes": [
+    "Baseline frontend shell task created from TM-001.",
+    "Assigned to AGENT-102 for implementation.",
+    "Implemented the DOM contract with counters, the filter, the form, the item list, and the empty-state placeholder.",
+    "Verified during baseline integration that behavior consumed the DOM contract rather than redefining it."
+  ],
+  "artifacts_changed": [
+    "projects/roadmap-lab/app/public/index.html"
+  ],
+  "blocked_by": [],
+  "next_steps": [],
+  "handoff_summary": "Baseline DOM contract was preserved through integration and verification.",
+  "done_criteria": [
+    "The HTML includes the required form, counters, filters, item list, and empty state.",
+    "The page loads styles.css and app.js."
+  ]
+}

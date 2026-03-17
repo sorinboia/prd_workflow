@@ -1,0 +1,18 @@
+assignment_id: ASN-203
+task_id: TASK-203
+agent_id: AGENT-203
+agent_role: frontend
+status: handoff_needed
+started_at: 2026-03-17T11:00:00Z
+updated_at: 2026-03-17T12:40:00Z
+session_id: SESSION-2026-03-17-203A
+source_prd_id: CPRD-001
+requires_handoff: true
+handoff_to: "ASN-203B"
+handoff_summary: "Blocked assessment completed. Resume TASK-203 now that TASK-201 and TASK-202 provide the required API and DOM contracts."
+constraints:
+  - Only edit the frontend behavior file for TASK-203.
+  - Update the task status before ending the session.
+  - Consume the extended API and DOM contracts without redefining them.
+artifacts_expected:
+  - projects/roadmap-lab/app/public/app.js

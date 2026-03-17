@@ -1,0 +1,17 @@
+assignment_id: ASN-002
+task_id: TASK-002
+agent_id: AGENT-002
+agent_role: frontend
+status: completed
+started_at: 2026-03-17T09:00:00Z
+updated_at: 2026-03-17T10:35:00Z
+session_id: SESSION-2026-03-17-002
+source_prd_id: PRD-BASE-001
+requires_handoff: false
+handoff_to: ""
+handoff_summary: Responsive styling accepted after selector alignment.
+constraints:
+  - Only edit projects/idea-sprint-board/app/styles.css.
+  - Assume the HTML IDs and structure described in TM-001 will exist.
+artifacts_expected:
+  - projects/idea-sprint-board/app/styles.css

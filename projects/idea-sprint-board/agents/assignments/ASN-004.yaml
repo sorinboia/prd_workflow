@@ -1,0 +1,17 @@
+assignment_id: ASN-004
+task_id: TASK-004
+agent_id: AGENT-004
+agent_role: reviewer
+status: completed
+started_at: 2026-03-17T09:00:00Z
+updated_at: 2026-03-17T10:35:00Z
+session_id: SESSION-2026-03-17-004
+source_prd_id: PRD-BASE-001
+requires_handoff: false
+handoff_to: ""
+handoff_summary: Documentation accepted after verified behavior was reflected in the checklist.
+constraints:
+  - Only edit projects/idea-sprint-board/app/README.md.
+  - Derive the QA checklist from the base PRD and TM-001.
+artifacts_expected:
+  - projects/idea-sprint-board/app/README.md

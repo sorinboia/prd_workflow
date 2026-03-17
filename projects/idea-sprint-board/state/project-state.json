@@ -1,0 +1,22 @@
+{
+  "project_id": "PROJECT-001",
+  "name": "Idea Sprint Board",
+  "base_prd_id": "PRD-BASE-001",
+  "accepted_change_prds": [],
+  "active_manifests": ["TM-001"],
+  "task_summary": {
+    "todo": 0,
+    "ready": 0,
+    "in_progress": 0,
+    "blocked": 0,
+    "review": 0,
+    "done": 4,
+    "cancelled": 0
+  },
+  "updated_at": "2026-03-17T10:35:00Z",
+  "notes": [
+    "Sample project created to test the PRD workflow end to end.",
+    "Parallel task ownership worked best when each worker owned one artifact and was allowed to update its own task-state file.",
+    "Integration exposed that interface contracts must define not only stable IDs but also DOM ownership boundaries between HTML and behavior tasks."
+  ]
+}

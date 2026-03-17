@@ -24,6 +24,18 @@ Use this order of truth:
 
 Agents must keep those artifacts separate. Do not merge execution detail into PRD files.
 
+## Interface Contracts
+
+If multiple agents work on the same feature area in parallel, the manifest must define not only stable IDs and file ownership but also interface ownership.
+
+Example:
+
+- HTML task owns DOM structure.
+- CSS task styles the existing structure.
+- JS task binds behavior to existing nodes and must not replace the owned DOM unless the manifest explicitly permits it.
+
+When that boundary is missing, integration risk is high even if every agent stayed inside its file.
+
 ## Required Behavior For Task Work
 
 When an agent starts a task, it must:
@@ -46,6 +58,8 @@ Every meaningful task session should update:
 - `artifacts_changed`
 - `next_steps`
 - `blocked_by`, if blocked
+
+If the task owner is expected to maintain its own state file, say that explicitly in the assignment constraints. Do not assume it is implied.
 
 ## Status Values
 

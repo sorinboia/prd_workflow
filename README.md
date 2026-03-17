@@ -23,6 +23,8 @@ The system treats documents as distinct layers:
 
 This separation matters. The PRD is the source of intent. Tasks are the source of execution. State files are the source of truth for resumability.
 
+One practical lesson from the sample run: when tasks are parallel, the task manifest must define interface ownership, not only file ownership. Otherwise two agents can both satisfy their prompts and still produce incompatible results.
+
 ## Recommended Workflow
 
 1. Create a project folder under `projects/`.

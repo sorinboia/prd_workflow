@@ -1,0 +1,7 @@
+project_id: PROJECT-001
+name: Idea Sprint Board
+slug: idea-sprint-board
+base_prd_id: PRD-BASE-001
+active_manifest_ids:
+  - TM-001
+app_path: projects/idea-sprint-board/app

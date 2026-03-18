@@ -1,0 +1,15 @@
+{
+  "outcome": "completed",
+  "summary": "Replace with concise session summary",
+  "progress_notes": [
+    "Replace with meaningful progress note"
+  ],
+  "artifacts_changed": [
+    "path/to/file"
+  ],
+  "next_steps": [],
+  "blocked_by": [],
+  "handoff_recommendation": "",
+  "confidence": "high",
+  "final_status": "done"
+}

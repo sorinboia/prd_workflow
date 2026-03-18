@@ -1,0 +1,437 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { execFile } from "node:child_process";
+import { mkdtemp, readFile, writeFile } from "node:fs/promises";
+import { promisify } from "node:util";
+import os from "node:os";
+import path from "node:path";
+
+const execFileAsync = promisify(execFile);
+const repoRoot = process.cwd();
+
+async function run(args, cwd) {
+  return execFileAsync("node", [path.join(repoRoot, "src/cli.js"), ...args], {
+    cwd,
+    env: process.env
+  });
+}
+
+test("init creates the workflow folder structure", async () => {
+  const tempDir = await mkdtemp(path.join(os.tmpdir(), "prd-workflow-init-"));
+  await run(["init", "--slug", "alpha-lab", "--name", "Alpha Lab", "--project-id", "PROJECT-900"], tempDir);
+
+  const projectYaml = await readFile(path.join(tempDir, "projects", "alpha-lab", "project.yaml"), "utf8");
+  const projectState = JSON.parse(
+    await readFile(path.join(tempDir, "projects", "alpha-lab", "state", "project-state.json"), "utf8")
+  );
+
+  assert.match(projectYaml, /project_id: PROJECT-900/);
+  assert.equal(projectState.name, "Alpha Lab");
+});
+
+test("manifest apply creates task state files from a proposal", async () => {
+  const tempDir = await mkdtemp(path.join(os.tmpdir(), "prd-workflow-manifest-"));
+  await run(["init", "--slug", "beta-lab", "--name", "Beta Lab", "--project-id", "PROJECT-901"], tempDir);
+
+  const proposalPath = path.join(tempDir, "proposal.json");
+  await writeFile(
+    proposalPath,
+    JSON.stringify(
+      {
+        manifest_id: "TM-101",
+        source_prd_id: "PRD-BASE-001",
+        generated_on: "2026-03-18",
+        status: "draft",
+        interface_contract: ["form id: `#item-form`"],
+        tasks: [
+          {
+            task_id: "TASK-101",
+            title: "Build shell",
+            requirement_refs: ["FR-001"],
+            dependencies: [],
+            priority: 1,
+            suggested_owner_type: "frontend",
+            owned_files: ["projects/beta-lab/app/index.html"],
+            interface_ownership: "Owns the DOM structure.",
+            definition_of_done: ["HTML shell exists"],
+            deliverables: ["projects/beta-lab/app/index.html"]
+          }
+        ]
+      },
+      null,
+      2
+    ),
+    "utf8"
+  );
+
+  await run(
+    [
+      "manifest",
+      "apply",
+      "--project",
+      "projects/beta-lab",
+      "--proposal",
+      proposalPath,
+      "--file",
+      "TM-101-base.md"
+    ],
+    tempDir
+  );
+
+  const task = JSON.parse(
+    await readFile(path.join(tempDir, "projects", "beta-lab", "tasks", "task-status", "TASK-101.json"), "utf8")
+  );
+  assert.equal(task.title, "Build shell");
+  assert.equal(task.status, "ready");
+});
+
+test("prompt render substitutes variables into a prompt template", async () => {
+  const tempDir = await mkdtemp(path.join(os.tmpdir(), "prd-workflow-prompt-"));
+  const varsPath = path.join(tempDir, "vars.json");
+  await writeFile(
+    varsPath,
+    JSON.stringify(
+      {
+        project_slug: "gamma",
+        app_path: "projects/gamma/app",
+        existing_manifest_summary: "none",
+        prd_content: "PRD body"
+      },
+      null,
+      2
+    ),
+    "utf8"
+  );
+
+  const { stdout } = await run(
+    ["prompt", "render", "--template", "manifest-from-prd/v1", "--vars", varsPath],
+    repoRoot
+  );
+
+  assert.match(stdout, /Project slug:\ngamma/);
+  assert.match(stdout, /PRD content:\nPRD body/);
+});
+
+test("prompt render supports the Codex worker prompt", async () => {
+  const tempDir = await mkdtemp(path.join(os.tmpdir(), "prd-workflow-codex-prompt-"));
+  const varsPath = path.join(tempDir, "vars.json");
+  await writeFile(
+    varsPath,
+    JSON.stringify(
+      {
+        packet_path: "/tmp/packet.json",
+        worker_result_template: '{"outcome":"completed"}'
+      },
+      null,
+      2
+    ),
+    "utf8"
+  );
+
+  const { stdout } = await run(["prompt", "render", "--template", "codex-worker/v1", "--vars", varsPath], repoRoot);
+  assert.match(stdout, /Packet path:\n\/tmp\/packet.json/);
+  assert.match(stdout, /Required output shape:/);
+});
+
+test("orchestrate bootstrap creates a pending PRD approval state", async () => {
+  const tempDir = await mkdtemp(path.join(os.tmpdir(), "prd-workflow-orch-bootstrap-"));
+  const briefPath = path.join(tempDir, "brief.md");
+  await writeFile(briefPath, "Build a lightweight planning tool.", "utf8");
+
+  await run(
+    [
+      "orchestrate",
+      "bootstrap",
+      "--slug",
+      "delta-lab",
+      "--name",
+      "Delta Lab",
+      "--project-id",
+      "PROJECT-902",
+      "--brief",
+      briefPath
+    ],
+    tempDir
+  );
+
+  const state = JSON.parse(
+    await readFile(path.join(tempDir, "projects", "delta-lab", "agents", "sessions", "orchestrator-state.json"), "utf8")
+  );
+  assert.equal(state.status, "awaiting_prd_approval");
+  assert.equal(state.pending_approval.type, "base_prd");
+});
+
+test("orchestrator approves planning artifacts, dispatches work, and applies worker results", async () => {
+  const tempDir = await mkdtemp(path.join(os.tmpdir(), "prd-workflow-orch-run-"));
+  const briefPath = path.join(tempDir, "brief.md");
+  await writeFile(briefPath, "Build a simple workflow tracker.", "utf8");
+
+  await run(
+    [
+      "orchestrate",
+      "bootstrap",
+      "--slug",
+      "epsilon-lab",
+      "--name",
+      "Epsilon Lab",
+      "--project-id",
+      "PROJECT-903",
+      "--brief",
+      briefPath
+    ],
+    tempDir
+  );
+
+  const projectDir = path.join(tempDir, "projects", "epsilon-lab");
+  const prdPath = path.join(projectDir, "prds", "base", "PRD-BASE-001-epsilon-lab.md");
+  await run(["orchestrate", "approve-prd", "--project", "projects/epsilon-lab", "--prd", prdPath], tempDir);
+
+  const proposalPath = path.join(tempDir, "proposal.json");
+  await writeFile(
+    proposalPath,
+    JSON.stringify(
+      {
+        manifest_id: "TM-201",
+        source_prd_id: "PRD-BASE-001",
+        generated_on: "2026-03-18",
+        status: "draft",
+        interface_contract: ["api route: `GET /items`"],
+        tasks: [
+          {
+            task_id: "TASK-201",
+            title: "Implement API",
+            requirement_refs: ["FR-001"],
+            dependencies: [],
+            priority: 1,
+            suggested_owner_type: "backend",
+            owned_files: ["projects/epsilon-lab/app/server.js"],
+            interface_ownership: "Owns the API contract.",
+            definition_of_done: ["API responds successfully"],
+            deliverables: ["projects/epsilon-lab/app/server.js"]
+          },
+          {
+            task_id: "TASK-202",
+            title: "Review integrated behavior",
+            requirement_refs: ["FR-002"],
+            dependencies: ["TASK-201"],
+            priority: 2,
+            suggested_owner_type: "reviewer",
+            owned_files: ["projects/epsilon-lab/app/README.md"],
+            interface_ownership: "Consumes the integrated behavior.",
+            definition_of_done: ["Review notes exist"],
+            deliverables: ["projects/epsilon-lab/app/README.md"]
+          }
+        ]
+      },
+      null,
+      2
+    ),
+    "utf8"
+  );
+
+  await run(
+    [
+      "orchestrate",
+      "approve-manifest",
+      "--project",
+      "projects/epsilon-lab",
+      "--proposal",
+      proposalPath,
+      "--manifest-file",
+      "TM-201-base.md"
+    ],
+    tempDir
+  );
+
+  await run(["orchestrate", "run", "--project", "projects/epsilon-lab"], tempDir);
+
+  const stateAfterDispatch = JSON.parse(
+    await readFile(path.join(projectDir, "agents", "sessions", "orchestrator-state.json"), "utf8")
+  );
+  assert.equal(stateAfterDispatch.status, "executing");
+  assert.equal(stateAfterDispatch.active_workers.length, 1);
+
+  const firstResultPath = stateAfterDispatch.active_workers[0].result_file;
+  await writeFile(
+    firstResultPath,
+    JSON.stringify(
+      {
+        outcome: "completed",
+        summary: "API implementation completed.",
+        progress_notes: ["Implemented the initial API route."],
+        artifacts_changed: ["projects/epsilon-lab/app/server.js"],
+        next_steps: ["Run review task."],
+        blocked_by: [],
+        handoff_recommendation: "",
+        confidence: "high"
+      },
+      null,
+      2
+    ),
+    "utf8"
+  );
+
+  await run(["orchestrate", "run", "--project", "projects/epsilon-lab"], tempDir);
+
+  const task201 = JSON.parse(
+    await readFile(path.join(projectDir, "tasks", "task-status", "TASK-201.json"), "utf8")
+  );
+  const stateAfterResult = JSON.parse(
+    await readFile(path.join(projectDir, "agents", "sessions", "orchestrator-state.json"), "utf8")
+  );
+  assert.equal(task201.status, "done");
+  assert.equal(stateAfterResult.active_workers.length, 1);
+
+  const secondResultPath = stateAfterResult.active_workers[0].result_file;
+  await writeFile(
+    secondResultPath,
+    JSON.stringify(
+      {
+        outcome: "completed",
+        summary: "Review completed and ready for approval.",
+        progress_notes: ["Completed review notes."],
+        artifacts_changed: ["projects/epsilon-lab/app/README.md"],
+        next_steps: [],
+        blocked_by: [],
+        handoff_recommendation: "",
+        confidence: "high",
+        final_status: "review"
+      },
+      null,
+      2
+    ),
+    "utf8"
+  );
+
+  await run(["orchestrate", "run", "--project", "projects/epsilon-lab"], tempDir);
+
+  const task202 = JSON.parse(
+    await readFile(path.join(projectDir, "tasks", "task-status", "TASK-202.json"), "utf8")
+  );
+  assert.equal(task202.status, "review");
+
+  await run(["orchestrate", "approve-task", "--project", "projects/epsilon-lab", "--task", "TASK-202"], tempDir);
+
+  const finalState = JSON.parse(
+    await readFile(path.join(projectDir, "agents", "sessions", "orchestrator-state.json"), "utf8")
+  );
+  assert.equal(finalState.status, "completed");
+});
+
+test("orchestrate next, packets, and invalid results support the Codex operator loop", async () => {
+  const tempDir = await mkdtemp(path.join(os.tmpdir(), "prd-workflow-codex-loop-"));
+  const briefPath = path.join(tempDir, "brief.md");
+  await writeFile(briefPath, "Build a Codex-centered operator loop.", "utf8");
+
+  await run(
+    [
+      "orchestrate",
+      "bootstrap",
+      "--slug",
+      "zeta-lab",
+      "--name",
+      "Zeta Lab",
+      "--project-id",
+      "PROJECT-904",
+      "--brief",
+      briefPath
+    ],
+    tempDir
+  );
+
+  const projectDir = path.join(tempDir, "projects", "zeta-lab");
+
+  let next = JSON.parse((await run(["orchestrate", "next", "--project", "projects/zeta-lab"], tempDir)).stdout);
+  assert.equal(next.action, "approve_prd");
+
+  const prdPath = path.join(projectDir, "prds", "base", "PRD-BASE-001-zeta-lab.md");
+  await run(["orchestrate", "approve-prd", "--project", "projects/zeta-lab", "--prd", prdPath], tempDir);
+
+  next = JSON.parse((await run(["orchestrate", "next", "--project", "projects/zeta-lab"], tempDir)).stdout);
+  assert.equal(next.action, "approve_manifest");
+
+  const proposalPath = path.join(tempDir, "proposal.json");
+  await writeFile(
+    proposalPath,
+    JSON.stringify(
+      {
+        manifest_id: "TM-301",
+        source_prd_id: "PRD-BASE-001",
+        generated_on: "2026-03-18",
+        status: "draft",
+        interface_contract: ["dom id: `#root`"],
+        tasks: [
+          {
+            task_id: "TASK-301",
+            title: "Create root page",
+            requirement_refs: ["FR-001"],
+            dependencies: [],
+            priority: 1,
+            suggested_owner_type: "frontend",
+            owned_files: ["projects/zeta-lab/app/index.html"],
+            interface_ownership: "Owns the root DOM.",
+            definition_of_done: ["Root page exists"],
+            deliverables: ["projects/zeta-lab/app/index.html"]
+          }
+        ]
+      },
+      null,
+      2
+    ),
+    "utf8"
+  );
+
+  await run(
+    [
+      "orchestrate",
+      "approve-manifest",
+      "--project",
+      "projects/zeta-lab",
+      "--proposal",
+      proposalPath,
+      "--manifest-file",
+      "TM-301-base.md"
+    ],
+    tempDir
+  );
+
+  next = JSON.parse((await run(["orchestrate", "next", "--project", "projects/zeta-lab"], tempDir)).stdout);
+  assert.equal(next.action, "run_orchestrator");
+
+  await run(["orchestrate", "run", "--project", "projects/zeta-lab"], tempDir);
+
+  const packets = JSON.parse((await run(["orchestrate", "packets", "--project", "projects/zeta-lab"], tempDir)).stdout);
+  assert.equal(packets.length, 1);
+  assert.equal(packets[0].status, "awaiting_result");
+
+  const packet = JSON.parse(
+    (await run(["orchestrate", "packet", "--project", "projects/zeta-lab", "--task", "TASK-301"], tempDir)).stdout
+  );
+  assert.equal(packet.task_id, "TASK-301");
+
+  next = JSON.parse((await run(["orchestrate", "next", "--project", "projects/zeta-lab"], tempDir)).stdout);
+  assert.equal(next.action, "run_workers");
+
+  await writeFile(
+    packet.result_file,
+    JSON.stringify(
+      {
+        outcome: "completed",
+        summary: "Missing arrays should fail schema validation"
+      },
+      null,
+      2
+    ),
+    "utf8"
+  );
+
+  await run(["orchestrate", "run", "--project", "projects/zeta-lab"], tempDir);
+
+  const stateAfterInvalid = JSON.parse(
+    await readFile(path.join(projectDir, "agents", "sessions", "orchestrator-state.json"), "utf8")
+  );
+  assert.equal(stateAfterInvalid.status, "worker_result_invalid");
+
+  const approvals = JSON.parse((await run(["orchestrate", "approvals", "--project", "projects/zeta-lab"], tempDir)).stdout);
+  assert.equal(Array.isArray(approvals), true);
+});

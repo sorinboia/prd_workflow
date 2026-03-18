@@ -132,3 +132,128 @@ When completing workflow setup or task planning work, prefer:
 - YAML for assignment metadata
 
 If you introduce a new file type, document why it is needed.
+
+## Current Status
+
+The repository now has three layers:
+
+1. A low-level workflow CLI under `src/`
+2. An approval-gated orchestrator under `workflow orchestrate ...`
+3. A Codex-centered operator flow documented in `docs/codex-cli-playbook.md`
+
+What is already implemented:
+
+- project bootstrap
+- PRD prompt generation
+- manifest prompt generation
+- manifest application into task-status files
+- assignment creation
+- task lifecycle updates
+- validation and project-state refresh
+- orchestrator run state in `agents/sessions/orchestrator-state.json`
+- worker packet generation in `agents/sessions/worker-packets/`
+- worker result ingestion from `agents/sessions/worker-results/`
+- worker-result schema validation before orchestrator consumption
+- Codex helper commands:
+  - `workflow orchestrate next`
+  - `workflow orchestrate approvals`
+  - `workflow orchestrate packets`
+  - `workflow orchestrate packet`
+  - `workflow orchestrate results`
+
+What is the intended current operating model:
+
+- The main Codex session is the operator.
+- Codex runs `workflow orchestrate ...` commands.
+- Codex reviews PRD and manifest approval artifacts.
+- Codex spawns worker sub-agents from packet files.
+- Worker sub-agents do task work and return brokered JSON only.
+- The orchestrator remains the only workflow-state mutator.
+
+Important current rule for worker agents:
+
+- Do not run `workflow task ...` from worker sub-agents in the Codex-centered flow.
+- Worker sub-agents should read the packet, perform the task, and return valid worker-result JSON only.
+
+Important current gap:
+
+- The repo is ready for Codex-operated end-to-end use.
+- The repo is not yet a fully autonomous Codex runtime bridge.
+- In practice this means the main Codex session still has to:
+  - inspect `workflow orchestrate next`
+  - spawn sub-agents for pending packets
+  - collect their JSON
+  - write result files
+  - rerun `workflow orchestrate run`
+
+If a new session starts on this repository, read these first:
+
+1. `AGENTS.md`
+2. `README.md`
+3. `docs/workflow.md`
+4. `docs/codex-cli-playbook.md`
+
+If resuming active work, also inspect:
+
+1. `agents/sessions/orchestrator-state.json`
+2. `agents/sessions/worker-packets/`
+3. `agents/sessions/worker-results/`
+4. the relevant `tasks/task-status/*.json`
+
+## Development Session Resume
+
+This section is for resuming work on the workflow framework itself, not for running a project inside the framework.
+
+What was added in the current Codex development session:
+
+- Node CLI automation via `package.json` and `src/`
+- low-level workflow commands for setup, status mutation, validation, and reporting
+- approval-gated orchestrator commands under `workflow orchestrate ...`
+- Codex-centered operator helpers:
+  - `workflow orchestrate next`
+  - `workflow orchestrate approvals`
+  - `workflow orchestrate packets`
+  - `workflow orchestrate packet`
+  - `workflow orchestrate results`
+- worker-result schema and template
+- worker prompts including Codex-specific worker prompting
+- documentation updates in `README.md`, `docs/workflow.md`, and `docs/codex-cli-playbook.md`
+- automated tests in `tests/workflow.test.js`
+
+What was verified during this session:
+
+- `npm test`
+- `node ./src/cli.js validate --all`
+
+Important implementation facts for the next Codex development session:
+
+- The repo is now ready for Codex-operated end-to-end usage.
+- The remaining gap is not the workflow state machine; it is the Codex runtime bridge.
+- Today, the main Codex session still has to manually:
+  - read pending packets
+  - spawn worker sub-agents
+  - collect worker JSON
+  - write result files
+  - rerun orchestrator commands
+
+Most likely next engineering steps if work continues:
+
+1. Add a repo-level resume helper for framework development if needed.
+2. Decide whether to keep the Codex bridge as:
+   - a documented operator loop only, or
+   - a deeper Codex-native automation pattern handled by the main session.
+3. If deeper Codex-native automation is desired, build the next layer around:
+   - packet discovery
+   - sub-agent dispatch conventions
+   - result-file writing conventions
+   - repeatable operator prompts/macros
+
+When resuming development on this repo, inspect these first:
+
+1. `AGENTS.md`
+2. `README.md`
+3. `docs/workflow.md`
+4. `docs/codex-cli-playbook.md`
+5. `src/index.js`
+6. `src/orchestrator.js`
+7. `tests/workflow.test.js`

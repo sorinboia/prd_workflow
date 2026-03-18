@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Worker Result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "outcome",
+    "summary",
+    "progress_notes",
+    "artifacts_changed",
+    "next_steps",
+    "blocked_by",
+    "handoff_recommendation",
+    "confidence"
+  ],
+  "properties": {
+    "outcome": {
+      "type": "string",
+      "enum": ["completed", "progress", "blocked", "failed", "handoff_needed"]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "progress_notes": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "artifacts_changed": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "next_steps": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "blocked_by": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "handoff_recommendation": {
+      "type": "string"
+    },
+    "confidence": {
+      "type": "string",
+      "enum": ["high", "medium", "low"]
+    },
+    "final_status": {
+      "type": "string",
+      "enum": ["done", "review"]
+    }
+  }
+}

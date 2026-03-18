@@ -236,3 +236,55 @@ Automation should come after that:
 3. agent status update helpers
 4. merged project summary generation
 5. ordered verification helpers for mutable workflows
+
+## 9. Automation Layer
+
+The repository now supports a split automation model:
+
+- LLM-assisted prompt generation for:
+  - base PRD drafting
+  - change PRD drafting
+  - PRD-to-manifest decomposition
+  - assignment/session summary drafting
+- scripted state mutation for:
+  - project initialization
+  - manifest application
+  - assignment creation
+  - task lifecycle updates
+  - validation
+  - project-state rollups
+
+Recommended command flow:
+
+1. `workflow init`
+2. `workflow prd draft-base` or `workflow prd draft-change`
+3. Review the LLM output and save the approved PRD
+4. `workflow manifest propose`
+5. Review the LLM JSON proposal
+6. `workflow manifest apply`
+7. `workflow assign create`
+8. Agents run `workflow task start|update|block|handoff|complete`
+9. Run `workflow validate` and `workflow state refresh`
+
+## 10. Self-Driving Mode
+
+The self-driving mode is approval-gated:
+
+1. Human supplies the brief.
+2. `workflow orchestrate bootstrap` creates the project and writes a PRD prompt artifact.
+3. Human approves the PRD and saves it.
+4. `workflow orchestrate approve-prd` writes a manifest prompt artifact.
+5. Human approves the manifest JSON proposal.
+6. `workflow orchestrate approve-manifest` applies the manifest and creates initial assignments.
+7. `workflow orchestrate run` dispatches worker packets for runnable tasks.
+8. Workers return structured JSON results in the expected result paths.
+9. The orchestrator applies those results through the low-level task commands, validates, refreshes state, retries once if needed, and stops at review/final approval gates.
+
+Important orchestrator artifacts:
+
+- `agents/sessions/orchestrator-state.json`: active run status, approvals, retries, and worker tracking
+- `agents/sessions/prompts/`: generated approval-gate prompt artifacts
+- `agents/sessions/worker-packets/`: task packets and rendered worker prompts
+- `agents/sessions/worker-results/`: structured worker result files
+
+For Codex CLI operation, see `docs/codex-cli-playbook.md`.

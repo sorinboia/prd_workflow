@@ -1,0 +1,42 @@
+{
+  "task_id": "TASK-203",
+  "title": "Extend frontend behavior for owner and theme rendering",
+  "source_prd_id": "CPRD-001",
+  "requirement_refs": [
+    "CFR-002",
+    "CFR-003"
+  ],
+  "dependencies": [
+    "TASK-201",
+    "TASK-202",
+    "TASK-004"
+  ],
+  "status": "done",
+  "priority": 3,
+  "agent_id": "AGENT-AUTO-TASK-203",
+  "assignment_id": "ASN-008",
+  "session_id": "SESSION-2026-03-18-008",
+  "created_at": "2026-03-18T12:16:34.354Z",
+  "updated_at": "2026-03-18T12:21:20.617Z",
+  "progress_notes": [
+    "Task created from manifest application.",
+    "Task is ready after dependencies completed.",
+    "Assigned to AGENT-AUTO-TASK-203 through ASN-008.",
+    "Work started in session SESSION-2026-03-18-008.",
+    "Updated the create-item payload to include owner and theme.",
+    "Extended the item rendering to show owner and theme metadata.",
+    "Added theme filtering alongside the baseline status filter.",
+    "Task moved to done."
+  ],
+  "artifacts_changed": [
+    "projects/release-retro-board/app/public/app.js"
+  ],
+  "blocked_by": [],
+  "next_steps": [],
+  "handoff_summary": "Extended the frontend behavior to submit owner and theme fields, render them in each card, and filter the board by theme.",
+  "done_criteria": [
+    "The app submits owner and theme for new items.",
+    "Rendered items show owner and theme.",
+    "The theme filter updates the visible list immediately."
+  ]
+}

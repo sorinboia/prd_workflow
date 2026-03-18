@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "task_id": "TASK-001",
+  "assignment_id": "ASN-001",
+  "session_id": "SESSION-2026-03-18-001",
+  "project_dir": "/mnt/c/Users/boiangiu/Desktop/AI_Projects/PRD_Workflow/projects/release-retro-board",
+  "source_prd_path": "/mnt/c/Users/boiangiu/Desktop/AI_Projects/PRD_Workflow/projects/release-retro-board/prds/base/PRD-BASE-001-release-retro-board.md",
+  "manifest_path": "/mnt/c/Users/boiangiu/Desktop/AI_Projects/PRD_Workflow/projects/release-retro-board/tasks/manifests/TM-001-base.md",
+  "manifest_excerpt": "### TASK-001: Implement the local API and persistence\n\n- Source PRD: `PRD-BASE-001`\n- Requirement Refs: `FR-001`, `FR-002`, `FR-003`\n- Depends On: `none`\n- Priority: `1`\n- Suggested Owner Type: `backend`\n- Owned Files:\n  - `projects/release-retro-board/app/server.js`\n  - `projects/release-retro-board/app/data/items.json`\n- Interface Ownership:\n  - `Owns the baseline API routes and baseline item shape.`\n- Definition of Done:\n  - `GET /api/items returns persisted retro items.`\n  - `POST /api/items validates and persists title, category, and status.`\n  - `The server serves the static frontend files.`\n- Deliverables:\n  - `projects/release-retro-board/app/server.js`\n  - `projects/release-retro-board/app/data/items.json`",
+  "task_status": {
+    "task_id": "TASK-001",
+    "title": "Implement the local API and persistence",
+    "source_prd_id": "PRD-BASE-001",
+    "requirement_refs": [
+      "FR-001",
+      "FR-002",
+      "FR-003"
+    ],
+    "dependencies": [],
+    "status": "in_progress",
+    "priority": 1,
+    "agent_id": "AGENT-AUTO-TASK-001",
+    "assignment_id": "ASN-001",
+    "session_id": "SESSION-2026-03-18-001",
+    "created_at": "2026-03-18T12:01:58.935Z",
+    "updated_at": "2026-03-18T12:02:42.862Z",
+    "progress_notes": [
+      "Task created from manifest application.",
+      "Assigned to AGENT-AUTO-TASK-001 through ASN-001.",
+      "Work started in session SESSION-2026-03-18-001."
+    ],
+    "artifacts_changed": [],
+    "blocked_by": [],
+    "next_steps": [],
+    "handoff_summary": "",
+    "done_criteria": [
+      "GET /api/items returns persisted retro items.",
+      "POST /api/items validates and persists title, category, and status.",
+      "The server serves the static frontend files."
+    ]
+  },
+  "expected_result_path": "/mnt/c/Users/boiangiu/Desktop/AI_Projects/PRD_Workflow/projects/release-retro-board/agents/sessions/worker-results/TASK-001-ASN-001-result.json",
+  "prompt_template": "worker-execution/v1",
+  "prompt": "You are executing one task inside a PRD workflow orchestrator.\n\nRules:\n- Work only on the assigned task.\n- Respect the manifest excerpt and current task-state context.\n- Do not mutate workflow state directly unless explicitly instructed by the orchestrator.\n- Return JSON only to the expected result path.\n\nTask ID:\nTASK-001\n\nAssignment ID:\nASN-001\n\nSession ID:\nSESSION-2026-03-18-001\n\nProject directory:\n/mnt/c/Users/boiangiu/Desktop/AI_Projects/PRD_Workflow/projects/release-retro-board\n\nSource PRD path:\n/mnt/c/Users/boiangiu/Desktop/AI_Projects/PRD_Workflow/projects/release-retro-board/prds/base/PRD-BASE-001-release-retro-board.md\n\nManifest excerpt:\n### TASK-001: Implement the local API and persistence\n\n- Source PRD: `PRD-BASE-001`\n- Requirement Refs: `FR-001`, `FR-002`, `FR-003`\n- Depends On: `none`\n- Priority: `1`\n- Suggested Owner Type: `backend`\n- Owned Files:\n  - `projects/release-retro-board/app/server.js`\n  - `projects/release-retro-board/app/data/items.json`\n- Interface Ownership:\n  - `Owns the baseline API routes and baseline item shape.`\n- Definition of Done:\n  - `GET /api/items returns persisted retro items.`\n  - `POST /api/items validates and persists title, category, and status.`\n  - `The server serves the static frontend files.`\n- Deliverables:\n  - `projects/release-retro-board/app/server.js`\n  - `projects/release-retro-board/app/data/items.json`\n\nCurrent task status JSON:\n{\n  \"task_id\": \"TASK-001\",\n  \"title\": \"Implement the local API and persistence\",\n  \"source_prd_id\": \"PRD-BASE-001\",\n  \"requirement_refs\": [\n    \"FR-001\",\n    \"FR-002\",\n    \"FR-003\"\n  ],\n  \"dependencies\": [],\n  \"status\": \"in_progress\",\n  \"priority\": 1,\n  \"agent_id\": \"AGENT-AUTO-TASK-001\",\n  \"assignment_id\": \"ASN-001\",\n  \"session_id\": \"SESSION-2026-03-18-001\",\n  \"created_at\": \"2026-03-18T12:01:58.935Z\",\n  \"updated_at\": \"2026-03-18T12:02:42.862Z\",\n  \"progress_notes\": [\n    \"Task created from manifest application.\",\n    \"Assigned to AGENT-AUTO-TASK-001 through ASN-001.\",\n    \"Work started in session SESSION-2026-03-18-001.\"\n  ],\n  \"artifacts_changed\": [],\n  \"blocked_by\": [],\n  \"next_steps\": [],\n  \"handoff_summary\": \"\",\n  \"done_criteria\": [\n    \"GET /api/items returns persisted retro items.\",\n    \"POST /api/items validates and persists title, category, and status.\",\n    \"The server serves the static frontend files.\"\n  ]\n}\n\nWrite the worker result JSON to:\n/mnt/c/Users/boiangiu/Desktop/AI_Projects/PRD_Workflow/projects/release-retro-board/agents/sessions/worker-results/TASK-001-ASN-001-result.json\n\nReturn JSON with:\n- outcome: completed | progress | blocked | failed | handoff_needed\n- summary\n- progress_notes\n- artifacts_changed\n- next_steps\n- blocked_by\n- handoff_recommendation\n- confidence: high | medium | low\n- optional final_status: done | review\n"
+}

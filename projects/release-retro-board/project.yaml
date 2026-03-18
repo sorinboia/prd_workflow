@@ -1,0 +1,6 @@
+project_id: PROJECT-003
+name: Release Retro Board
+slug: release-retro-board
+base_prd_id: PRD-BASE-001
+active_manifest_ids: []
+app_path: projects/release-retro-board/app

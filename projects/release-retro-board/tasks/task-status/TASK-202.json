@@ -1,0 +1,42 @@
+{
+  "task_id": "TASK-202",
+  "title": "Extend the frontend shell for owner and theme",
+  "source_prd_id": "CPRD-001",
+  "requirement_refs": [
+    "CFR-002",
+    "CFR-003"
+  ],
+  "dependencies": [
+    "TASK-002",
+    "TASK-003"
+  ],
+  "status": "done",
+  "priority": 2,
+  "agent_id": "AGENT-AUTO-TASK-202",
+  "assignment_id": "ASN-007",
+  "session_id": "SESSION-2026-03-18-007",
+  "created_at": "2026-03-18T12:16:34.354Z",
+  "updated_at": "2026-03-18T12:19:36.263Z",
+  "progress_notes": [
+    "Task created from manifest application.",
+    "Task is ready after dependencies completed.",
+    "Assigned to AGENT-AUTO-TASK-202 through ASN-007.",
+    "Work started in session SESSION-2026-03-18-007.",
+    "Added owner and theme controls to the create-item form.",
+    "Added a theme filter to the board toolbar.",
+    "Adjusted the layout so the additional controls remain usable on smaller screens.",
+    "Task moved to done."
+  ],
+  "artifacts_changed": [
+    "projects/release-retro-board/app/public/index.html",
+    "projects/release-retro-board/app/public/styles.css"
+  ],
+  "blocked_by": [],
+  "next_steps": [],
+  "handoff_summary": "Extended the frontend shell with owner and theme inputs plus a theme filter while preserving the baseline layout.",
+  "done_criteria": [
+    "The form includes owner and theme inputs.",
+    "The filter area includes a theme filter.",
+    "The layout remains usable on mobile and desktop."
+  ]
+}

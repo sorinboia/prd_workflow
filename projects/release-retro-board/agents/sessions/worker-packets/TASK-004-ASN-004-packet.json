@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "task_id": "TASK-004",
+  "assignment_id": "ASN-004",
+  "session_id": "SESSION-2026-03-18-004",
+  "project_dir": "/mnt/c/Users/boiangiu/Desktop/AI_Projects/PRD_Workflow/projects/release-retro-board",
+  "source_prd_path": "/mnt/c/Users/boiangiu/Desktop/AI_Projects/PRD_Workflow/projects/release-retro-board/prds/base/PRD-BASE-001-release-retro-board.md",
+  "manifest_path": "/mnt/c/Users/boiangiu/Desktop/AI_Projects/PRD_Workflow/projects/release-retro-board/tasks/manifests/TM-001-base.md",
+  "manifest_excerpt": "### TASK-004: Implement frontend behavior\n\n- Source PRD: `PRD-BASE-001`\n- Requirement Refs: `FR-002`, `FR-004`, `FR-005`\n- Depends On: `TASK-001`, `TASK-002`\n- Priority: `4`\n- Suggested Owner Type: `frontend`\n- Owned Files:\n  - `projects/release-retro-board/app/public/app.js`\n- Interface Ownership:\n  - `Consumes the API contract from TASK-001 and the DOM contract from TASK-002.`\n- Definition of Done:\n  - `The app fetches items from the API.`\n  - `The form creates items through the API.`\n  - `Counters and status filtering update correctly.`\n- Deliverables:\n  - `projects/release-retro-board/app/public/app.js`",
+  "task_status": {
+    "task_id": "TASK-004",
+    "title": "Implement frontend behavior",
+    "source_prd_id": "PRD-BASE-001",
+    "requirement_refs": [
+      "FR-002",
+      "FR-004",
+      "FR-005"
+    ],
+    "dependencies": [
+      "TASK-001",
+      "TASK-002"
+    ],
+    "status": "in_progress",
+    "priority": 4,
+    "agent_id": "AGENT-AUTO-TASK-004",
+    "assignment_id": "ASN-004",
+    "session_id": "SESSION-2026-03-18-004",
+    "created_at": "2026-03-18T12:01:58.935Z",
+    "updated_at": "2026-03-18T12:05:28.383Z",
+    "progress_notes": [
+      "Task created from manifest application.",
+      "Task is ready after dependencies completed.",
+      "Assigned to AGENT-AUTO-TASK-004 through ASN-004.",
+      "Work started in session SESSION-2026-03-18-004."
+    ],
+    "artifacts_changed": [],
+    "blocked_by": [],
+    "next_steps": [],
+    "handoff_summary": "",
+    "done_criteria": [
+      "The app fetches items from the API.",
+      "The form creates items through the API.",
+      "Counters and status filtering update correctly."
+    ]
+  },
+  "expected_result_path": "/mnt/c/Users/boiangiu/Desktop/AI_Projects/PRD_Workflow/projects/release-retro-board/agents/sessions/worker-results/TASK-004-ASN-004-result.json",
+  "prompt_template": "worker-execution/v1",
+  "prompt": "You are executing one task inside a PRD workflow orchestrator.\n\nRules:\n- Work only on the assigned task.\n- Respect the manifest excerpt and current task-state context.\n- Do not mutate workflow state directly unless explicitly instructed by the orchestrator.\n- Return JSON only to the expected result path.\n\nTask ID:\nTASK-004\n\nAssignment ID:\nASN-004\n\nSession ID:\nSESSION-2026-03-18-004\n\nProject directory:\n/mnt/c/Users/boiangiu/Desktop/AI_Projects/PRD_Workflow/projects/release-retro-board\n\nSource PRD path:\n/mnt/c/Users/boiangiu/Desktop/AI_Projects/PRD_Workflow/projects/release-retro-board/prds/base/PRD-BASE-001-release-retro-board.md\n\nManifest excerpt:\n### TASK-004: Implement frontend behavior\n\n- Source PRD: `PRD-BASE-001`\n- Requirement Refs: `FR-002`, `FR-004`, `FR-005`\n- Depends On: `TASK-001`, `TASK-002`\n- Priority: `4`\n- Suggested Owner Type: `frontend`\n- Owned Files:\n  - `projects/release-retro-board/app/public/app.js`\n- Interface Ownership:\n  - `Consumes the API contract from TASK-001 and the DOM contract from TASK-002.`\n- Definition of Done:\n  - `The app fetches items from the API.`\n  - `The form creates items through the API.`\n  - `Counters and status filtering update correctly.`\n- Deliverables:\n  - `projects/release-retro-board/app/public/app.js`\n\nCurrent task status JSON:\n{\n  \"task_id\": \"TASK-004\",\n  \"title\": \"Implement frontend behavior\",\n  \"source_prd_id\": \"PRD-BASE-001\",\n  \"requirement_refs\": [\n    \"FR-002\",\n    \"FR-004\",\n    \"FR-005\"\n  ],\n  \"dependencies\": [\n    \"TASK-001\",\n    \"TASK-002\"\n  ],\n  \"status\": \"in_progress\",\n  \"priority\": 4,\n  \"agent_id\": \"AGENT-AUTO-TASK-004\",\n  \"assignment_id\": \"ASN-004\",\n  \"session_id\": \"SESSION-2026-03-18-004\",\n  \"created_at\": \"2026-03-18T12:01:58.935Z\",\n  \"updated_at\": \"2026-03-18T12:05:28.383Z\",\n  \"progress_notes\": [\n    \"Task created from manifest application.\",\n    \"Task is ready after dependencies completed.\",\n    \"Assigned to AGENT-AUTO-TASK-004 through ASN-004.\",\n    \"Work started in session SESSION-2026-03-18-004.\"\n  ],\n  \"artifacts_changed\": [],\n  \"blocked_by\": [],\n  \"next_steps\": [],\n  \"handoff_summary\": \"\",\n  \"done_criteria\": [\n    \"The app fetches items from the API.\",\n    \"The form creates items through the API.\",\n    \"Counters and status filtering update correctly.\"\n  ]\n}\n\nWrite the worker result JSON to:\n/mnt/c/Users/boiangiu/Desktop/AI_Projects/PRD_Workflow/projects/release-retro-board/agents/sessions/worker-results/TASK-004-ASN-004-result.json\n\nReturn JSON with:\n- outcome: completed | progress | blocked | failed | handoff_needed\n- summary\n- progress_notes\n- artifacts_changed\n- next_steps\n- blocked_by\n- handoff_recommendation\n- confidence: high | medium | low\n- optional final_status: done | review\n"
+}

@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "task_id": "TASK-002",
+  "assignment_id": "ASN-002",
+  "session_id": "SESSION-2026-03-18-002",
+  "project_dir": "/mnt/c/Users/boiangiu/Desktop/AI_Projects/PRD_Workflow/projects/release-retro-board",
+  "source_prd_path": "/mnt/c/Users/boiangiu/Desktop/AI_Projects/PRD_Workflow/projects/release-retro-board/prds/base/PRD-BASE-001-release-retro-board.md",
+  "manifest_path": "/mnt/c/Users/boiangiu/Desktop/AI_Projects/PRD_Workflow/projects/release-retro-board/tasks/manifests/TM-001-base.md",
+  "manifest_excerpt": "### TASK-002: Build the frontend shell\n\n- Source PRD: `PRD-BASE-001`\n- Requirement Refs: `FR-002`, `FR-004`, `FR-005`\n- Depends On: `none`\n- Priority: `2`\n- Suggested Owner Type: `frontend`\n- Owned Files:\n  - `projects/release-retro-board/app/public/index.html`\n- Interface Ownership:\n  - `Owns the frontend DOM structure and required element IDs.`\n- Definition of Done:\n  - `The HTML includes the form, counters, filter, item list, and empty state.`\n  - `The page loads styles.css and app.js.`\n- Deliverables:\n  - `projects/release-retro-board/app/public/index.html`",
+  "task_status": {
+    "task_id": "TASK-002",
+    "title": "Build the frontend shell",
+    "source_prd_id": "PRD-BASE-001",
+    "requirement_refs": [
+      "FR-002",
+      "FR-004",
+      "FR-005"
+    ],
+    "dependencies": [],
+    "status": "in_progress",
+    "priority": 2,
+    "agent_id": "AGENT-AUTO-TASK-002",
+    "assignment_id": "ASN-002",
+    "session_id": "SESSION-2026-03-18-002",
+    "created_at": "2026-03-18T12:01:58.935Z",
+    "updated_at": "2026-03-18T12:02:45.698Z",
+    "progress_notes": [
+      "Task created from manifest application.",
+      "Assigned to AGENT-AUTO-TASK-002 through ASN-002.",
+      "Work started in session SESSION-2026-03-18-002."
+    ],
+    "artifacts_changed": [],
+    "blocked_by": [],
+    "next_steps": [],
+    "handoff_summary": "",
+    "done_criteria": [
+      "The HTML includes the form, counters, filter, item list, and empty state.",
+      "The page loads styles.css and app.js."
+    ]
+  },
+  "expected_result_path": "/mnt/c/Users/boiangiu/Desktop/AI_Projects/PRD_Workflow/projects/release-retro-board/agents/sessions/worker-results/TASK-002-ASN-002-result.json",
+  "prompt_template": "worker-execution/v1",
+  "prompt": "You are executing one task inside a PRD workflow orchestrator.\n\nRules:\n- Work only on the assigned task.\n- Respect the manifest excerpt and current task-state context.\n- Do not mutate workflow state directly unless explicitly instructed by the orchestrator.\n- Return JSON only to the expected result path.\n\nTask ID:\nTASK-002\n\nAssignment ID:\nASN-002\n\nSession ID:\nSESSION-2026-03-18-002\n\nProject directory:\n/mnt/c/Users/boiangiu/Desktop/AI_Projects/PRD_Workflow/projects/release-retro-board\n\nSource PRD path:\n/mnt/c/Users/boiangiu/Desktop/AI_Projects/PRD_Workflow/projects/release-retro-board/prds/base/PRD-BASE-001-release-retro-board.md\n\nManifest excerpt:\n### TASK-002: Build the frontend shell\n\n- Source PRD: `PRD-BASE-001`\n- Requirement Refs: `FR-002`, `FR-004`, `FR-005`\n- Depends On: `none`\n- Priority: `2`\n- Suggested Owner Type: `frontend`\n- Owned Files:\n  - `projects/release-retro-board/app/public/index.html`\n- Interface Ownership:\n  - `Owns the frontend DOM structure and required element IDs.`\n- Definition of Done:\n  - `The HTML includes the form, counters, filter, item list, and empty state.`\n  - `The page loads styles.css and app.js.`\n- Deliverables:\n  - `projects/release-retro-board/app/public/index.html`\n\nCurrent task status JSON:\n{\n  \"task_id\": \"TASK-002\",\n  \"title\": \"Build the frontend shell\",\n  \"source_prd_id\": \"PRD-BASE-001\",\n  \"requirement_refs\": [\n    \"FR-002\",\n    \"FR-004\",\n    \"FR-005\"\n  ],\n  \"dependencies\": [],\n  \"status\": \"in_progress\",\n  \"priority\": 2,\n  \"agent_id\": \"AGENT-AUTO-TASK-002\",\n  \"assignment_id\": \"ASN-002\",\n  \"session_id\": \"SESSION-2026-03-18-002\",\n  \"created_at\": \"2026-03-18T12:01:58.935Z\",\n  \"updated_at\": \"2026-03-18T12:02:45.698Z\",\n  \"progress_notes\": [\n    \"Task created from manifest application.\",\n    \"Assigned to AGENT-AUTO-TASK-002 through ASN-002.\",\n    \"Work started in session SESSION-2026-03-18-002.\"\n  ],\n  \"artifacts_changed\": [],\n  \"blocked_by\": [],\n  \"next_steps\": [],\n  \"handoff_summary\": \"\",\n  \"done_criteria\": [\n    \"The HTML includes the form, counters, filter, item list, and empty state.\",\n    \"The page loads styles.css and app.js.\"\n  ]\n}\n\nWrite the worker result JSON to:\n/mnt/c/Users/boiangiu/Desktop/AI_Projects/PRD_Workflow/projects/release-retro-board/agents/sessions/worker-results/TASK-002-ASN-002-result.json\n\nReturn JSON with:\n- outcome: completed | progress | blocked | failed | handoff_needed\n- summary\n- progress_notes\n- artifacts_changed\n- next_steps\n- blocked_by\n- handoff_recommendation\n- confidence: high | medium | low\n- optional final_status: done | review\n"
+}

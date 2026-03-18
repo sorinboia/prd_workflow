@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "task_id": "TASK-003",
+  "assignment_id": "ASN-003",
+  "session_id": "SESSION-2026-03-18-003",
+  "project_dir": "/mnt/c/Users/boiangiu/Desktop/AI_Projects/PRD_Workflow/projects/release-retro-board",
+  "source_prd_path": "/mnt/c/Users/boiangiu/Desktop/AI_Projects/PRD_Workflow/projects/release-retro-board/prds/base/PRD-BASE-001-release-retro-board.md",
+  "manifest_path": "/mnt/c/Users/boiangiu/Desktop/AI_Projects/PRD_Workflow/projects/release-retro-board/tasks/manifests/TM-001-base.md",
+  "manifest_excerpt": "### TASK-003: Style the frontend shell\n\n- Source PRD: `PRD-BASE-001`\n- Requirement Refs: `FR-004`, `FR-005`\n- Depends On: `TASK-002`\n- Priority: `3`\n- Suggested Owner Type: `frontend`\n- Owned Files:\n  - `projects/release-retro-board/app/public/styles.css`\n- Interface Ownership:\n  - `Consumes the frontend DOM contract and must not redefine it.`\n- Definition of Done:\n  - `The layout is responsive.`\n  - `Counters, form controls, filters, and retro cards are visually distinct.`\n- Deliverables:\n  - `projects/release-retro-board/app/public/styles.css`",
+  "task_status": {
+    "task_id": "TASK-003",
+    "title": "Style the frontend shell",
+    "source_prd_id": "PRD-BASE-001",
+    "requirement_refs": [
+      "FR-004",
+      "FR-005"
+    ],
+    "dependencies": [
+      "TASK-002"
+    ],
+    "status": "in_progress",
+    "priority": 3,
+    "agent_id": "AGENT-AUTO-TASK-003",
+    "assignment_id": "ASN-003",
+    "session_id": "SESSION-2026-03-18-003",
+    "created_at": "2026-03-18T12:01:58.935Z",
+    "updated_at": "2026-03-18T12:05:25.491Z",
+    "progress_notes": [
+      "Task created from manifest application.",
+      "Task is ready after dependencies completed.",
+      "Assigned to AGENT-AUTO-TASK-003 through ASN-003.",
+      "Work started in session SESSION-2026-03-18-003."
+    ],
+    "artifacts_changed": [],
+    "blocked_by": [],
+    "next_steps": [],
+    "handoff_summary": "",
+    "done_criteria": [
+      "The layout is responsive.",
+      "Counters, form controls, filters, and retro cards are visually distinct."
+    ]
+  },
+  "expected_result_path": "/mnt/c/Users/boiangiu/Desktop/AI_Projects/PRD_Workflow/projects/release-retro-board/agents/sessions/worker-results/TASK-003-ASN-003-result.json",
+  "prompt_template": "worker-execution/v1",
+  "prompt": "You are executing one task inside a PRD workflow orchestrator.\n\nRules:\n- Work only on the assigned task.\n- Respect the manifest excerpt and current task-state context.\n- Do not mutate workflow state directly unless explicitly instructed by the orchestrator.\n- Return JSON only to the expected result path.\n\nTask ID:\nTASK-003\n\nAssignment ID:\nASN-003\n\nSession ID:\nSESSION-2026-03-18-003\n\nProject directory:\n/mnt/c/Users/boiangiu/Desktop/AI_Projects/PRD_Workflow/projects/release-retro-board\n\nSource PRD path:\n/mnt/c/Users/boiangiu/Desktop/AI_Projects/PRD_Workflow/projects/release-retro-board/prds/base/PRD-BASE-001-release-retro-board.md\n\nManifest excerpt:\n### TASK-003: Style the frontend shell\n\n- Source PRD: `PRD-BASE-001`\n- Requirement Refs: `FR-004`, `FR-005`\n- Depends On: `TASK-002`\n- Priority: `3`\n- Suggested Owner Type: `frontend`\n- Owned Files:\n  - `projects/release-retro-board/app/public/styles.css`\n- Interface Ownership:\n  - `Consumes the frontend DOM contract and must not redefine it.`\n- Definition of Done:\n  - `The layout is responsive.`\n  - `Counters, form controls, filters, and retro cards are visually distinct.`\n- Deliverables:\n  - `projects/release-retro-board/app/public/styles.css`\n\nCurrent task status JSON:\n{\n  \"task_id\": \"TASK-003\",\n  \"title\": \"Style the frontend shell\",\n  \"source_prd_id\": \"PRD-BASE-001\",\n  \"requirement_refs\": [\n    \"FR-004\",\n    \"FR-005\"\n  ],\n  \"dependencies\": [\n    \"TASK-002\"\n  ],\n  \"status\": \"in_progress\",\n  \"priority\": 3,\n  \"agent_id\": \"AGENT-AUTO-TASK-003\",\n  \"assignment_id\": \"ASN-003\",\n  \"session_id\": \"SESSION-2026-03-18-003\",\n  \"created_at\": \"2026-03-18T12:01:58.935Z\",\n  \"updated_at\": \"2026-03-18T12:05:25.491Z\",\n  \"progress_notes\": [\n    \"Task created from manifest application.\",\n    \"Task is ready after dependencies completed.\",\n    \"Assigned to AGENT-AUTO-TASK-003 through ASN-003.\",\n    \"Work started in session SESSION-2026-03-18-003.\"\n  ],\n  \"artifacts_changed\": [],\n  \"blocked_by\": [],\n  \"next_steps\": [],\n  \"handoff_summary\": \"\",\n  \"done_criteria\": [\n    \"The layout is responsive.\",\n    \"Counters, form controls, filters, and retro cards are visually distinct.\"\n  ]\n}\n\nWrite the worker result JSON to:\n/mnt/c/Users/boiangiu/Desktop/AI_Projects/PRD_Workflow/projects/release-retro-board/agents/sessions/worker-results/TASK-003-ASN-003-result.json\n\nReturn JSON with:\n- outcome: completed | progress | blocked | failed | handoff_needed\n- summary\n- progress_notes\n- artifacts_changed\n- next_steps\n- blocked_by\n- handoff_recommendation\n- confidence: high | medium | low\n- optional final_status: done | review\n"
+}

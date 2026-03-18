@@ -1,0 +1,23 @@
+{
+  "project_id": "PROJECT-003",
+  "name": "Release Retro Board",
+  "base_prd_id": "PRD-BASE-001",
+  "accepted_change_prds": [
+    "CPRD-001"
+  ],
+  "active_manifests": [
+    "TM-001",
+    "TM-002"
+  ],
+  "task_summary": {
+    "todo": 0,
+    "ready": 0,
+    "in_progress": 0,
+    "blocked": 0,
+    "review": 0,
+    "done": 9,
+    "cancelled": 0
+  },
+  "updated_at": "2026-03-18T12:26:39.904Z",
+  "notes": []
+}

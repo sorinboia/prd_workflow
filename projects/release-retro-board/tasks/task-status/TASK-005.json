@@ -1,0 +1,45 @@
+{
+  "task_id": "TASK-005",
+  "title": "Document and verify the baseline app",
+  "source_prd_id": "PRD-BASE-001",
+  "requirement_refs": [
+    "FR-001",
+    "FR-002",
+    "FR-003",
+    "FR-006"
+  ],
+  "dependencies": [
+    "TASK-001",
+    "TASK-002",
+    "TASK-003",
+    "TASK-004"
+  ],
+  "status": "done",
+  "priority": 5,
+  "agent_id": "AGENT-AUTO-TASK-005",
+  "assignment_id": "ASN-005",
+  "session_id": "SESSION-2026-03-18-005",
+  "created_at": "2026-03-18T12:01:58.935Z",
+  "updated_at": "2026-03-18T12:12:43.022Z",
+  "progress_notes": [
+    "Task created from manifest application.",
+    "Task is ready after dependencies completed.",
+    "Assigned to AGENT-AUTO-TASK-005 through ASN-005.",
+    "Work started in session SESSION-2026-03-18-005.",
+    "Added local run instructions and a manual verification checklist to the app README.",
+    "Verified the baseline API returns seeded retro items and accepts new items.",
+    "Confirmed created items persist in the JSON store for reload and restart checks.",
+    "Task moved to review.",
+    "Task moved to done."
+  ],
+  "artifacts_changed": [
+    "projects/release-retro-board/app/README.md"
+  ],
+  "blocked_by": [],
+  "next_steps": [],
+  "handoff_summary": "Baseline README and verification notes accepted after API smoke checks.",
+  "done_criteria": [
+    "The README explains how to run the server and verify the app.",
+    "The checklist covers create, filter, reload, and persistence behavior."
+  ]
+}

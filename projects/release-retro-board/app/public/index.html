@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Release Retro Board</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero">
+        <p class="eyebrow">Workflow Sample App</p>
+        <h1>Release Retro Board</h1>
+        <p class="hero-copy">
+          Capture what a release team should repeat, investigate, or close after each shipment.
+        </p>
+      </section>
+
+      <section class="stats-grid" aria-label="Retro summary counters">
+        <article class="stat-card">
+          <span class="stat-label">Total</span>
+          <strong id="count-total">0</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Open</span>
+          <strong id="count-open">0</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Investigate</span>
+          <strong id="count-investigate">0</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Resolved</span>
+          <strong id="count-resolved">0</strong>
+        </article>
+      </section>
+
+      <section class="workspace">
+        <section class="panel composer-panel">
+          <h2>Add Retro Item</h2>
+          <form id="retro-form" class="retro-form">
+            <label>
+              Title
+              <input id="retro-title" name="title" type="text" placeholder="What happened?" required />
+            </label>
+            <label>
+              Category
+              <input id="retro-category" name="category" type="text" placeholder="process, tooling, communication" required />
+            </label>
+            <label>
+              Owner
+              <input id="retro-owner" name="owner" type="text" placeholder="Who owns the follow-up?" />
+            </label>
+            <label>
+              Theme
+              <select id="retro-theme" name="theme">
+                <option value="process">Process</option>
+                <option value="tooling">Tooling</option>
+                <option value="communication">Communication</option>
+              </select>
+            </label>
+            <label>
+              Status
+              <select id="retro-status" name="status">
+                <option value="open">Open</option>
+                <option value="investigate">Investigate</option>
+                <option value="resolved">Resolved</option>
+              </select>
+            </label>
+            <button type="submit">Save Retro Item</button>
+          </form>
+        </section>
+
+        <section class="panel board-panel">
+          <div class="board-toolbar">
+            <div>
+              <h2>Current Board</h2>
+              <p>Track release follow-ups without leaving the local workflow run.</p>
+            </div>
+            <label class="filter-control">
+              Status Filter
+              <select id="filter-status" name="filter-status">
+                <option value="all">All statuses</option>
+                <option value="open">Open</option>
+                <option value="investigate">Investigate</option>
+                <option value="resolved">Resolved</option>
+              </select>
+            </label>
+            <label class="filter-control">
+              Theme Filter
+              <select id="filter-theme" name="filter-theme">
+                <option value="all">All themes</option>
+                <option value="process">Process</option>
+                <option value="tooling">Tooling</option>
+                <option value="communication">Communication</option>
+              </select>
+            </label>
+          </div>
+          <p id="empty-state" class="empty-state">No retro items match the current filter.</p>
+          <ul id="retro-list" class="retro-list" aria-live="polite"></ul>
+        </section>
+      </section>
+    </main>
+
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>

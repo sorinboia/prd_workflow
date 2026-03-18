@@ -1,0 +1,42 @@
+{
+  "task_id": "TASK-204",
+  "title": "Update docs and verification for the change PRD",
+  "source_prd_id": "CPRD-001",
+  "requirement_refs": [
+    "CFR-001",
+    "CFR-002",
+    "CFR-003"
+  ],
+  "dependencies": [
+    "TASK-201",
+    "TASK-202",
+    "TASK-203"
+  ],
+  "status": "done",
+  "priority": 4,
+  "agent_id": "AGENT-AUTO-TASK-204",
+  "assignment_id": "ASN-009",
+  "session_id": "SESSION-2026-03-18-009",
+  "created_at": "2026-03-18T12:16:34.354Z",
+  "updated_at": "2026-03-18T12:24:42.928Z",
+  "progress_notes": [
+    "Task created from manifest application.",
+    "Task is ready after dependencies completed.",
+    "Assigned to AGENT-AUTO-TASK-204 through ASN-009.",
+    "Work started in session SESSION-2026-03-18-009.",
+    "Updated the README to document the owner and theme extension.",
+    "Verified the changed API normalizes older items and accepts owner and theme for new items.",
+    "Added manual verification steps for owner rendering and theme filtering.",
+    "Task moved to done."
+  ],
+  "artifacts_changed": [
+    "projects/release-retro-board/app/README.md"
+  ],
+  "blocked_by": [],
+  "next_steps": [],
+  "handoff_summary": "Updated the README for the owner/theme change and verified the extended API behavior against the changed contract.",
+  "done_criteria": [
+    "README includes owner and theme verification steps.",
+    "README reflects the final extended API and UI behavior."
+  ]
+}

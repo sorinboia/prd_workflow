@@ -1,0 +1,37 @@
+{
+  "task_id": "TASK-002",
+  "title": "Build the frontend shell",
+  "source_prd_id": "PRD-BASE-001",
+  "requirement_refs": [
+    "FR-002",
+    "FR-004",
+    "FR-005"
+  ],
+  "dependencies": [],
+  "status": "done",
+  "priority": 2,
+  "agent_id": "AGENT-AUTO-TASK-002",
+  "assignment_id": "ASN-002",
+  "session_id": "SESSION-2026-03-18-002",
+  "created_at": "2026-03-18T12:01:58.935Z",
+  "updated_at": "2026-03-18T12:05:10.150Z",
+  "progress_notes": [
+    "Task created from manifest application.",
+    "Assigned to AGENT-AUTO-TASK-002 through ASN-002.",
+    "Work started in session SESSION-2026-03-18-002.",
+    "Created the baseline page structure and wired in the required interface-contract IDs.",
+    "Added the create-item form for title, category, and status.",
+    "Added summary counters, the status filter, and the retro-item list container.",
+    "Task moved to done."
+  ],
+  "artifacts_changed": [
+    "projects/release-retro-board/app/public/index.html"
+  ],
+  "blocked_by": [],
+  "next_steps": [],
+  "handoff_summary": "Built the frontend HTML shell with the required form, counters, filter, list, and empty state.",
+  "done_criteria": [
+    "The HTML includes the form, counters, filter, item list, and empty state.",
+    "The page loads styles.css and app.js."
+  ]
+}

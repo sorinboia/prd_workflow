@@ -1,0 +1,39 @@
+{
+  "task_id": "TASK-201",
+  "title": "Extend backend item shape for owner and theme",
+  "source_prd_id": "CPRD-001",
+  "requirement_refs": [
+    "CFR-001"
+  ],
+  "dependencies": [
+    "TASK-001"
+  ],
+  "status": "done",
+  "priority": 1,
+  "agent_id": "AGENT-AUTO-TASK-201",
+  "assignment_id": "ASN-006",
+  "session_id": "SESSION-2026-03-18-006",
+  "created_at": "2026-03-18T12:16:34.354Z",
+  "updated_at": "2026-03-18T12:19:21.296Z",
+  "progress_notes": [
+    "Task created from manifest application.",
+    "Task is ready after dependencies completed.",
+    "Assigned to AGENT-AUTO-TASK-201 through ASN-006.",
+    "Work started in session SESSION-2026-03-18-006.",
+    "Extended the API validation rules for owner and theme.",
+    "Added normalization so stored baseline items default missing owner and theme values.",
+    "Updated the seed data to include the extended fields.",
+    "Task moved to done."
+  ],
+  "artifacts_changed": [
+    "projects/release-retro-board/app/server.js",
+    "projects/release-retro-board/app/data/items.json"
+  ],
+  "blocked_by": [],
+  "next_steps": [],
+  "handoff_summary": "Extended the backend contract to persist owner and theme while normalizing older stored items.",
+  "done_criteria": [
+    "Existing stored items remain readable after normalization.",
+    "New items persist owner and theme through the API."
+  ]
+}

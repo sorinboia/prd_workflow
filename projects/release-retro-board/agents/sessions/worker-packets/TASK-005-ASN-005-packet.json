@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "task_id": "TASK-005",
+  "assignment_id": "ASN-005",
+  "session_id": "SESSION-2026-03-18-005",
+  "project_dir": "/mnt/c/Users/boiangiu/Desktop/AI_Projects/PRD_Workflow/projects/release-retro-board",
+  "source_prd_path": "/mnt/c/Users/boiangiu/Desktop/AI_Projects/PRD_Workflow/projects/release-retro-board/prds/base/PRD-BASE-001-release-retro-board.md",
+  "manifest_path": "/mnt/c/Users/boiangiu/Desktop/AI_Projects/PRD_Workflow/projects/release-retro-board/tasks/manifests/TM-001-base.md",
+  "manifest_excerpt": "### TASK-005: Document and verify the baseline app\n\n- Source PRD: `PRD-BASE-001`\n- Requirement Refs: `FR-001`, `FR-002`, `FR-003`, `FR-006`\n- Depends On: `TASK-001`, `TASK-002`, `TASK-003`, `TASK-004`\n- Priority: `5`\n- Suggested Owner Type: `reviewer`\n- Owned Files:\n  - `projects/release-retro-board/app/README.md`\n- Interface Ownership:\n  - `Consumes the final integrated behavior.`\n- Definition of Done:\n  - `The README explains how to run the server and verify the app.`\n  - `The checklist covers create, filter, reload, and persistence behavior.`\n- Deliverables:\n  - `projects/release-retro-board/app/README.md`",
+  "task_status": {
+    "task_id": "TASK-005",
+    "title": "Document and verify the baseline app",
+    "source_prd_id": "PRD-BASE-001",
+    "requirement_refs": [
+      "FR-001",
+      "FR-002",
+      "FR-003",
+      "FR-006"
+    ],
+    "dependencies": [
+      "TASK-001",
+      "TASK-002",
+      "TASK-003",
+      "TASK-004"
+    ],
+    "status": "in_progress",
+    "priority": 5,
+    "agent_id": "AGENT-AUTO-TASK-005",
+    "assignment_id": "ASN-005",
+    "session_id": "SESSION-2026-03-18-005",
+    "created_at": "2026-03-18T12:01:58.935Z",
+    "updated_at": "2026-03-18T12:09:13.390Z",
+    "progress_notes": [
+      "Task created from manifest application.",
+      "Task is ready after dependencies completed.",
+      "Assigned to AGENT-AUTO-TASK-005 through ASN-005.",
+      "Work started in session SESSION-2026-03-18-005."
+    ],
+    "artifacts_changed": [],
+    "blocked_by": [],
+    "next_steps": [],
+    "handoff_summary": "",
+    "done_criteria": [
+      "The README explains how to run the server and verify the app.",
+      "The checklist covers create, filter, reload, and persistence behavior."
+    ]
+  },
+  "expected_result_path": "/mnt/c/Users/boiangiu/Desktop/AI_Projects/PRD_Workflow/projects/release-retro-board/agents/sessions/worker-results/TASK-005-ASN-005-result.json",
+  "prompt_template": "worker-execution/v1",
+  "prompt": "You are executing one task inside a PRD workflow orchestrator.\n\nRules:\n- Work only on the assigned task.\n- Respect the manifest excerpt and current task-state context.\n- Do not mutate workflow state directly unless explicitly instructed by the orchestrator.\n- Return JSON only to the expected result path.\n\nTask ID:\nTASK-005\n\nAssignment ID:\nASN-005\n\nSession ID:\nSESSION-2026-03-18-005\n\nProject directory:\n/mnt/c/Users/boiangiu/Desktop/AI_Projects/PRD_Workflow/projects/release-retro-board\n\nSource PRD path:\n/mnt/c/Users/boiangiu/Desktop/AI_Projects/PRD_Workflow/projects/release-retro-board/prds/base/PRD-BASE-001-release-retro-board.md\n\nManifest excerpt:\n### TASK-005: Document and verify the baseline app\n\n- Source PRD: `PRD-BASE-001`\n- Requirement Refs: `FR-001`, `FR-002`, `FR-003`, `FR-006`\n- Depends On: `TASK-001`, `TASK-002`, `TASK-003`, `TASK-004`\n- Priority: `5`\n- Suggested Owner Type: `reviewer`\n- Owned Files:\n  - `projects/release-retro-board/app/README.md`\n- Interface Ownership:\n  - `Consumes the final integrated behavior.`\n- Definition of Done:\n  - `The README explains how to run the server and verify the app.`\n  - `The checklist covers create, filter, reload, and persistence behavior.`\n- Deliverables:\n  - `projects/release-retro-board/app/README.md`\n\nCurrent task status JSON:\n{\n  \"task_id\": \"TASK-005\",\n  \"title\": \"Document and verify the baseline app\",\n  \"source_prd_id\": \"PRD-BASE-001\",\n  \"requirement_refs\": [\n    \"FR-001\",\n    \"FR-002\",\n    \"FR-003\",\n    \"FR-006\"\n  ],\n  \"dependencies\": [\n    \"TASK-001\",\n    \"TASK-002\",\n    \"TASK-003\",\n    \"TASK-004\"\n  ],\n  \"status\": \"in_progress\",\n  \"priority\": 5,\n  \"agent_id\": \"AGENT-AUTO-TASK-005\",\n  \"assignment_id\": \"ASN-005\",\n  \"session_id\": \"SESSION-2026-03-18-005\",\n  \"created_at\": \"2026-03-18T12:01:58.935Z\",\n  \"updated_at\": \"2026-03-18T12:09:13.390Z\",\n  \"progress_notes\": [\n    \"Task created from manifest application.\",\n    \"Task is ready after dependencies completed.\",\n    \"Assigned to AGENT-AUTO-TASK-005 through ASN-005.\",\n    \"Work started in session SESSION-2026-03-18-005.\"\n  ],\n  \"artifacts_changed\": [],\n  \"blocked_by\": [],\n  \"next_steps\": [],\n  \"handoff_summary\": \"\",\n  \"done_criteria\": [\n    \"The README explains how to run the server and verify the app.\",\n    \"The checklist covers create, filter, reload, and persistence behavior.\"\n  ]\n}\n\nWrite the worker result JSON to:\n/mnt/c/Users/boiangiu/Desktop/AI_Projects/PRD_Workflow/projects/release-retro-board/agents/sessions/worker-results/TASK-005-ASN-005-result.json\n\nReturn JSON with:\n- outcome: completed | progress | blocked | failed | handoff_needed\n- summary\n- progress_notes\n- artifacts_changed\n- next_steps\n- blocked_by\n- handoff_recommendation\n- confidence: high | medium | low\n- optional final_status: done | review\n"
+}

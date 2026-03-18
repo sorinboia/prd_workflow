@@ -1,0 +1,17 @@
+assignment_id: ASN-006
+task_id: TASK-201
+agent_id: AGENT-AUTO-TASK-201
+agent_role: worker
+status: completed
+started_at: '2026-03-18T12:17:17.999Z'
+updated_at: '2026-03-18T12:19:21.296Z'
+session_id: SESSION-2026-03-18-006
+source_prd_id: CPRD-001
+requires_handoff: false
+handoff_to: ''
+handoff_summary: Extended the backend contract to persist owner and theme while normalizing older stored items.
+constraints:
+  - This assignment is orchestrator-managed.
+  - Return structured worker results and do not mutate workflow state directly.
+  - Respect owned files and interface contracts from the manifest.
+artifacts_expected: []

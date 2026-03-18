@@ -1,0 +1,17 @@
+assignment_id: ASN-005
+task_id: TASK-005
+agent_id: AGENT-AUTO-TASK-005
+agent_role: worker
+status: completed
+started_at: '2026-03-18T12:09:10.443Z'
+updated_at: '2026-03-18T12:12:43.022Z'
+session_id: SESSION-2026-03-18-005
+source_prd_id: PRD-BASE-001
+requires_handoff: false
+handoff_to: ''
+handoff_summary: Baseline README and verification notes accepted after API smoke checks.
+constraints:
+  - This assignment is orchestrator-managed.
+  - Return structured worker results and do not mutate workflow state directly.
+  - Respect owned files and interface contracts from the manifest.
+artifacts_expected: []

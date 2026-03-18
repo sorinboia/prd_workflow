@@ -1,0 +1,17 @@
+assignment_id: ASN-004
+task_id: TASK-004
+agent_id: AGENT-AUTO-TASK-004
+agent_role: worker
+status: completed
+started_at: '2026-03-18T12:05:20.599Z'
+updated_at: '2026-03-18T12:09:04.817Z'
+session_id: SESSION-2026-03-18-004
+source_prd_id: PRD-BASE-001
+requires_handoff: false
+handoff_to: ''
+handoff_summary: Implemented the frontend behavior for loading, creating, counting, and filtering retro items against the local API.
+constraints:
+  - This assignment is orchestrator-managed.
+  - Return structured worker results and do not mutate workflow state directly.
+  - Respect owned files and interface contracts from the manifest.
+artifacts_expected: []

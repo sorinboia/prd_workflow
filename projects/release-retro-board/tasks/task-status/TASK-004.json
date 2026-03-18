@@ -1,0 +1,42 @@
+{
+  "task_id": "TASK-004",
+  "title": "Implement frontend behavior",
+  "source_prd_id": "PRD-BASE-001",
+  "requirement_refs": [
+    "FR-002",
+    "FR-004",
+    "FR-005"
+  ],
+  "dependencies": [
+    "TASK-001",
+    "TASK-002"
+  ],
+  "status": "done",
+  "priority": 4,
+  "agent_id": "AGENT-AUTO-TASK-004",
+  "assignment_id": "ASN-004",
+  "session_id": "SESSION-2026-03-18-004",
+  "created_at": "2026-03-18T12:01:58.935Z",
+  "updated_at": "2026-03-18T12:09:04.817Z",
+  "progress_notes": [
+    "Task created from manifest application.",
+    "Task is ready after dependencies completed.",
+    "Assigned to AGENT-AUTO-TASK-004 through ASN-004.",
+    "Work started in session SESSION-2026-03-18-004.",
+    "Added API-backed loading for the baseline retro items.",
+    "Wired the create-item form to POST new retro items without replacing the HTML shell.",
+    "Implemented status filtering and live counter updates in the browser UI.",
+    "Task moved to done."
+  ],
+  "artifacts_changed": [
+    "projects/release-retro-board/app/public/app.js"
+  ],
+  "blocked_by": [],
+  "next_steps": [],
+  "handoff_summary": "Implemented the frontend behavior for loading, creating, counting, and filtering retro items against the local API.",
+  "done_criteria": [
+    "The app fetches items from the API.",
+    "The form creates items through the API.",
+    "Counters and status filtering update correctly."
+  ]
+}

@@ -1,0 +1,19 @@
+assignment_id: ASN-008
+task_id: TASK-203
+agent_id: AGENT-AUTO-TASK-203
+agent_role: worker
+status: completed
+started_at: '2026-03-18T12:19:44.194Z'
+updated_at: '2026-03-18T12:21:20.617Z'
+session_id: SESSION-2026-03-18-008
+source_prd_id: CPRD-001
+requires_handoff: false
+handoff_to: ''
+handoff_summary: >-
+  Extended the frontend behavior to submit owner and theme fields, render them in each card, and filter the board by
+  theme.
+constraints:
+  - This assignment is orchestrator-managed.
+  - Return structured worker results and do not mutate workflow state directly.
+  - Respect owned files and interface contracts from the manifest.
+artifacts_expected: []

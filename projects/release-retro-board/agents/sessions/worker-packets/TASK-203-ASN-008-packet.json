@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "task_id": "TASK-203",
+  "assignment_id": "ASN-008",
+  "session_id": "SESSION-2026-03-18-008",
+  "project_dir": "/mnt/c/Users/boiangiu/Desktop/AI_Projects/PRD_Workflow/projects/release-retro-board",
+  "source_prd_path": "/mnt/c/Users/boiangiu/Desktop/AI_Projects/PRD_Workflow/projects/release-retro-board/prds/changes/CPRD-001-owner-and-theme.md",
+  "manifest_path": "/mnt/c/Users/boiangiu/Desktop/AI_Projects/PRD_Workflow/projects/release-retro-board/tasks/manifests/TM-002-change.md",
+  "manifest_excerpt": "### TASK-203: Extend frontend behavior for owner and theme rendering\n\n- Source PRD: `CPRD-001`\n- Requirement Refs: `CFR-002`, `CFR-003`\n- Depends On: `TASK-201`, `TASK-202`, `TASK-004`\n- Priority: `3`\n- Suggested Owner Type: `frontend`\n- Owned Files:\n  - `projects/release-retro-board/app/public/app.js`\n- Interface Ownership:\n  - `Consumes the extended API and DOM contracts without redefining them.`\n- Definition of Done:\n  - `The app submits owner and theme for new items.`\n  - `Rendered items show owner and theme.`\n  - `The theme filter updates the visible list immediately.`\n- Deliverables:\n  - `projects/release-retro-board/app/public/app.js`",
+  "task_status": {
+    "task_id": "TASK-203",
+    "title": "Extend frontend behavior for owner and theme rendering",
+    "source_prd_id": "CPRD-001",
+    "requirement_refs": [
+      "CFR-002",
+      "CFR-003"
+    ],
+    "dependencies": [
+      "TASK-201",
+      "TASK-202",
+      "TASK-004"
+    ],
+    "status": "in_progress",
+    "priority": 3,
+    "agent_id": "AGENT-AUTO-TASK-203",
+    "assignment_id": "ASN-008",
+    "session_id": "SESSION-2026-03-18-008",
+    "created_at": "2026-03-18T12:16:34.354Z",
+    "updated_at": "2026-03-18T12:19:46.796Z",
+    "progress_notes": [
+      "Task created from manifest application.",
+      "Task is ready after dependencies completed.",
+      "Assigned to AGENT-AUTO-TASK-203 through ASN-008.",
+      "Work started in session SESSION-2026-03-18-008."
+    ],
+    "artifacts_changed": [],
+    "blocked_by": [],
+    "next_steps": [],
+    "handoff_summary": "",
+    "done_criteria": [
+      "The app submits owner and theme for new items.",
+      "Rendered items show owner and theme.",
+      "The theme filter updates the visible list immediately."
+    ]
+  },
+  "expected_result_path": "/mnt/c/Users/boiangiu/Desktop/AI_Projects/PRD_Workflow/projects/release-retro-board/agents/sessions/worker-results/TASK-203-ASN-008-result.json",
+  "prompt_template": "worker-execution/v1",
+  "prompt": "You are executing one task inside a PRD workflow orchestrator.\n\nRules:\n- Work only on the assigned task.\n- Respect the manifest excerpt and current task-state context.\n- Do not mutate workflow state directly unless explicitly instructed by the orchestrator.\n- Return JSON only to the expected result path.\n\nTask ID:\nTASK-203\n\nAssignment ID:\nASN-008\n\nSession ID:\nSESSION-2026-03-18-008\n\nProject directory:\n/mnt/c/Users/boiangiu/Desktop/AI_Projects/PRD_Workflow/projects/release-retro-board\n\nSource PRD path:\n/mnt/c/Users/boiangiu/Desktop/AI_Projects/PRD_Workflow/projects/release-retro-board/prds/changes/CPRD-001-owner-and-theme.md\n\nManifest excerpt:\n### TASK-203: Extend frontend behavior for owner and theme rendering\n\n- Source PRD: `CPRD-001`\n- Requirement Refs: `CFR-002`, `CFR-003`\n- Depends On: `TASK-201`, `TASK-202`, `TASK-004`\n- Priority: `3`\n- Suggested Owner Type: `frontend`\n- Owned Files:\n  - `projects/release-retro-board/app/public/app.js`\n- Interface Ownership:\n  - `Consumes the extended API and DOM contracts without redefining them.`\n- Definition of Done:\n  - `The app submits owner and theme for new items.`\n  - `Rendered items show owner and theme.`\n  - `The theme filter updates the visible list immediately.`\n- Deliverables:\n  - `projects/release-retro-board/app/public/app.js`\n\nCurrent task status JSON:\n{\n  \"task_id\": \"TASK-203\",\n  \"title\": \"Extend frontend behavior for owner and theme rendering\",\n  \"source_prd_id\": \"CPRD-001\",\n  \"requirement_refs\": [\n    \"CFR-002\",\n    \"CFR-003\"\n  ],\n  \"dependencies\": [\n    \"TASK-201\",\n    \"TASK-202\",\n    \"TASK-004\"\n  ],\n  \"status\": \"in_progress\",\n  \"priority\": 3,\n  \"agent_id\": \"AGENT-AUTO-TASK-203\",\n  \"assignment_id\": \"ASN-008\",\n  \"session_id\": \"SESSION-2026-03-18-008\",\n  \"created_at\": \"2026-03-18T12:16:34.354Z\",\n  \"updated_at\": \"2026-03-18T12:19:46.796Z\",\n  \"progress_notes\": [\n    \"Task created from manifest application.\",\n    \"Task is ready after dependencies completed.\",\n    \"Assigned to AGENT-AUTO-TASK-203 through ASN-008.\",\n    \"Work started in session SESSION-2026-03-18-008.\"\n  ],\n  \"artifacts_changed\": [],\n  \"blocked_by\": [],\n  \"next_steps\": [],\n  \"handoff_summary\": \"\",\n  \"done_criteria\": [\n    \"The app submits owner and theme for new items.\",\n    \"Rendered items show owner and theme.\",\n    \"The theme filter updates the visible list immediately.\"\n  ]\n}\n\nWrite the worker result JSON to:\n/mnt/c/Users/boiangiu/Desktop/AI_Projects/PRD_Workflow/projects/release-retro-board/agents/sessions/worker-results/TASK-203-ASN-008-result.json\n\nReturn JSON with:\n- outcome: completed | progress | blocked | failed | handoff_needed\n- summary\n- progress_notes\n- artifacts_changed\n- next_steps\n- blocked_by\n- handoff_recommendation\n- confidence: high | medium | low\n- optional final_status: done | review\n"
+}

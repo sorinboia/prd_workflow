@@ -1,0 +1,98 @@
+{
+  "manifest_id": "TM-002",
+  "source_prd_id": "CPRD-001",
+  "generated_on": "2026-03-18",
+  "status": "completed",
+  "interface_contract": [
+    "API item shape: `{ id, title, category, status, owner, theme, createdAt }`",
+    "owner input: `#retro-owner`",
+    "theme select: `#retro-theme`",
+    "theme filter: `#filter-theme`",
+    "Existing DOM ownership remains with the baseline shell and the change shell task for the new controls.",
+    "JS must consume the extended API and DOM contracts without replacing either."
+  ],
+  "tasks": [
+    {
+      "task_id": "TASK-201",
+      "title": "Extend backend item shape for owner and theme",
+      "requirement_refs": ["CFR-001"],
+      "dependencies": ["TASK-001"],
+      "priority": 1,
+      "suggested_owner_type": "backend",
+      "owned_files": [
+        "projects/release-retro-board/app/server.js",
+        "projects/release-retro-board/app/data/items.json"
+      ],
+      "interface_ownership": "Owns the API shape extension and normalization logic.",
+      "definition_of_done": [
+        "Existing stored items remain readable after normalization.",
+        "New items persist owner and theme through the API."
+      ],
+      "deliverables": [
+        "projects/release-retro-board/app/server.js",
+        "projects/release-retro-board/app/data/items.json"
+      ]
+    },
+    {
+      "task_id": "TASK-202",
+      "title": "Extend the frontend shell for owner and theme",
+      "requirement_refs": ["CFR-002", "CFR-003"],
+      "dependencies": ["TASK-002", "TASK-003"],
+      "priority": 2,
+      "suggested_owner_type": "frontend",
+      "owned_files": [
+        "projects/release-retro-board/app/public/index.html",
+        "projects/release-retro-board/app/public/styles.css"
+      ],
+      "interface_ownership": "Owns the new owner and theme controls plus their presentation.",
+      "definition_of_done": [
+        "The form includes owner and theme inputs.",
+        "The filter area includes a theme filter.",
+        "The layout remains usable on mobile and desktop."
+      ],
+      "deliverables": [
+        "projects/release-retro-board/app/public/index.html",
+        "projects/release-retro-board/app/public/styles.css"
+      ]
+    },
+    {
+      "task_id": "TASK-203",
+      "title": "Extend frontend behavior for owner and theme rendering",
+      "requirement_refs": ["CFR-002", "CFR-003"],
+      "dependencies": ["TASK-201", "TASK-202", "TASK-004"],
+      "priority": 3,
+      "suggested_owner_type": "frontend",
+      "owned_files": [
+        "projects/release-retro-board/app/public/app.js"
+      ],
+      "interface_ownership": "Consumes the extended API and DOM contracts without redefining them.",
+      "definition_of_done": [
+        "The app submits owner and theme for new items.",
+        "Rendered items show owner and theme.",
+        "The theme filter updates the visible list immediately."
+      ],
+      "deliverables": [
+        "projects/release-retro-board/app/public/app.js"
+      ]
+    },
+    {
+      "task_id": "TASK-204",
+      "title": "Update docs and verification for the change PRD",
+      "requirement_refs": ["CFR-001", "CFR-002", "CFR-003"],
+      "dependencies": ["TASK-201", "TASK-202", "TASK-203"],
+      "priority": 4,
+      "suggested_owner_type": "reviewer",
+      "owned_files": [
+        "projects/release-retro-board/app/README.md"
+      ],
+      "interface_ownership": "Consumes the final changed behavior.",
+      "definition_of_done": [
+        "README includes owner and theme verification steps.",
+        "README reflects the final extended API and UI behavior."
+      ],
+      "deliverables": [
+        "projects/release-retro-board/app/README.md"
+      ]
+    }
+  ]
+}

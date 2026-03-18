@@ -1,0 +1,122 @@
+{
+  "manifest_id": "TM-001",
+  "source_prd_id": "PRD-BASE-001",
+  "generated_on": "2026-03-18",
+  "status": "completed",
+  "interface_contract": [
+    "API routes: `GET /api/items`, `POST /api/items`",
+    "API item shape: `{ id, title, category, status, createdAt }`",
+    "HTML form: `#retro-form`",
+    "title input: `#retro-title`",
+    "category input: `#retro-category`",
+    "status select: `#retro-status`",
+    "status filter: `#filter-status`",
+    "total counter: `#count-total`",
+    "open counter: `#count-open`",
+    "investigate counter: `#count-investigate`",
+    "resolved counter: `#count-resolved`",
+    "item list: `#retro-list`",
+    "empty state: `#empty-state`"
+  ],
+  "tasks": [
+    {
+      "task_id": "TASK-001",
+      "title": "Implement the local API and persistence",
+      "requirement_refs": ["FR-001", "FR-002", "FR-003"],
+      "dependencies": [],
+      "priority": 1,
+      "suggested_owner_type": "backend",
+      "owned_files": [
+        "projects/release-retro-board/app/server.js",
+        "projects/release-retro-board/app/data/items.json"
+      ],
+      "interface_ownership": "Owns the baseline API routes and baseline item shape.",
+      "definition_of_done": [
+        "GET /api/items returns persisted retro items.",
+        "POST /api/items validates and persists title, category, and status.",
+        "The server serves the static frontend files."
+      ],
+      "deliverables": [
+        "projects/release-retro-board/app/server.js",
+        "projects/release-retro-board/app/data/items.json"
+      ]
+    },
+    {
+      "task_id": "TASK-002",
+      "title": "Build the frontend shell",
+      "requirement_refs": ["FR-002", "FR-004", "FR-005"],
+      "dependencies": [],
+      "priority": 2,
+      "suggested_owner_type": "frontend",
+      "owned_files": [
+        "projects/release-retro-board/app/public/index.html"
+      ],
+      "interface_ownership": "Owns the frontend DOM structure and required element IDs.",
+      "definition_of_done": [
+        "The HTML includes the form, counters, filter, item list, and empty state.",
+        "The page loads styles.css and app.js."
+      ],
+      "deliverables": [
+        "projects/release-retro-board/app/public/index.html"
+      ]
+    },
+    {
+      "task_id": "TASK-003",
+      "title": "Style the frontend shell",
+      "requirement_refs": ["FR-004", "FR-005"],
+      "dependencies": ["TASK-002"],
+      "priority": 3,
+      "suggested_owner_type": "frontend",
+      "owned_files": [
+        "projects/release-retro-board/app/public/styles.css"
+      ],
+      "interface_ownership": "Consumes the frontend DOM contract and must not redefine it.",
+      "definition_of_done": [
+        "The layout is responsive.",
+        "Counters, form controls, filters, and retro cards are visually distinct."
+      ],
+      "deliverables": [
+        "projects/release-retro-board/app/public/styles.css"
+      ]
+    },
+    {
+      "task_id": "TASK-004",
+      "title": "Implement frontend behavior",
+      "requirement_refs": ["FR-002", "FR-004", "FR-005"],
+      "dependencies": ["TASK-001", "TASK-002"],
+      "priority": 4,
+      "suggested_owner_type": "frontend",
+      "owned_files": [
+        "projects/release-retro-board/app/public/app.js"
+      ],
+      "interface_ownership": "Consumes the API contract from TASK-001 and the DOM contract from TASK-002.",
+      "definition_of_done": [
+        "The app fetches items from the API.",
+        "The form creates items through the API.",
+        "Counters and status filtering update correctly."
+      ],
+      "deliverables": [
+        "projects/release-retro-board/app/public/app.js"
+      ]
+    },
+    {
+      "task_id": "TASK-005",
+      "title": "Document and verify the baseline app",
+      "requirement_refs": ["FR-001", "FR-002", "FR-003", "FR-006"],
+      "dependencies": ["TASK-001", "TASK-002", "TASK-003", "TASK-004"],
+      "priority": 5,
+      "suggested_owner_type": "reviewer",
+      "owned_files": [
+        "projects/release-retro-board/app/README.md"
+      ],
+      "interface_ownership": "Consumes the final integrated behavior.",
+      "definition_of_done": [
+        "The README explains how to run the server and verify the app.",
+        "The checklist covers create, filter, reload, and persistence behavior."
+      ],
+      "deliverables": [
+        "projects/release-retro-board/app/README.md"
+      ]
+    }
+  ]
+}

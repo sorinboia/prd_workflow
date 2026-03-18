@@ -435,3 +435,272 @@ test("orchestrate next, packets, and invalid results support the Codex operator 
   const approvals = JSON.parse((await run(["orchestrate", "approvals", "--project", "projects/zeta-lab"], tempDir)).stdout);
   assert.equal(Array.isArray(approvals), true);
 });
+
+test("task update preserves commas inside one note entry", async () => {
+  const tempDir = await mkdtemp(path.join(os.tmpdir(), "prd-workflow-note-"));
+  await run(["init", "--slug", "eta-lab", "--name", "Eta Lab", "--project-id", "PROJECT-905"], tempDir);
+
+  const proposalPath = path.join(tempDir, "proposal.json");
+  await writeFile(
+    proposalPath,
+    JSON.stringify(
+      {
+        manifest_id: "TM-401",
+        source_prd_id: "PRD-BASE-001",
+        generated_on: "2026-03-18",
+        status: "draft",
+        interface_contract: [],
+        tasks: [
+          {
+            task_id: "TASK-401",
+            title: "Write one note",
+            requirement_refs: ["FR-001"],
+            dependencies: [],
+            priority: 1,
+            suggested_owner_type: "reviewer",
+            owned_files: ["projects/eta-lab/app/README.md"],
+            interface_ownership: "Consumes the final behavior.",
+            definition_of_done: ["One note exists"],
+            deliverables: ["projects/eta-lab/app/README.md"]
+          }
+        ]
+      },
+      null,
+      2
+    ),
+    "utf8"
+  );
+
+  await run(
+    [
+      "manifest",
+      "apply",
+      "--project",
+      "projects/eta-lab",
+      "--proposal",
+      proposalPath,
+      "--file",
+      "TM-401-base.md"
+    ],
+    tempDir
+  );
+
+  await run(
+    ["task", "update", "--project", "projects/eta-lab", "--task", "TASK-401", "--note", "Added title, category, and status fields."],
+    tempDir
+  );
+
+  const task = JSON.parse(
+    await readFile(path.join(tempDir, "projects", "eta-lab", "tasks", "task-status", "TASK-401.json"), "utf8")
+  );
+
+  assert.equal(task.progress_notes.includes("Added title, category, and status fields."), true);
+  assert.equal(task.progress_notes.includes("category"), false);
+});
+
+test("state refresh rolls accepted change PRDs into project state", async () => {
+  const tempDir = await mkdtemp(path.join(os.tmpdir(), "prd-workflow-change-rollup-"));
+  await run(["init", "--slug", "theta-lab", "--name", "Theta Lab", "--project-id", "PROJECT-906"], tempDir);
+
+  const baseProposalPath = path.join(tempDir, "base-proposal.json");
+  await writeFile(
+    baseProposalPath,
+    JSON.stringify(
+      {
+        manifest_id: "TM-501",
+        source_prd_id: "PRD-BASE-001",
+        generated_on: "2026-03-18",
+        status: "draft",
+        interface_contract: [],
+        tasks: [
+          {
+            task_id: "TASK-501",
+            title: "Baseline task",
+            requirement_refs: ["FR-001"],
+            dependencies: [],
+            priority: 1,
+            suggested_owner_type: "backend",
+            owned_files: ["projects/theta-lab/app/server.js"],
+            interface_ownership: "Owns the baseline API.",
+            definition_of_done: ["Baseline task exists"],
+            deliverables: ["projects/theta-lab/app/server.js"]
+          }
+        ]
+      },
+      null,
+      2
+    ),
+    "utf8"
+  );
+
+  const changeProposalPath = path.join(tempDir, "change-proposal.json");
+  await writeFile(
+    changeProposalPath,
+    JSON.stringify(
+      {
+        manifest_id: "TM-502",
+        source_prd_id: "CPRD-001",
+        generated_on: "2026-03-18",
+        status: "draft",
+        interface_contract: [],
+        tasks: [
+          {
+            task_id: "TASK-502",
+            title: "Change task",
+            requirement_refs: ["CFR-001"],
+            dependencies: ["TASK-501"],
+            priority: 2,
+            suggested_owner_type: "frontend",
+            owned_files: ["projects/theta-lab/app/index.html"],
+            interface_ownership: "Extends the baseline UI.",
+            definition_of_done: ["Change task exists"],
+            deliverables: ["projects/theta-lab/app/index.html"]
+          }
+        ]
+      },
+      null,
+      2
+    ),
+    "utf8"
+  );
+
+  await run(
+    [
+      "manifest",
+      "apply",
+      "--project",
+      "projects/theta-lab",
+      "--proposal",
+      baseProposalPath,
+      "--file",
+      "TM-501-base.md"
+    ],
+    tempDir
+  );
+
+  await run(
+    [
+      "manifest",
+      "apply",
+      "--project",
+      "projects/theta-lab",
+      "--proposal",
+      changeProposalPath,
+      "--file",
+      "TM-502-change.md"
+    ],
+    tempDir
+  );
+
+  const state = JSON.parse(
+    await readFile(path.join(tempDir, "projects", "theta-lab", "state", "project-state.json"), "utf8")
+  );
+
+  assert.deepEqual(state.accepted_change_prds, ["CPRD-001"]);
+});
+
+test("orchestrator status becomes completed when all tasks are done", async () => {
+  const tempDir = await mkdtemp(path.join(os.tmpdir(), "prd-workflow-complete-"));
+  const briefPath = path.join(tempDir, "brief.md");
+  await writeFile(briefPath, "Build a tiny completed workflow.", "utf8");
+
+  await run(
+    [
+      "orchestrate",
+      "bootstrap",
+      "--slug",
+      "iota-lab",
+      "--name",
+      "Iota Lab",
+      "--project-id",
+      "PROJECT-907",
+      "--brief",
+      briefPath
+    ],
+    tempDir
+  );
+
+  const projectDir = path.join(tempDir, "projects", "iota-lab");
+  const prdPath = path.join(projectDir, "prds", "base", "PRD-BASE-001-iota-lab.md");
+  await run(["orchestrate", "approve-prd", "--project", "projects/iota-lab", "--prd", prdPath], tempDir);
+
+  const proposalPath = path.join(tempDir, "proposal.json");
+  await writeFile(
+    proposalPath,
+    JSON.stringify(
+      {
+        manifest_id: "TM-601",
+        source_prd_id: "PRD-BASE-001",
+        generated_on: "2026-03-18",
+        status: "draft",
+        interface_contract: [],
+        tasks: [
+          {
+            task_id: "TASK-601",
+            title: "Complete one task",
+            requirement_refs: ["FR-001"],
+            dependencies: [],
+            priority: 1,
+            suggested_owner_type: "worker",
+            owned_files: ["projects/iota-lab/app/README.md"],
+            interface_ownership: "Consumes the final behavior.",
+            definition_of_done: ["Task completes"],
+            deliverables: ["projects/iota-lab/app/README.md"]
+          }
+        ]
+      },
+      null,
+      2
+    ),
+    "utf8"
+  );
+
+  await run(
+    [
+      "orchestrate",
+      "approve-manifest",
+      "--project",
+      "projects/iota-lab",
+      "--proposal",
+      proposalPath,
+      "--manifest-file",
+      "TM-601-base.md"
+    ],
+    tempDir
+  );
+
+  await run(["orchestrate", "run", "--project", "projects/iota-lab"], tempDir);
+
+  const stateAfterDispatch = JSON.parse(
+    await readFile(path.join(projectDir, "agents", "sessions", "orchestrator-state.json"), "utf8")
+  );
+
+  await writeFile(
+    stateAfterDispatch.active_workers[0].result_file,
+    JSON.stringify(
+      {
+        outcome: "completed",
+        summary: "Task completed cleanly.",
+        progress_notes: ["Completed the single task."],
+        artifacts_changed: ["projects/iota-lab/app/README.md"],
+        next_steps: [],
+        blocked_by: [],
+        handoff_recommendation: "",
+        confidence: "high",
+        final_status: "done"
+      },
+      null,
+      2
+    ),
+    "utf8"
+  );
+
+  await run(["orchestrate", "run", "--project", "projects/iota-lab"], tempDir);
+
+  const finalState = JSON.parse(
+    await readFile(path.join(projectDir, "agents", "sessions", "orchestrator-state.json"), "utf8")
+  );
+
+  assert.equal(finalState.status, "completed");
+  assert.equal(finalState.current_phase, "completed");
+});

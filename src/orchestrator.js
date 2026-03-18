@@ -752,6 +752,11 @@ async function syncOrchestratorStatus(projectDir, state) {
     state.current_phase = "execution";
     return;
   }
+  if (tasks.length > 0 && tasks.every((task) => new Set(["done", "cancelled"]).has(task.status))) {
+    state.status = "completed";
+    state.current_phase = "completed";
+    return;
+  }
   if (tasks.length > 0 && tasks.every((task) => new Set(["done", "review", "cancelled"]).has(task.status))) {
     state.status = "awaiting_final_approval";
     state.current_phase = "review";

@@ -116,14 +116,20 @@ function required(options, name) {
   return value;
 }
 
-function listify(value) {
+function listify(value, { splitCommas = true } = {}) {
   if (value === undefined) {
     return [];
   }
   if (Array.isArray(value)) {
-    return value.flatMap((item) => item.split(",")).map((item) => item.trim()).filter(Boolean);
+    if (splitCommas) {
+      return value.flatMap((item) => item.split(",")).map((item) => item.trim()).filter(Boolean);
+    }
+    return value.map((item) => String(item).trim()).filter(Boolean);
   }
-  return String(value).split(",").map((item) => item.trim()).filter(Boolean);
+  if (splitCommas) {
+    return String(value).split(",").map((item) => item.trim()).filter(Boolean);
+  }
+  return [String(value).trim()].filter(Boolean);
 }
 
 function nowIso() {
@@ -419,6 +425,7 @@ async function refreshProjectState(projectDir) {
       return match ? match[1] : null;
     })
     .filter(Boolean);
+  state.accepted_change_prds = [...new Set(tasks.map((task) => task.source_prd_id).filter((id) => /^CPRD-\d+[A-Z]?$/.test(id)))];
   state.updated_at = nowIso();
 
   await saveProjectState(projectDir, state);
@@ -661,9 +668,9 @@ async function updateTask(options) {
   const projectDir = projectPath(required(options, "project"));
   const task = await loadTask(projectDir, required(options, "task"));
   task.updated_at = nowIso();
-  const notes = listify(options.note);
+  const notes = listify(options.note, { splitCommas: false });
   const artifacts = listify(options.artifact);
-  const nextSteps = listify(options["next-step"]);
+  const nextSteps = listify(options["next-step"], { splitCommas: false });
   task.progress_notes.push(...notes);
   task.artifacts_changed = [...new Set([...task.artifacts_changed, ...artifacts])];
   task.next_steps = [...new Set([...task.next_steps, ...nextSteps])];
@@ -681,7 +688,7 @@ async function blockTask(options) {
   const assignment = await loadAssignment(projectDir, task.assignment_id);
   task.status = "blocked";
   task.updated_at = nowIso();
-  task.blocked_by = [...new Set([...task.blocked_by, ...listify(required(options, "reason"))])];
+  task.blocked_by = [...new Set([...task.blocked_by, ...listify(required(options, "reason"), { splitCommas: false })])];
   if (options.summary) {
     task.handoff_summary = options.summary;
   }

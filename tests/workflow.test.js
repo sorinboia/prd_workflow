@@ -131,6 +131,8 @@ test("prompt render supports the Codex worker prompt", async () => {
   const { stdout } = await run(["prompt", "render", "--template", "codex-worker/v1", "--vars", varsPath], repoRoot);
   assert.match(stdout, /Packet path:\n\/tmp\/packet.json/);
   assert.match(stdout, /Required output shape:/);
+  assert.match(stdout, /Load and use any skills named in the packet before acting\./);
+  assert.match(stdout, /validation_evidence/);
 });
 
 test("orchestrate bootstrap creates a pending PRD approval state", async () => {
@@ -207,7 +209,13 @@ test("orchestrator approves planning artifacts, dispatches work, and applies wor
             owned_files: ["projects/epsilon-lab/app/server.js"],
             interface_ownership: "Owns the API contract.",
             definition_of_done: ["API responds successfully"],
-            deliverables: ["projects/epsilon-lab/app/server.js"]
+            deliverables: ["projects/epsilon-lab/app/server.js"],
+            worker_requirements: {
+              required_skills: ["skill-a"],
+              requires_live_validation: false,
+              validation_instructions: ["Run unit verification"],
+              target_identifiers: ["local:api"]
+            }
           },
           {
             task_id: "TASK-202",
@@ -219,7 +227,13 @@ test("orchestrator approves planning artifacts, dispatches work, and applies wor
             owned_files: ["projects/epsilon-lab/app/README.md"],
             interface_ownership: "Consumes the integrated behavior.",
             definition_of_done: ["Review notes exist"],
-            deliverables: ["projects/epsilon-lab/app/README.md"]
+            deliverables: ["projects/epsilon-lab/app/README.md"],
+            worker_requirements: {
+              required_skills: [],
+              requires_live_validation: false,
+              validation_instructions: [],
+              target_identifiers: []
+            }
           }
         ]
       },
@@ -263,7 +277,17 @@ test("orchestrator approves planning artifacts, dispatches work, and applies wor
         next_steps: ["Run review task."],
         blocked_by: [],
         handoff_recommendation: "",
-        confidence: "high"
+        confidence: "high",
+        validation_evidence: [
+          {
+            kind: "command",
+            target: "local",
+            status: "passed",
+            check: "verify api",
+            evidence: "route implemented",
+            artifact_paths: ["projects/epsilon-lab/app/server.js"]
+          }
+        ]
       },
       null,
       2
@@ -295,6 +319,16 @@ test("orchestrator approves planning artifacts, dispatches work, and applies wor
         blocked_by: [],
         handoff_recommendation: "",
         confidence: "high",
+        validation_evidence: [
+          {
+            kind: "review",
+            target: "local",
+            status: "passed",
+            check: "review notes",
+            evidence: "review completed",
+            artifact_paths: ["projects/epsilon-lab/app/README.md"]
+          }
+        ],
         final_status: "review"
       },
       null,
@@ -371,7 +405,13 @@ test("orchestrate next, packets, and invalid results support the Codex operator 
             owned_files: ["projects/zeta-lab/app/index.html"],
             interface_ownership: "Owns the root DOM.",
             definition_of_done: ["Root page exists"],
-            deliverables: ["projects/zeta-lab/app/index.html"]
+            deliverables: ["projects/zeta-lab/app/index.html"],
+            worker_requirements: {
+              required_skills: ["f5-bigip-irules"],
+              requires_live_validation: true,
+              validation_instructions: ["Run live traffic test"],
+              target_identifiers: ["/Common/TestVs"]
+            }
           }
         ]
       },
@@ -408,6 +448,10 @@ test("orchestrate next, packets, and invalid results support the Codex operator 
     (await run(["orchestrate", "packet", "--project", "projects/zeta-lab", "--task", "TASK-301"], tempDir)).stdout
   );
   assert.equal(packet.task_id, "TASK-301");
+  assert.deepEqual(packet.required_skills, ["f5-bigip-irules"]);
+  assert.equal(packet.requires_live_validation, true);
+  assert.deepEqual(packet.validation_instructions, ["Run live traffic test"]);
+  assert.deepEqual(packet.target_identifiers, ["/Common/TestVs"]);
 
   next = JSON.parse((await run(["orchestrate", "next", "--project", "projects/zeta-lab"], tempDir)).stdout);
   assert.equal(next.action, "run_workers");
@@ -434,6 +478,124 @@ test("orchestrate next, packets, and invalid results support the Codex operator 
 
   const approvals = JSON.parse((await run(["orchestrate", "approvals", "--project", "projects/zeta-lab"], tempDir)).stdout);
   assert.equal(Array.isArray(approvals), true);
+});
+
+test("worker result validation rejects malformed validation evidence", async () => {
+  const tempDir = await mkdtemp(path.join(os.tmpdir(), "prd-workflow-worker-evidence-"));
+  const briefPath = path.join(tempDir, "brief.md");
+  await writeFile(briefPath, "Build a worker evidence flow.", "utf8");
+
+  await run(
+    [
+      "orchestrate",
+      "bootstrap",
+      "--slug",
+      "kappa-lab",
+      "--name",
+      "Kappa Lab",
+      "--project-id",
+      "PROJECT-908",
+      "--brief",
+      briefPath
+    ],
+    tempDir
+  );
+
+  const projectDir = path.join(tempDir, "projects", "kappa-lab");
+  const prdPath = path.join(projectDir, "prds", "base", "PRD-BASE-001-kappa-lab.md");
+  await run(["orchestrate", "approve-prd", "--project", "projects/kappa-lab", "--prd", prdPath], tempDir);
+
+  const proposalPath = path.join(tempDir, "proposal.json");
+  await writeFile(
+    proposalPath,
+    JSON.stringify(
+      {
+        manifest_id: "TM-901",
+        source_prd_id: "PRD-BASE-001",
+        generated_on: "2026-03-19",
+        status: "draft",
+        interface_contract: [],
+        tasks: [
+          {
+            task_id: "TASK-901",
+            title: "Create evidence task",
+            requirement_refs: ["FR-001"],
+            dependencies: [],
+            priority: 1,
+            suggested_owner_type: "worker",
+            owned_files: ["projects/kappa-lab/app/index.html"],
+            interface_ownership: "Owns one file.",
+            definition_of_done: ["One file exists"],
+            deliverables: ["projects/kappa-lab/app/index.html"],
+            worker_requirements: {
+              required_skills: [],
+              requires_live_validation: false,
+              validation_instructions: [],
+              target_identifiers: []
+            }
+          }
+        ]
+      },
+      null,
+      2
+    ),
+    "utf8"
+  );
+
+  await run(
+    [
+      "orchestrate",
+      "approve-manifest",
+      "--project",
+      "projects/kappa-lab",
+      "--proposal",
+      proposalPath,
+      "--manifest-file",
+      "TM-901-base.md"
+    ],
+    tempDir
+  );
+
+  await run(["orchestrate", "run", "--project", "projects/kappa-lab"], tempDir);
+
+  const packet = JSON.parse(
+    (await run(["orchestrate", "packet", "--project", "projects/kappa-lab", "--task", "TASK-901"], tempDir)).stdout
+  );
+
+  await writeFile(
+    packet.expected_result_path,
+    JSON.stringify(
+      {
+        outcome: "completed",
+        summary: "This should fail evidence validation.",
+        progress_notes: [],
+        artifacts_changed: [],
+        next_steps: [],
+        blocked_by: [],
+        handoff_recommendation: "",
+        confidence: "high",
+        validation_evidence: [
+          {
+            kind: "command",
+            target: "local",
+            status: "passed",
+            evidence: "missing check field",
+            artifact_paths: []
+          }
+        ]
+      },
+      null,
+      2
+    ),
+    "utf8"
+  );
+
+  await run(["orchestrate", "run", "--project", "projects/kappa-lab"], tempDir);
+
+  const stateAfterInvalid = JSON.parse(
+    await readFile(path.join(projectDir, "agents", "sessions", "orchestrator-state.json"), "utf8")
+  );
+  assert.equal(stateAfterInvalid.status, "worker_result_invalid");
 });
 
 test("task update preserves commas inside one note entry", async () => {
@@ -687,6 +849,16 @@ test("orchestrator status becomes completed when all tasks are done", async () =
         blocked_by: [],
         handoff_recommendation: "",
         confidence: "high",
+        validation_evidence: [
+          {
+            kind: "command",
+            target: "local",
+            status: "passed",
+            check: "verify completion",
+            evidence: "task completed",
+            artifact_paths: ["projects/iota-lab/app/README.md"]
+          }
+        ],
         final_status: "done"
       },
       null,

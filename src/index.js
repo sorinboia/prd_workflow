@@ -269,7 +269,13 @@ function normalizeTaskProposal(proposalTask, sourcePrdId, createdAt) {
     blocked_by: [],
     next_steps: proposalTask.next_steps ?? [],
     handoff_summary: "",
-    done_criteria: proposalTask.definition_of_done ?? []
+    done_criteria: proposalTask.definition_of_done ?? [],
+    worker_requirements: {
+      required_skills: proposalTask.worker_requirements?.required_skills ?? [],
+      requires_live_validation: proposalTask.worker_requirements?.requires_live_validation ?? false,
+      validation_instructions: proposalTask.worker_requirements?.validation_instructions ?? [],
+      target_identifiers: proposalTask.worker_requirements?.target_identifiers ?? []
+    }
   };
 }
 
@@ -319,6 +325,31 @@ function renderManifestMarkdown(proposal) {
       lines.push("- Deliverables:");
       for (const item of task.deliverables) {
         lines.push(`  - \`${item}\``);
+      }
+    }
+    if (task.worker_requirements) {
+      lines.push("- Worker Requirements:");
+      lines.push(
+        `  - Required Skills: ${
+          task.worker_requirements.required_skills?.length
+            ? task.worker_requirements.required_skills.map((item) => `\`${item}\``).join(", ")
+            : "`none`"
+        }`
+      );
+      lines.push(
+        `  - Requires Live Validation: \`${task.worker_requirements.requires_live_validation ? "true" : "false"}\``
+      );
+      if (task.worker_requirements.validation_instructions?.length) {
+        lines.push("  - Validation Instructions:");
+        for (const item of task.worker_requirements.validation_instructions) {
+          lines.push(`    - \`${item}\``);
+        }
+      }
+      if (task.worker_requirements.target_identifiers?.length) {
+        lines.push("  - Target Identifiers:");
+        for (const item of task.worker_requirements.target_identifiers) {
+          lines.push(`    - \`${item}\``);
+        }
       }
     }
     lines.push("");

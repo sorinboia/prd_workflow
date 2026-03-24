@@ -11,5 +11,15 @@
   "blocked_by": [],
   "handoff_recommendation": "",
   "confidence": "high",
+  "validation_evidence": [
+    {
+      "kind": "command",
+      "target": "local",
+      "status": "passed",
+      "check": "Replace with validation step",
+      "evidence": "Replace with concise evidence",
+      "artifact_paths": []
+    }
+  ],
   "final_status": "done"
 }

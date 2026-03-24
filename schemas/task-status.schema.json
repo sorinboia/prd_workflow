@@ -114,6 +114,39 @@
         "type": "string"
       },
       "minItems": 1
+    },
+    "worker_requirements": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "required_skills",
+        "requires_live_validation",
+        "validation_instructions",
+        "target_identifiers"
+      ],
+      "properties": {
+        "required_skills": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "requires_live_validation": {
+          "type": "boolean"
+        },
+        "validation_instructions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "target_identifiers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
     }
   }
 }

@@ -11,7 +11,8 @@
     "next_steps",
     "blocked_by",
     "handoff_recommendation",
-    "confidence"
+    "confidence",
+    "validation_evidence"
   ],
   "properties": {
     "outcome": {
@@ -44,6 +45,45 @@
     "confidence": {
       "type": "string",
       "enum": ["high", "medium", "low"]
+    },
+    "validation_evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "target",
+          "status",
+          "check",
+          "evidence",
+          "artifact_paths"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["passed", "failed", "observed", "skipped"]
+          },
+          "check": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "string"
+          },
+          "artifact_paths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
     },
     "final_status": {
       "type": "string",

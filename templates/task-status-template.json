@@ -18,5 +18,11 @@
   "handoff_summary": "",
   "done_criteria": [
     "Replace with criterion"
-  ]
+  ],
+  "worker_requirements": {
+    "required_skills": [],
+    "requires_live_validation": false,
+    "validation_instructions": [],
+    "target_identifiers": []
+  }
 }

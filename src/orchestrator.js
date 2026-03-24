@@ -384,7 +384,11 @@ async function dispatchWorkerPacket(projectDir, state, task) {
     source_prd_path: prdPath ?? "Unavailable",
     manifest_excerpt: manifestInfo ? manifestInfo.excerpt : "Unavailable",
     task_status_json: JSON.stringify(taskForPacket, null, 2),
-    expected_result_path: resultFile
+    expected_result_path: resultFile,
+    required_skills: JSON.stringify(taskForPacket.worker_requirements?.required_skills ?? [], null, 2),
+    requires_live_validation: taskForPacket.worker_requirements?.requires_live_validation ? "true" : "false",
+    validation_instructions: JSON.stringify(taskForPacket.worker_requirements?.validation_instructions ?? [], null, 2),
+    target_identifiers: JSON.stringify(taskForPacket.worker_requirements?.target_identifiers ?? [], null, 2)
   });
 
   const packet = {
@@ -397,7 +401,12 @@ async function dispatchWorkerPacket(projectDir, state, task) {
     manifest_path: manifestInfo?.path ?? null,
     manifest_excerpt: manifestInfo?.excerpt ?? null,
     task_status: taskForPacket,
+    required_skills: taskForPacket.worker_requirements?.required_skills ?? [],
+    requires_live_validation: taskForPacket.worker_requirements?.requires_live_validation ?? false,
+    validation_instructions: taskForPacket.worker_requirements?.validation_instructions ?? [],
+    target_identifiers: taskForPacket.worker_requirements?.target_identifiers ?? [],
     expected_result_path: resultFile,
+    result_file: resultFile,
     prompt_template: "worker-execution/v1",
     prompt
   };
@@ -435,6 +444,7 @@ function parseWorkerResult(raw) {
     blocked_by: raw.blocked_by,
     handoff_recommendation: raw.handoff_recommendation ?? "",
     confidence: raw.confidence ?? "high",
+    validation_evidence: raw.validation_evidence ?? [],
     final_status: raw.final_status ?? null
   };
 }
@@ -985,7 +995,7 @@ export async function orchestratePacket(options) {
   if (!packet) {
     throw new Error(`No active packet for ${taskId}`);
   }
-  console.log(JSON.stringify(packet, null, 2));
+  console.log(await readFile(packet.packet_file, "utf8"));
 }
 
 export async function orchestrateResults(options) {

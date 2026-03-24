@@ -1,0 +1,6 @@
+project_id: PROJECT-910
+name: F5 AI Guardrails Connector
+slug: f5-ai-guardrails-irules
+base_prd_id: PRD-BASE-001
+active_manifest_ids: []
+app_path: projects/f5-ai-guardrails-irules/app

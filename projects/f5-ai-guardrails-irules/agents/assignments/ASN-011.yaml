@@ -1,0 +1,19 @@
+assignment_id: ASN-011
+task_id: TASK-009
+agent_id: AGENT-AUTO-TASK-009
+agent_role: worker
+status: completed
+started_at: '2026-03-24T07:35:23.978Z'
+updated_at: '2026-03-24T07:45:05.759Z'
+session_id: SESSION-2026-03-24-011
+source_prd_id: PRD-BASE-001
+requires_handoff: false
+handoff_to: ''
+handoff_summary: >-
+  Approved after final operator review. TASK-010 completed live disposable-path validation for passthrough and
+  chunk-gated SSE, and the parity review artifact was updated to reflect the closed stream-transport gap.
+constraints:
+  - This assignment is orchestrator-managed.
+  - Return structured worker results and do not mutate workflow state directly.
+  - Respect owned files and interface contracts from the manifest.
+artifacts_expected: []

@@ -1,0 +1,21 @@
+assignment_id: ASN-012
+task_id: TASK-011
+agent_id: AGENT-AUTO-TASK-011
+agent_role: worker
+status: completed
+started_at: '2026-03-24T08:18:50.538Z'
+updated_at: '2026-03-24T08:26:03.868Z'
+session_id: SESSION-2026-03-24-012
+source_prd_id: CPRD-002
+requires_handoff: false
+handoff_to: ''
+handoff_summary: >-
+  Implemented a same-origin management proxy/backend for the four stable guardrails BIG-IP data groups, documented the
+  route and config contract, fixed upstream HTTP error classification so auth failures retain their status code, and
+  live-validated proxy load and no-op save behavior against BIG-IP `10.1.1.4` with structured auth, certificate,
+  network, and malformed-request diagnostics.
+constraints:
+  - This assignment is orchestrator-managed.
+  - Return structured worker results and do not mutate workflow state directly.
+  - Respect owned files and interface contracts from the manifest.
+artifacts_expected: []

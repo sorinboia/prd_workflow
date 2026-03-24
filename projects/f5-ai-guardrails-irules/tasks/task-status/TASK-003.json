@@ -1,0 +1,68 @@
+{
+  "task_id": "TASK-003",
+  "title": "Provision guardrails data groups and supporting BIG-IP objects",
+  "source_prd_id": "PRD-BASE-001",
+  "requirement_refs": [
+    "§2.1",
+    "§6.12",
+    "§7",
+    "§7.3.1",
+    "§7.5",
+    "§10.5"
+  ],
+  "dependencies": [
+    "TASK-001"
+  ],
+  "status": "done",
+  "priority": 3,
+  "agent_id": "AGENT-AUTO-TASK-003",
+  "assignment_id": "ASN-003",
+  "session_id": "SESSION-2026-03-19-003",
+  "created_at": "2026-03-19T09:07:32.971Z",
+  "updated_at": "2026-03-19T09:21:42.939Z",
+  "progress_notes": [
+    "Task created from manifest application.",
+    "Task is ready after dependencies completed.",
+    "Assigned to AGENT-AUTO-TASK-003 through ASN-003.",
+    "Work started in session SESSION-2026-03-19-003.",
+    "Added repeatable BIG-IP provisioning assets under the owned app/bigip directory.",
+    "Created or recreated the managed guardrails data groups in /Common with escaped JSON string values suitable for BIG-IP internal string data groups.",
+    "Created /Common/guardrails_sideband_pool with member /Common/10.1.10.5:18081 and confirmed the local backend is reachable on 10.1.10.5:8080 for the existing /Common/testPool path.",
+    "Task moved to done."
+  ],
+  "artifacts_changed": [
+    "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/app/bigip/provision_guardrails.py",
+    "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/app/bigip/guardrails_seed_data.json",
+    "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/app/bigip/README.md"
+  ],
+  "blocked_by": [],
+  "next_steps": [
+    "Use the provisioned data-group names and /Common/guardrails_sideband_pool in the shared iRule library task.",
+    "Attach later iRules to /Common/TestVs without modifying unrelated existing virtual-server settings."
+  ],
+  "handoff_summary": "Provisioned the guardrails data groups in /Common, created a dedicated /Common/guardrails_sideband_pool to 10.1.10.5:18081, and added a repeatable provisioning script plus seed data for later tasks.",
+  "done_criteria": [
+    "Required guardrails data groups are created or updated in /Common with seed data that supports the PRD flows.",
+    "Supporting BIG-IP objects needed for sideband and test traffic are provisioned without disturbing unrelated TestVs settings.",
+    "Provisioning is repeatable through a scripted interface."
+  ],
+  "worker_requirements": {
+    "required_skills": [
+      "f5-bigip-icontrol-rest",
+      "f5-bigip-irules"
+    ],
+    "requires_live_validation": true,
+    "validation_instructions": [
+      "Use iControl REST against BIGIP_HOST to create or verify the required /Common data groups and supporting objects.",
+      "Verify object existence after creation and record exact BIG-IP identifiers in validation evidence."
+    ],
+    "target_identifiers": [
+      "/Common/TestVs",
+      "/Common/testPool",
+      "guardrails_host_configs",
+      "guardrails_api_keys",
+      "guardrails_patterns",
+      "guardrails_globals"
+    ]
+  }
+}

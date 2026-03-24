@@ -1,0 +1,68 @@
+{
+  "task_id": "TASK-014",
+  "title": "Extend the Python proxy to serve the operator UI and API from one same-origin host",
+  "source_prd_id": "CPRD-003",
+  "requirement_refs": [
+    "§Summary",
+    "§Goals",
+    "§User Stories",
+    "§Functional Requirements",
+    "§Technical Considerations"
+  ],
+  "dependencies": [
+    "TASK-011",
+    "TASK-012"
+  ],
+  "status": "done",
+  "priority": 14,
+  "agent_id": "AGENT-AUTO-TASK-014",
+  "assignment_id": "ASN-015",
+  "session_id": "SESSION-2026-03-24-015",
+  "created_at": "2026-03-24T09:30:55Z",
+  "updated_at": "2026-03-24T09:45:08.194Z",
+  "progress_notes": [
+    "Task created from TM-004 for the accepted CPRD-003 scope.",
+    "Task is ready after dependencies completed.",
+    "Assigned to AGENT-AUTO-TASK-014 through ASN-015.",
+    "Work started in session SESSION-2026-03-24-015.",
+    "Added proxy-owned UI hosting to management_proxy.py with safe path resolution rooted at app/ui, static content-type handling, SPA-style index fallback for non-API routes, and a no-content favicon response.",
+    "Preserved the existing /api/management/v1 route contract and health/config payloads while routing non-API GET requests to the checked-in UI assets.",
+    "Updated the proxy README and example config to document the same-origin one-process operator workflow and the optional UI path overrides.",
+    "Task moved to done."
+  ],
+  "artifacts_changed": [
+    "projects/f5-ai-guardrails-irules/app/proxy/management_proxy.py",
+    "projects/f5-ai-guardrails-irules/app/proxy/README.md",
+    "projects/f5-ai-guardrails-irules/app/proxy/config.example.json"
+  ],
+  "blocked_by": [],
+  "next_steps": [
+    "Implement same-process static UI serving in the Python proxy while preserving the existing API routes.",
+    "Update proxy documentation and example configuration for the one-process run flow.",
+    "TASK-015 can now validate and, if needed, align the browser UI against the proxy-served same-origin host.",
+    "TASK-016 can capture the broader combined-host browser evidence for load and save flows against a live BIG-IP target."
+  ],
+  "handoff_summary": "Extended the checked-in Python management proxy to serve the operator UI and static assets from the same process and origin as /api/management/v1, and updated the proxy docs/config for the one-process startup flow.",
+  "done_criteria": [
+    "Starting the Python proxy serves both the UI entry page and the existing management API routes from one origin.",
+    "The implementation remains basic and Python-based without introducing a separate web framework or reverse-proxy dependency.",
+    "Documentation reflects the one-process startup flow and no longer relies on an external local harness for the supported path."
+  ],
+  "worker_requirements": {
+    "required_skills": [
+      "f5-bigip-icontrol-rest"
+    ],
+    "requires_live_validation": true,
+    "validation_instructions": [
+      "Run the Python proxy and confirm / returns the UI while /api/management/v1/healthz still returns the proxy health payload.",
+      "Confirm the browser can load the UI directly from the proxy origin without any separate static server or harness.",
+      "Capture the exact startup/run steps that an operator now uses."
+    ],
+    "target_identifiers": [
+      "127.0.0.1",
+      "/",
+      "/api/management/v1",
+      "management_proxy.py"
+    ]
+  }
+}

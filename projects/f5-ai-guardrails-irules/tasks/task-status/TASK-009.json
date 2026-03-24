@@ -1,0 +1,69 @@
+{
+  "task_id": "TASK-009",
+  "title": "Review parity against the PRD and capture remaining gaps",
+  "source_prd_id": "PRD-BASE-001",
+  "requirement_refs": [
+    "§1",
+    "§2",
+    "§3",
+    "§5",
+    "§6",
+    "§7",
+    "§10"
+  ],
+  "dependencies": [
+    "TASK-007",
+    "TASK-008"
+  ],
+  "status": "done",
+  "priority": 9,
+  "agent_id": "AGENT-AUTO-TASK-009",
+  "assignment_id": "ASN-011",
+  "session_id": "SESSION-2026-03-24-011",
+  "created_at": "2026-03-19T09:07:32.971Z",
+  "updated_at": "2026-03-24T07:45:05.759Z",
+  "progress_notes": [
+    "Task created from manifest application.",
+    "Task is ready after dependencies completed.",
+    "Assigned to AGENT-AUTO-TASK-009 through ASN-011.",
+    "Work started in session SESSION-2026-03-24-011.",
+    "Read the packet, PRD, manifest excerpt, task status, assignment, and parity-review target.",
+    "Verified /Common/TestVs attachment order and the current host-pattern data-group state through iControl REST.",
+    "Re-ran representative live traffic through /Common/TestVs for request pass/block, request-response redaction, and buffered SSE pass/block behavior.",
+    "Captured /var/log/ltm evidence showing the request and buffered response action logs plus the current stream json_parse_failed diagnostics.",
+    "Wrote the parity review artifact and closed the worker result payload.",
+    "Task moved to review.",
+    "Task moved to done."
+  ],
+  "artifacts_changed": [
+    "projects/f5-ai-guardrails-irules/app/validation/parity-review.md"
+  ],
+  "blocked_by": [],
+  "next_steps": [
+    "Finish TASK-010 disposable-path validation and promotion review for passthrough and chunk-gated SSE transport.",
+    "Re-run /Common/TestVs after TASK-010 promotion if the stream transport contract changes."
+  ],
+  "handoff_summary": "Approved after final operator review. TASK-010 completed live disposable-path validation for passthrough and chunk-gated SSE, and the parity review artifact was updated to reflect the closed stream-transport gap.",
+  "done_criteria": [
+    "The implementation is checked against the PRD and any remaining deltas are documented explicitly.",
+    "The review includes confirmation that the solution uses multiple source files and multiple BIG-IP iRules.",
+    "The task ends in review with a clear acceptance summary."
+  ],
+  "worker_requirements": {
+    "required_skills": [
+      "f5-bigip-icontrol-rest",
+      "f5-bigip-irules"
+    ],
+    "requires_live_validation": true,
+    "validation_instructions": [
+      "Re-run representative end-to-end traffic through /Common/TestVs after the full system is integrated.",
+      "Verify the UI-driven data-group changes are reflected in runtime traffic behavior.",
+      "Collect final /var/log/ltm evidence and summarize any remaining deviations from the PRD."
+    ],
+    "target_identifiers": [
+      "/Common/TestVs",
+      "BIGIP_HOST",
+      "10.1.10.5"
+    ]
+  }
+}

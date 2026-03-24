@@ -1,0 +1,101 @@
+{
+  "outcome": "completed",
+  "summary": "Implemented a same-origin management proxy/backend for the four stable guardrails BIG-IP data groups, documented the route and config contract, fixed upstream HTTP error classification so auth failures retain their status code, and live-validated proxy load and no-op save behavior against BIG-IP `10.1.1.4` with structured auth, certificate, network, and malformed-request diagnostics.",
+  "progress_notes": [
+    "Read the TASK-011 packet, CPRD-002, TM-003, and the current UI transport behavior before implementing the proxy contract.",
+    "Added `app/proxy/management_proxy.py` as a small same-origin HTTP service for load, save, and ensure operations on `guardrails_globals`, `guardrails_host_configs`, `guardrails_api_keys`, and `guardrails_patterns`.",
+    "Added `app/proxy/README.md` and `app/proxy/config.example.json` to document the proxy routes, request shape, error envelope, environment variables, and local run flow.",
+    "Patched upstream HTTP error handling so BIG-IP `401 Unauthorized` responses preserve `upstreamStatus` and classify as `auth` instead of collapsing into a generic write-style failure.",
+    "Verified the proxy file passes `python3 -m py_compile`.",
+    "Ran the proxy locally on `127.0.0.1:3100`, loaded all four stable data groups through same-origin `/api/management/v1/data-groups/load`, and confirmed successful read counts from BIG-IP `10.1.1.4` with server-side `verifySsl=false`.",
+    "Executed a no-op `PUT /api/management/v1/data-groups/guardrails_globals` using the live records returned by the proxy and confirmed the write path succeeded.",
+    "Captured structured proxy diagnostics for auth failure (`401` with `kind=auth`), upstream TLS verification failure (`kind=certificate`), upstream timeout (`kind=network`), and malformed client payload (`kind=malformed-request`)."
+  ],
+  "artifacts_changed": [
+    "projects/f5-ai-guardrails-irules/app/proxy/management_proxy.py",
+    "projects/f5-ai-guardrails-irules/app/proxy/README.md",
+    "projects/f5-ai-guardrails-irules/app/proxy/config.example.json",
+    "projects/f5-ai-guardrails-irules/agents/sessions/worker-results/TASK-011-ASN-012-result.json"
+  ],
+  "next_steps": [
+    "TASK-012 should replace direct browser BIG-IP fetches with same-origin calls to `/api/management/v1` and surface the proxy's structured diagnostics in the UI.",
+    "TASK-012 should reinterpret the existing `Verify SSL` control as upstream proxy verification state rather than a browser networking toggle."
+  ],
+  "blocked_by": [],
+  "handoff_recommendation": "No handoff needed for TASK-011. Proceed to TASK-012 using the proxy route contract in `app/proxy/README.md`.",
+  "confidence": "high",
+  "validation_evidence": [
+    {
+      "kind": "static_validation",
+      "target": "app/proxy/management_proxy.py",
+      "status": "passed",
+      "check": "Python syntax check",
+      "evidence": "`python3 -m py_compile app/proxy/management_proxy.py` completed successfully.",
+      "artifact_paths": [
+        "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/app/proxy/management_proxy.py"
+      ]
+    },
+    {
+      "kind": "proxy_health_check",
+      "target": "http://127.0.0.1:3100/api/management/v1/healthz",
+      "status": "passed",
+      "check": "Local proxy announces same-origin base path and upstream configuration",
+      "evidence": "Returned HTTP 200 with `basePath=/api/management/v1`, the four stable data-group names, and upstream `host=10.1.1.4`, `port=443`, `verifySsl=false`.",
+      "artifact_paths": [
+        "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/app/proxy/management_proxy.py",
+        "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/app/proxy/config.example.json"
+      ]
+    },
+    {
+      "kind": "live_proxy_read",
+      "target": "BIG-IP 10.1.1.4 via POST /api/management/v1/data-groups/load",
+      "status": "passed",
+      "check": "Load all four stable data groups through the same-origin proxy",
+      "evidence": "Returned HTTP 200 with `ok=true`; `guardrails_globals` had 2 records, `guardrails_host_configs` had 2 records, `guardrails_api_keys` had 1 record, and `guardrails_patterns` had 3 records.",
+      "artifact_paths": []
+    },
+    {
+      "kind": "live_proxy_write",
+      "target": "BIG-IP 10.1.1.4 via PUT /api/management/v1/data-groups/guardrails_globals",
+      "status": "passed",
+      "check": "No-op save path for a stable data group",
+      "evidence": "Used the live `guardrails_globals` records returned by the proxy as the request body and received HTTP 200 with `ok=true`, `operation=save`, and BIG-IP readback for `/Common/guardrails_globals`.",
+      "artifact_paths": []
+    },
+    {
+      "kind": "diagnostic_check",
+      "target": "POST /api/management/v1/data-groups/guardrails_globals/load with bad credentials",
+      "status": "passed",
+      "check": "Structured auth failure classification",
+      "evidence": "Returned HTTP 502 with `error.kind=auth`, `upstreamStatus=401`, and the BIG-IP unauthorized response body preserved in `upstreamBody`.",
+      "artifact_paths": [
+        "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/app/proxy/management_proxy.py"
+      ]
+    },
+    {
+      "kind": "diagnostic_check",
+      "target": "POST /api/management/v1/data-groups/guardrails_globals/load with verifySsl=true",
+      "status": "passed",
+      "check": "Structured upstream certificate failure classification",
+      "evidence": "Returned HTTP 502 with `error.kind=certificate` and an SSL verification message for the self-signed BIG-IP certificate.",
+      "artifact_paths": []
+    },
+    {
+      "kind": "diagnostic_check",
+      "target": "POST /api/management/v1/data-groups/guardrails_globals/load to 10.255.255.1 with timeoutSeconds=2",
+      "status": "passed",
+      "check": "Structured upstream network failure classification",
+      "evidence": "Returned HTTP 502 with `error.kind=network` and the timeout message `Timed out while calling BIG-IP.`",
+      "artifact_paths": []
+    },
+    {
+      "kind": "diagnostic_check",
+      "target": "PUT /api/management/v1/data-groups/guardrails_globals with invalid records payload",
+      "status": "passed",
+      "check": "Structured malformed client payload classification",
+      "evidence": "Returned HTTP 400 with `error.kind=malformed-request`, `operation=save`, and the message `records must be an array.`",
+      "artifact_paths": []
+    }
+  ],
+  "final_status": "done"
+}

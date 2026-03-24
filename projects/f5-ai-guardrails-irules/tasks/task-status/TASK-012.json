@@ -1,0 +1,78 @@
+{
+  "task_id": "TASK-012",
+  "title": "Wire the existing management UI to the same-origin proxy and improve operator feedback",
+  "source_prd_id": "CPRD-002",
+  "requirement_refs": [
+    "§Summary",
+    "§Goals",
+    "§User Stories",
+    "§Functional Requirements",
+    "§Design Considerations"
+  ],
+  "dependencies": [
+    "TASK-011"
+  ],
+  "status": "done",
+  "priority": 12,
+  "agent_id": "AGENT-AUTO-TASK-012",
+  "assignment_id": "ASN-013",
+  "session_id": "SESSION-2026-03-24-013",
+  "created_at": "2026-03-24T08:14:01.778Z",
+  "updated_at": "2026-03-24T09:06:31.782Z",
+  "progress_notes": [
+    "Task created from manifest application.",
+    "Task is ready after dependencies completed.",
+    "Assigned to AGENT-AUTO-TASK-012 through ASN-013.",
+    "Work started in session SESSION-2026-03-24-013.",
+    "Read the TASK-012 packet and the TASK-011 proxy contract before updating the browser-side transport.",
+    "Updated the UI copy and controls so the browser target is the same-origin proxy and the `Verify upstream SSL` field is described as the proxy-to-BIG-IP TLS toggle.",
+    "Restored the missing `app/ui/app.js` file and implemented the proxy-backed load, ensure, save, import/export, validation, and resolved-host preview logic.",
+    "Added operator-facing status and diagnostics panels plus per-group state chips so auth, certificate, network, save, and client validation failures are visible without devtools.",
+    "Ensured save buttons enter a busy/disabled state while a save request is in flight so duplicate save clicks are blocked.",
+    "Updated the UI README to document same-origin proxy usage and the new operator flow.",
+    "Ran static validation with `node --check app/ui/app.js`.",
+    "Started the TASK-011 proxy on `127.0.0.1:3100` and a temporary same-origin harness on `127.0.0.1:4100` to serve the UI and forward `/api/management/v1` to the proxy for Chromium validation.",
+    "Validated in Chromium that the browser load flow used only `http://127.0.0.1:4100/api/management/v1/...` requests and successfully loaded all four stable data groups.",
+    "Validated a no-op browser save for `guardrails_globals` through the same-origin proxy.",
+    "Validated inline auth diagnostics by retrying the load flow with a bad password and confirming the UI rendered an authentication failure with BIG-IP HTTP 401 context.",
+    "Validated client-side save blocking by making a pattern reference a missing API key and confirming the UI rejected the save before sending it.",
+    "Task moved to done."
+  ],
+  "artifacts_changed": [
+    "projects/f5-ai-guardrails-irules/app/ui/index.html",
+    "projects/f5-ai-guardrails-irules/app/ui/styles.css",
+    "projects/f5-ai-guardrails-irules/app/ui/app.js",
+    "projects/f5-ai-guardrails-irules/app/ui/README.md",
+    "projects/f5-ai-guardrails-irules/agents/sessions/worker-results/TASK-012-ASN-013-result.json"
+  ],
+  "blocked_by": [],
+  "next_steps": [
+    "TASK-013 should capture durable browser evidence for the proxy-backed load and save flow and then verify runtime effect through /Common/TestVs."
+  ],
+  "handoff_summary": "Rewired the management UI to use same-origin `/api/management/v1` proxy routes instead of direct browser BIG-IP calls, added clearer operator status and diagnostics for load/save/auth/validation failures, restored the missing `app.js` with the proxy-backed editor logic, and live-validated the Chromium flow against BIG-IP `10.1.1.4` through a same-origin local harness.",
+  "done_criteria": [
+    "The UI loads and saves the four data groups through same-origin routes instead of direct browser calls to BIG-IP.",
+    "The UI shows connection, save, and diagnostic state clearly enough for operators to understand auth, TLS, network, and validation failures without devtools.",
+    "The Verify SSL control is reflected as proxy/backend upstream verification state rather than a browser networking toggle."
+  ],
+  "worker_requirements": {
+    "required_skills": [
+      "f5-bigip-icontrol-rest",
+      "f5-bigip-irules"
+    ],
+    "requires_live_validation": true,
+    "validation_instructions": [
+      "Load the UI in Chromium against the same-origin proxy and confirm the management requests no longer target https://<bigip>/mgmt/... directly.",
+      "Exercise load, save, and validation paths and verify the UI renders structured diagnostics from the proxy/backend.",
+      "Confirm duplicate save clicks are blocked while a request is in flight."
+    ],
+    "target_identifiers": [
+      "BIGIP_HOST",
+      "Chromium",
+      "guardrails_globals",
+      "guardrails_host_configs",
+      "guardrails_api_keys",
+      "guardrails_patterns"
+    ]
+  }
+}

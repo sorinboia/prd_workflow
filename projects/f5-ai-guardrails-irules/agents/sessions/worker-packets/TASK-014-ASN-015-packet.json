@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "task_id": "TASK-014",
+  "assignment_id": "ASN-015",
+  "session_id": "SESSION-2026-03-24-015",
+  "project_dir": "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules",
+  "source_prd_path": "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/prds/changes/CPRD-003-proxy-served-ui-same-origin.md",
+  "manifest_path": "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/tasks/manifests/TM-004-proxy-served-ui-same-origin.md",
+  "manifest_excerpt": "### TASK-014: Extend the Python proxy to serve the operator UI and API from one same-origin host\n\n- Source PRD: `CPRD-003`\n- Requirement Refs: `§Summary`, `§Goals`, `§User Stories`, `§Functional Requirements`, `§Technical Considerations`\n- Depends On: `TASK-011`, `TASK-012`\n- Priority: `14`\n- Suggested Owner Type: `backend`\n- Owned Files:\n  - `projects/f5-ai-guardrails-irules/app/proxy/management_proxy.py`\n  - `projects/f5-ai-guardrails-irules/app/proxy/README.md`\n  - `projects/f5-ai-guardrails-irules/app/proxy/config.example.json`\n- Interface Ownership:\n  - `Owns the combined Python host contract for /, static UI assets, and /api/management/v1/*. Owns response headers and same-origin/CORS policy for the supported browser flow. No other task may redefine URL-space ownership or add a separate local static harness as part of the solution.`\n- Definition of Done:\n  - `Starting the Python proxy serves both the UI entry page and the existing management API routes from one origin.`\n  - `The implementation remains basic and Python-based without introducing a separate web framework or reverse-proxy dependency.`\n  - `Documentation reflects the one-process startup flow and no longer relies on an external local harness for the supported path.`\n- Deliverables:\n  - `projects/f5-ai-guardrails-irules/app/proxy/management_proxy.py`\n  - `projects/f5-ai-guardrails-irules/app/proxy/README.md`\n  - `projects/f5-ai-guardrails-irules/app/proxy/config.example.json`\n- Worker Requirements:\n  - Required Skills: `f5-bigip-icontrol-rest`\n  - Requires Live Validation: `true`\n  - Validation Instructions:\n    - `Run the Python proxy and confirm / returns the UI while /api/management/v1/healthz still returns the proxy health payload.`\n    - `Confirm the browser can load the UI directly from the proxy origin without any separate static server or harness.`\n    - `Capture the exact startup/run steps that an operator now uses.`\n  - Target Identifiers:\n    - `127.0.0.1`\n    - `/`\n    - `/api/management/v1`\n    - `management_proxy.py`",
+  "task_status": {
+    "task_id": "TASK-014",
+    "title": "Extend the Python proxy to serve the operator UI and API from one same-origin host",
+    "source_prd_id": "CPRD-003",
+    "requirement_refs": [
+      "§Summary",
+      "§Goals",
+      "§User Stories",
+      "§Functional Requirements",
+      "§Technical Considerations"
+    ],
+    "dependencies": [
+      "TASK-011",
+      "TASK-012"
+    ],
+    "status": "in_progress",
+    "priority": 14,
+    "agent_id": "AGENT-AUTO-TASK-014",
+    "assignment_id": "ASN-015",
+    "session_id": "SESSION-2026-03-24-015",
+    "created_at": "2026-03-24T09:30:55Z",
+    "updated_at": "2026-03-24T09:39:32.245Z",
+    "progress_notes": [
+      "Task created from TM-004 for the accepted CPRD-003 scope.",
+      "Task is ready after dependencies completed.",
+      "Assigned to AGENT-AUTO-TASK-014 through ASN-015.",
+      "Work started in session SESSION-2026-03-24-015."
+    ],
+    "artifacts_changed": [],
+    "blocked_by": [],
+    "next_steps": [
+      "Implement same-process static UI serving in the Python proxy while preserving the existing API routes.",
+      "Update proxy documentation and example configuration for the one-process run flow."
+    ],
+    "handoff_summary": "",
+    "done_criteria": [
+      "Starting the Python proxy serves both the UI entry page and the existing management API routes from one origin.",
+      "The implementation remains basic and Python-based without introducing a separate web framework or reverse-proxy dependency.",
+      "Documentation reflects the one-process startup flow and no longer relies on an external local harness for the supported path."
+    ],
+    "worker_requirements": {
+      "required_skills": [
+        "f5-bigip-icontrol-rest"
+      ],
+      "requires_live_validation": true,
+      "validation_instructions": [
+        "Run the Python proxy and confirm / returns the UI while /api/management/v1/healthz still returns the proxy health payload.",
+        "Confirm the browser can load the UI directly from the proxy origin without any separate static server or harness.",
+        "Capture the exact startup/run steps that an operator now uses."
+      ],
+      "target_identifiers": [
+        "127.0.0.1",
+        "/",
+        "/api/management/v1",
+        "management_proxy.py"
+      ]
+    }
+  },
+  "required_skills": [
+    "f5-bigip-icontrol-rest"
+  ],
+  "requires_live_validation": true,
+  "validation_instructions": [
+    "Run the Python proxy and confirm / returns the UI while /api/management/v1/healthz still returns the proxy health payload.",
+    "Confirm the browser can load the UI directly from the proxy origin without any separate static server or harness.",
+    "Capture the exact startup/run steps that an operator now uses."
+  ],
+  "target_identifiers": [
+    "127.0.0.1",
+    "/",
+    "/api/management/v1",
+    "management_proxy.py"
+  ],
+  "expected_result_path": "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/agents/sessions/worker-results/TASK-014-ASN-015-result.json",
+  "result_file": "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/agents/sessions/worker-results/TASK-014-ASN-015-result.json",
+  "prompt_template": "worker-execution/v1",
+  "prompt": "You are executing one task inside a PRD workflow orchestrator.\n\nRules:\n- Work only on the assigned task.\n- Respect the manifest excerpt and current task-state context.\n- Do not mutate workflow state directly unless explicitly instructed by the orchestrator.\n- Return JSON only to the expected result path.\n- Read and honor the required skills and validation requirements from this packet.\n- Put machine-readable verification details in `validation_evidence`, not only in `summary`.\n\nTask ID:\nTASK-014\n\nAssignment ID:\nASN-015\n\nSession ID:\nSESSION-2026-03-24-015\n\nProject directory:\n/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules\n\nSource PRD path:\n/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/prds/changes/CPRD-003-proxy-served-ui-same-origin.md\n\nManifest excerpt:\n### TASK-014: Extend the Python proxy to serve the operator UI and API from one same-origin host\n\n- Source PRD: `CPRD-003`\n- Requirement Refs: `§Summary`, `§Goals`, `§User Stories`, `§Functional Requirements`, `§Technical Considerations`\n- Depends On: `TASK-011`, `TASK-012`\n- Priority: `14`\n- Suggested Owner Type: `backend`\n- Owned Files:\n  - `projects/f5-ai-guardrails-irules/app/proxy/management_proxy.py`\n  - `projects/f5-ai-guardrails-irules/app/proxy/README.md`\n  - `projects/f5-ai-guardrails-irules/app/proxy/config.example.json`\n- Interface Ownership:\n  - `Owns the combined Python host contract for /, static UI assets, and /api/management/v1/*. Owns response headers and same-origin/CORS policy for the supported browser flow. No other task may redefine URL-space ownership or add a separate local static harness as part of the solution.`\n- Definition of Done:\n  - `Starting the Python proxy serves both the UI entry page and the existing management API routes from one origin.`\n  - `The implementation remains basic and Python-based without introducing a separate web framework or reverse-proxy dependency.`\n  - `Documentation reflects the one-process startup flow and no longer relies on an external local harness for the supported path.`\n- Deliverables:\n  - `projects/f5-ai-guardrails-irules/app/proxy/management_proxy.py`\n  - `projects/f5-ai-guardrails-irules/app/proxy/README.md`\n  - `projects/f5-ai-guardrails-irules/app/proxy/config.example.json`\n- Worker Requirements:\n  - Required Skills: `f5-bigip-icontrol-rest`\n  - Requires Live Validation: `true`\n  - Validation Instructions:\n    - `Run the Python proxy and confirm / returns the UI while /api/management/v1/healthz still returns the proxy health payload.`\n    - `Confirm the browser can load the UI directly from the proxy origin without any separate static server or harness.`\n    - `Capture the exact startup/run steps that an operator now uses.`\n  - Target Identifiers:\n    - `127.0.0.1`\n    - `/`\n    - `/api/management/v1`\n    - `management_proxy.py`\n\nCurrent task status JSON:\n{\n  \"task_id\": \"TASK-014\",\n  \"title\": \"Extend the Python proxy to serve the operator UI and API from one same-origin host\",\n  \"source_prd_id\": \"CPRD-003\",\n  \"requirement_refs\": [\n    \"§Summary\",\n    \"§Goals\",\n    \"§User Stories\",\n    \"§Functional Requirements\",\n    \"§Technical Considerations\"\n  ],\n  \"dependencies\": [\n    \"TASK-011\",\n    \"TASK-012\"\n  ],\n  \"status\": \"in_progress\",\n  \"priority\": 14,\n  \"agent_id\": \"AGENT-AUTO-TASK-014\",\n  \"assignment_id\": \"ASN-015\",\n  \"session_id\": \"SESSION-2026-03-24-015\",\n  \"created_at\": \"2026-03-24T09:30:55Z\",\n  \"updated_at\": \"2026-03-24T09:39:32.245Z\",\n  \"progress_notes\": [\n    \"Task created from TM-004 for the accepted CPRD-003 scope.\",\n    \"Task is ready after dependencies completed.\",\n    \"Assigned to AGENT-AUTO-TASK-014 through ASN-015.\",\n    \"Work started in session SESSION-2026-03-24-015.\"\n  ],\n  \"artifacts_changed\": [],\n  \"blocked_by\": [],\n  \"next_steps\": [\n    \"Implement same-process static UI serving in the Python proxy while preserving the existing API routes.\",\n    \"Update proxy documentation and example configuration for the one-process run flow.\"\n  ],\n  \"handoff_summary\": \"\",\n  \"done_criteria\": [\n    \"Starting the Python proxy serves both the UI entry page and the existing management API routes from one origin.\",\n    \"The implementation remains basic and Python-based without introducing a separate web framework or reverse-proxy dependency.\",\n    \"Documentation reflects the one-process startup flow and no longer relies on an external local harness for the supported path.\"\n  ],\n  \"worker_requirements\": {\n    \"required_skills\": [\n      \"f5-bigip-icontrol-rest\"\n    ],\n    \"requires_live_validation\": true,\n    \"validation_instructions\": [\n      \"Run the Python proxy and confirm / returns the UI while /api/management/v1/healthz still returns the proxy health payload.\",\n      \"Confirm the browser can load the UI directly from the proxy origin without any separate static server or harness.\",\n      \"Capture the exact startup/run steps that an operator now uses.\"\n    ],\n    \"target_identifiers\": [\n      \"127.0.0.1\",\n      \"/\",\n      \"/api/management/v1\",\n      \"management_proxy.py\"\n    ]\n  }\n}\n\nRequired skills:\n[\n  \"f5-bigip-icontrol-rest\"\n]\n\nRequires live validation:\ntrue\n\nValidation instructions:\n[\n  \"Run the Python proxy and confirm / returns the UI while /api/management/v1/healthz still returns the proxy health payload.\",\n  \"Confirm the browser can load the UI directly from the proxy origin without any separate static server or harness.\",\n  \"Capture the exact startup/run steps that an operator now uses.\"\n]\n\nTarget identifiers:\n[\n  \"127.0.0.1\",\n  \"/\",\n  \"/api/management/v1\",\n  \"management_proxy.py\"\n]\n\nWrite the worker result JSON to:\n/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/agents/sessions/worker-results/TASK-014-ASN-015-result.json\n\nReturn JSON with:\n- outcome: completed | progress | blocked | failed | handoff_needed\n- summary\n- progress_notes\n- artifacts_changed\n- next_steps\n- blocked_by\n- handoff_recommendation\n- confidence: high | medium | low\n- validation_evidence: array of { kind, target, status, check, evidence, artifact_paths }\n- optional final_status: done | review\n"
+}

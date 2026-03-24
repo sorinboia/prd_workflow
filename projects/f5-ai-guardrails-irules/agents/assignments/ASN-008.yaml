@@ -1,0 +1,21 @@
+assignment_id: ASN-008
+task_id: TASK-007
+agent_id: AGENT-AUTO-TASK-007
+agent_role: worker
+status: completed
+started_at: '2026-03-24T07:30:53.272Z'
+updated_at: '2026-03-24T07:35:21.299Z'
+session_id: SESSION-2026-03-24-008
+source_prd_id: PRD-BASE-001
+requires_handoff: false
+handoff_to: ''
+handoff_summary: >-
+  Verified the ordered attachment set on `/Common/TestVs` and added the TASK-007 integration helper plus the shared
+  end-to-end validation matrix entry. Live traffic through TestVs confirmed request pass/block/redact, buffered response
+  pass/block/redact, and buffered SSE pass/block behavior; the stream pass probe assembled to `The capital of France is
+  Paris.` and the block probe returned the configured block body.
+constraints:
+  - This assignment is orchestrator-managed.
+  - Return structured worker results and do not mutate workflow state directly.
+  - Respect owned files and interface contracts from the manifest.
+artifacts_expected: []

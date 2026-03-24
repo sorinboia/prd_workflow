@@ -1,0 +1,67 @@
+{
+  "task_id": "TASK-004",
+  "title": "Implement request inspection iRule and request-phase policy handling",
+  "source_prd_id": "PRD-BASE-001",
+  "requirement_refs": [
+    "§3",
+    "§4",
+    "§6",
+    "§10.2",
+    "§10.3",
+    "§10.4"
+  ],
+  "dependencies": [
+    "TASK-001",
+    "TASK-002",
+    "TASK-003"
+  ],
+  "status": "done",
+  "priority": 4,
+  "agent_id": "AGENT-AUTO-TASK-004",
+  "assignment_id": "ASN-005",
+  "session_id": "SESSION-2026-03-19-005",
+  "created_at": "2026-03-19T09:07:32.971Z",
+  "updated_at": "2026-03-19T09:30:53.290Z",
+  "progress_notes": [
+    "Task created from manifest application.",
+    "Task is ready after dependencies completed.",
+    "Assigned to AGENT-AUTO-TASK-004 through ASN-005.",
+    "Work started in session SESSION-2026-03-19-005.",
+    "Added the request-phase iRule source and owned request fixture cases.",
+    "Published /Common/guardrails_request_irule to BIG-IP and attached it to /Common/TestVs without changing the existing backend pool.",
+    "Verified live request behavior through TestVs: pass reached the backend unchanged, block returned the policy body, and redact rewrote sensitive request content before forwarding.",
+    "Task moved to done."
+  ],
+  "artifacts_changed": [
+    "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/app/irules/guardrails_request_irule.tcl",
+    "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/app/irules/fixtures/request_cases.json"
+  ],
+  "blocked_by": [],
+  "next_steps": [
+    "Implement the buffered response and stream iRules so TestVs can enforce the response-side guardrails paths.",
+    "Harden the sideband-response parsing path so the request iRule can rely on the live sideband response instead of the deterministic fallback when the response body is unavailable."
+  ],
+  "handoff_summary": "Implemented and attached /Common/guardrails_request_irule to /Common/TestVs, verified live pass/block/redact request behavior through 10.1.10.10:80, and added request fixture cases for later validation runs.",
+  "done_criteria": [
+    "Request inspection iRule source exists as a separate BIG-IP iRule file.",
+    "The request path supports pass, block, and redact flows using the shared library contracts and configured data groups.",
+    "Live traffic through /Common/TestVs proves request behavior and logs are correct."
+  ],
+  "worker_requirements": {
+    "required_skills": [
+      "f5-bigip-icontrol-rest",
+      "f5-bigip-irules"
+    ],
+    "requires_live_validation": true,
+    "validation_instructions": [
+      "Deploy the request iRule to BIG-IP and attach it in the approved order for request-phase testing.",
+      "Run client traffic through /Common/TestVs covering pass, block, and redact request scenarios.",
+      "Inspect /var/log/ltm after traffic and include the relevant evidence."
+    ],
+    "target_identifiers": [
+      "/Common/TestVs",
+      "/Common/testPool",
+      "request inspection"
+    ]
+  }
+}

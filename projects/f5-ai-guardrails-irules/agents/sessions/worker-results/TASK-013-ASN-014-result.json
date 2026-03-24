@@ -1,0 +1,70 @@
+{
+  "outcome": "completed",
+  "summary": "Completed TASK-013 by recording the Chromium same-origin proxy validation matrix and evidence, confirming post-save BIG-IP readback for the four stable data groups, and re-running representative pass traffic through `/Common/TestVs` after the browser-managed save path.",
+  "progress_notes": [
+    "Read the TASK-013 packet and used the accepted TASK-011 and TASK-012 proxy/UI behavior as the live validation baseline.",
+    "Captured the browser validation matrix in `app/validation/browser_proxy_matrix.md` and the detailed narrative evidence in `app/validation/browser_proxy_evidence.md`.",
+    "Used the Chromium same-origin harness at `127.0.0.1:4100` with the local proxy at `127.0.0.1:3100` as the browser validation environment.",
+    "Recorded that the browser load flow used only same-origin `/api/management/v1/...` routes and not direct `https://10.1.1.4/mgmt/...` requests.",
+    "Recorded the safe no-op browser save evidence for `guardrails_globals`, including duplicate-save blocking while the request was in flight.",
+    "Read back `guardrails_globals`, `guardrails_host_configs`, `guardrails_api_keys`, and `guardrails_patterns` directly from BIG-IP after the browser-backed save path and captured their current generations and record counts.",
+    "Started the local backend and sideband simulators on `10.1.10.5:8080` and `10.1.10.5:18081` so the post-save runtime path through `/Common/TestVs` could be exercised cleanly.",
+    "Re-ran representative pass traffic through `/Common/TestVs` and captured both the backend echo response and the corresponding BIG-IP pass logs."
+  ],
+  "artifacts_changed": [
+    "projects/f5-ai-guardrails-irules/app/validation/browser_proxy_matrix.md",
+    "projects/f5-ai-guardrails-irules/app/validation/browser_proxy_evidence.md",
+    "projects/f5-ai-guardrails-irules/agents/sessions/worker-results/TASK-013-ASN-014-result.json"
+  ],
+  "next_steps": [],
+  "blocked_by": [],
+  "handoff_recommendation": "No handoff needed; CPRD-002 browser-safe management validation is now recorded and the workflow can be closed.",
+  "confidence": "high",
+  "validation_evidence": [
+    {
+      "kind": "browser_matrix_artifact",
+      "target": "app/validation/browser_proxy_matrix.md",
+      "status": "passed",
+      "check": "Validation matrix written for the accepted Chromium same-origin proxy flow",
+      "evidence": "The matrix records browser route targeting, proxy-backed load, proxy-backed no-op save, auth diagnostics, client-side validation, duplicate save blocking, BIG-IP readback, and post-save `/Common/TestVs` traffic.",
+      "artifact_paths": [
+        "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/app/validation/browser_proxy_matrix.md"
+      ]
+    },
+    {
+      "kind": "browser_evidence_artifact",
+      "target": "app/validation/browser_proxy_evidence.md",
+      "status": "passed",
+      "check": "Detailed evidence artifact written for the browser-safe management workflow",
+      "evidence": "The evidence file captures the Chromium same-origin load/save flow, inline diagnostics, BIG-IP readback, and the post-save runtime probe through `/Common/TestVs`.",
+      "artifact_paths": [
+        "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/app/validation/browser_proxy_evidence.md"
+      ]
+    },
+    {
+      "kind": "bigip_readback",
+      "target": "/Common data groups",
+      "status": "passed",
+      "check": "Direct BIG-IP readback after the browser-backed save path",
+      "evidence": "`guardrails_globals` generation 4719 with 2 records, `guardrails_host_configs` generation 4694 with 2 records, `guardrails_api_keys` generation 3216 with 1 record, and `guardrails_patterns` generation 3216 with 3 records.",
+      "artifact_paths": []
+    },
+    {
+      "kind": "runtime_traffic_check",
+      "target": "/Common/TestVs",
+      "status": "passed",
+      "check": "Representative pass traffic after the browser-managed save path",
+      "evidence": "POST `http://10.1.10.10/v1/echo` with `Host: tests.local` and `{\"input\":\"allow this request\"}` returned `200 OK`, `X-Guardrails-Response-Action: pass`, and the backend echo body from `10.1.10.5:8080`.",
+      "artifact_paths": []
+    },
+    {
+      "kind": "ltm_log_check",
+      "target": "/var/log/ltm",
+      "status": "passed",
+      "check": "BIG-IP logs reflect request and response pass actions after the runtime probe",
+      "evidence": "Logs recorded `guardrails_request_irule action=pass host=tests.local uri=/v1/echo`, `guardrails_response_irule response_event status=200 host=tests.local uri=/v1/echo`, and `guardrails_response_irule action=pass reason=no_extract host=tests.local uri=/v1/echo`.",
+      "artifact_paths": []
+    }
+  ],
+  "final_status": "done"
+}

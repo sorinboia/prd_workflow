@@ -1,0 +1,85 @@
+{
+  "outcome": "completed",
+  "summary": "Completed the TASK-009 parity review for the integrated /Common/TestVs baseline, verified the live request, buffered response, and buffered SSE behavior, and documented the remaining TASK-010 stream-transport delta in the review artifact.",
+  "progress_notes": [
+    "Read the packet, PRD, manifest excerpt, task status, assignment, and parity-review target.",
+    "Verified /Common/TestVs attachment order and the current host-pattern data-group state through iControl REST.",
+    "Re-ran representative live traffic through /Common/TestVs for request pass/block, request-response redaction, and buffered SSE pass/block behavior.",
+    "Captured /var/log/ltm evidence showing the request and buffered response action logs plus the current stream json_parse_failed diagnostics.",
+    "Wrote the parity review artifact and closed the worker result payload."
+  ],
+  "artifacts_changed": [
+    "projects/f5-ai-guardrails-irules/app/validation/parity-review.md"
+  ],
+  "next_steps": [
+    "Finish TASK-010 disposable-path validation and promotion review for passthrough and chunk-gated SSE transport.",
+    "Re-run /Common/TestVs after TASK-010 promotion if the stream transport contract changes."
+  ],
+  "blocked_by": [],
+  "handoff_recommendation": "No handoff needed for TASK-009. The only remaining parity gap is the separate TASK-010 stream transport work item.",
+  "confidence": "medium",
+  "validation_evidence": [
+    {
+      "kind": "rest_check",
+      "target": "/Common/TestVs",
+      "status": "passed",
+      "check": "Verified the live iRule attachment order through iControl REST.",
+      "evidence": "GET /mgmt/tm/ltm/virtual for TestVs returned rules in the expected order: /Common/guardrails_request_irule, /Common/guardrails_response_irule, /Common/guardrails_stream_irule.",
+      "artifact_paths": [
+        "projects/f5-ai-guardrails-irules/app/validation/parity-review.md"
+      ]
+    },
+    {
+      "kind": "rest_check",
+      "target": "guardrails_host_configs",
+      "status": "passed",
+      "check": "Verified the UI-managed host configuration that drives runtime behavior for tests.local.",
+      "evidence": "The data group includes tests.local with backendOrigin=http://10.1.10.5:8080 and responseStreamBufferingMode=buffer.",
+      "artifact_paths": [
+        "projects/f5-ai-guardrails-irules/app/validation/parity-review.md"
+      ]
+    },
+    {
+      "kind": "traffic",
+      "target": "/Common/TestVs",
+      "status": "passed",
+      "check": "Request pass path.",
+      "evidence": "curl to http://10.1.10.10/v1/echo with Host: tests.local and input=allow this request returned 200, echoed the backend body, and logged guardrails_request_irule action=pass plus guardrails_response_irule action=pass reason=no_extract.",
+      "artifact_paths": [
+        "projects/f5-ai-guardrails-irules/app/validation/parity-review.md"
+      ]
+    },
+    {
+      "kind": "traffic",
+      "target": "/Common/TestVs",
+      "status": "passed",
+      "check": "Request block and redaction paths.",
+      "evidence": "curl to /v1/echo with block this request returned the configured block body; curl to /v1/chat/completions with sensitive content returned X-Guardrails-Response-Action: redact and masked the sensitive output.",
+      "artifact_paths": [
+        "projects/f5-ai-guardrails-irules/app/validation/parity-review.md"
+      ]
+    },
+    {
+      "kind": "traffic",
+      "target": "/Common/TestVs",
+      "status": "passed",
+      "check": "Buffered SSE baseline pass/block paths.",
+      "evidence": "curl to /v1/stream?fixture=pass returned the assembled stream text 'The capital of France is Paris.'; curl to /v1/stream?fixture=block returned the configured block body.",
+      "artifact_paths": [
+        "projects/f5-ai-guardrails-irules/app/validation/parity-review.md"
+      ]
+    },
+    {
+      "kind": "log_review",
+      "target": "/var/log/ltm",
+      "status": "observed",
+      "check": "Captured fresh log evidence and recorded the remaining stream gap.",
+      "evidence": "Recent logs show the request and response action lines above, along with guardrails_stream_irule <HTTP_RESPONSE_DATA>: guardrails_common json_parse_failed on stream traffic, which matches the still-deferred TASK-010 transport work.",
+      "artifact_paths": [
+        "projects/f5-ai-guardrails-irules/app/validation/parity-review.md",
+        "projects/f5-ai-guardrails-irules/tasks/task-status/TASK-010.json"
+      ]
+    }
+  ],
+  "final_status": "review"
+}

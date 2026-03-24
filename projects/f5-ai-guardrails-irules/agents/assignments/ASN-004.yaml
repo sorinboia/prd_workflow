@@ -1,0 +1,19 @@
+assignment_id: ASN-004
+task_id: TASK-008
+agent_id: AGENT-AUTO-TASK-008
+agent_role: worker
+status: completed
+started_at: '2026-03-19T09:21:43.492Z'
+updated_at: '2026-03-19T09:30:51.614Z'
+session_id: SESSION-2026-03-19-004
+source_prd_id: PRD-BASE-001
+requires_handoff: false
+handoff_to: ''
+handoff_summary: >-
+  Built the standalone Guardrails Console UI for the four stable /Common data groups, added client-side validation and
+  import/export, and preserved the existing BIG-IP object names without introducing any management virtual or iRule.
+constraints:
+  - This assignment is orchestrator-managed.
+  - Return structured worker results and do not mutate workflow state directly.
+  - Respect owned files and interface contracts from the manifest.
+artifacts_expected: []

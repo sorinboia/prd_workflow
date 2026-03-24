@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "task_id": "TASK-016",
+  "assignment_id": "ASN-017",
+  "session_id": "SESSION-2026-03-24-017",
+  "project_dir": "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules",
+  "source_prd_path": "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/prds/changes/CPRD-003-proxy-served-ui-same-origin.md",
+  "manifest_path": "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/tasks/manifests/TM-004-proxy-served-ui-same-origin.md",
+  "manifest_excerpt": "### TASK-016: Record validation evidence for the one-process proxy-served UI flow\n\n- Source PRD: `CPRD-003`\n- Requirement Refs: `§User Stories`, `§Functional Requirements`, `§Success Metrics`\n- Depends On: `TASK-014`, `TASK-015`\n- Priority: `16`\n- Suggested Owner Type: `qa`\n- Owned Files:\n  - `projects/f5-ai-guardrails-irules/app/validation/browser_proxy_matrix.md`\n  - `projects/f5-ai-guardrails-irules/app/validation/browser_proxy_evidence.md`\n- Interface Ownership:\n  - `Owns evidence updates only. It records the combined host validation outcome and must not alter the proxy or UI contracts.`\n- Definition of Done:\n  - `Validation shows one Python process served both the UI and API successfully.`\n  - `Chromium evidence shows the UI loaded from the proxy origin and used same-origin management routes only.`\n  - `Validation explicitly records that no separate static harness was required for the supported flow.`\n- Deliverables:\n  - `projects/f5-ai-guardrails-irules/app/validation/browser_proxy_matrix.md`\n  - `projects/f5-ai-guardrails-irules/app/validation/browser_proxy_evidence.md`\n- Worker Requirements:\n  - Required Skills: `f5-bigip-icontrol-rest`, `f5-bigip-irules`\n  - Requires Live Validation: `true`\n  - Validation Instructions:\n    - `Run the combined Python host in Chromium and record the exact origin used for both the UI and API.`\n    - `Capture one successful load and one safe save through the one-process host.`\n    - `Record that the previous separate static harness is no longer required for the checked-in manual flow.`\n  - Target Identifiers:\n    - `Chromium`\n    - `/`\n    - `/api/management/v1`\n    - `guardrails_globals`",
+  "task_status": {
+    "task_id": "TASK-016",
+    "title": "Record validation evidence for the one-process proxy-served UI flow",
+    "source_prd_id": "CPRD-003",
+    "requirement_refs": [
+      "§User Stories",
+      "§Functional Requirements",
+      "§Success Metrics"
+    ],
+    "dependencies": [
+      "TASK-014",
+      "TASK-015"
+    ],
+    "status": "in_progress",
+    "priority": 16,
+    "agent_id": "AGENT-AUTO-TASK-016",
+    "assignment_id": "ASN-017",
+    "session_id": "SESSION-2026-03-24-017",
+    "created_at": "2026-03-24T09:30:55Z",
+    "updated_at": "2026-03-24T09:53:00.191Z",
+    "progress_notes": [
+      "Task created from TM-004 for the accepted CPRD-003 scope.",
+      "Task is ready after dependencies completed.",
+      "Assigned to AGENT-AUTO-TASK-016 through ASN-017.",
+      "Work started in session SESSION-2026-03-24-017."
+    ],
+    "artifacts_changed": [],
+    "blocked_by": [],
+    "next_steps": [
+      "Run the combined Python host in Chromium and record the exact one-process origin used for both UI and API.",
+      "Capture evidence that the checked-in manual flow no longer needs a separate static harness."
+    ],
+    "handoff_summary": "",
+    "done_criteria": [
+      "Validation shows one Python process served both the UI and API successfully.",
+      "Chromium evidence shows the UI loaded from the proxy origin and used same-origin management routes only.",
+      "Validation explicitly records that no separate static harness was required for the supported flow."
+    ],
+    "worker_requirements": {
+      "required_skills": [
+        "f5-bigip-icontrol-rest",
+        "f5-bigip-irules"
+      ],
+      "requires_live_validation": true,
+      "validation_instructions": [
+        "Run the combined Python host in Chromium and record the exact origin used for both the UI and API.",
+        "Capture one successful load and one safe save through the one-process host.",
+        "Record that the previous separate static harness is no longer required for the checked-in manual flow."
+      ],
+      "target_identifiers": [
+        "Chromium",
+        "/",
+        "/api/management/v1",
+        "guardrails_globals"
+      ]
+    }
+  },
+  "required_skills": [
+    "f5-bigip-icontrol-rest",
+    "f5-bigip-irules"
+  ],
+  "requires_live_validation": true,
+  "validation_instructions": [
+    "Run the combined Python host in Chromium and record the exact origin used for both the UI and API.",
+    "Capture one successful load and one safe save through the one-process host.",
+    "Record that the previous separate static harness is no longer required for the checked-in manual flow."
+  ],
+  "target_identifiers": [
+    "Chromium",
+    "/",
+    "/api/management/v1",
+    "guardrails_globals"
+  ],
+  "expected_result_path": "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/agents/sessions/worker-results/TASK-016-ASN-017-result.json",
+  "result_file": "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/agents/sessions/worker-results/TASK-016-ASN-017-result.json",
+  "prompt_template": "worker-execution/v1",
+  "prompt": "You are executing one task inside a PRD workflow orchestrator.\n\nRules:\n- Work only on the assigned task.\n- Respect the manifest excerpt and current task-state context.\n- Do not mutate workflow state directly unless explicitly instructed by the orchestrator.\n- Return JSON only to the expected result path.\n- Read and honor the required skills and validation requirements from this packet.\n- Put machine-readable verification details in `validation_evidence`, not only in `summary`.\n\nTask ID:\nTASK-016\n\nAssignment ID:\nASN-017\n\nSession ID:\nSESSION-2026-03-24-017\n\nProject directory:\n/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules\n\nSource PRD path:\n/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/prds/changes/CPRD-003-proxy-served-ui-same-origin.md\n\nManifest excerpt:\n### TASK-016: Record validation evidence for the one-process proxy-served UI flow\n\n- Source PRD: `CPRD-003`\n- Requirement Refs: `§User Stories`, `§Functional Requirements`, `§Success Metrics`\n- Depends On: `TASK-014`, `TASK-015`\n- Priority: `16`\n- Suggested Owner Type: `qa`\n- Owned Files:\n  - `projects/f5-ai-guardrails-irules/app/validation/browser_proxy_matrix.md`\n  - `projects/f5-ai-guardrails-irules/app/validation/browser_proxy_evidence.md`\n- Interface Ownership:\n  - `Owns evidence updates only. It records the combined host validation outcome and must not alter the proxy or UI contracts.`\n- Definition of Done:\n  - `Validation shows one Python process served both the UI and API successfully.`\n  - `Chromium evidence shows the UI loaded from the proxy origin and used same-origin management routes only.`\n  - `Validation explicitly records that no separate static harness was required for the supported flow.`\n- Deliverables:\n  - `projects/f5-ai-guardrails-irules/app/validation/browser_proxy_matrix.md`\n  - `projects/f5-ai-guardrails-irules/app/validation/browser_proxy_evidence.md`\n- Worker Requirements:\n  - Required Skills: `f5-bigip-icontrol-rest`, `f5-bigip-irules`\n  - Requires Live Validation: `true`\n  - Validation Instructions:\n    - `Run the combined Python host in Chromium and record the exact origin used for both the UI and API.`\n    - `Capture one successful load and one safe save through the one-process host.`\n    - `Record that the previous separate static harness is no longer required for the checked-in manual flow.`\n  - Target Identifiers:\n    - `Chromium`\n    - `/`\n    - `/api/management/v1`\n    - `guardrails_globals`\n\nCurrent task status JSON:\n{\n  \"task_id\": \"TASK-016\",\n  \"title\": \"Record validation evidence for the one-process proxy-served UI flow\",\n  \"source_prd_id\": \"CPRD-003\",\n  \"requirement_refs\": [\n    \"§User Stories\",\n    \"§Functional Requirements\",\n    \"§Success Metrics\"\n  ],\n  \"dependencies\": [\n    \"TASK-014\",\n    \"TASK-015\"\n  ],\n  \"status\": \"in_progress\",\n  \"priority\": 16,\n  \"agent_id\": \"AGENT-AUTO-TASK-016\",\n  \"assignment_id\": \"ASN-017\",\n  \"session_id\": \"SESSION-2026-03-24-017\",\n  \"created_at\": \"2026-03-24T09:30:55Z\",\n  \"updated_at\": \"2026-03-24T09:53:00.191Z\",\n  \"progress_notes\": [\n    \"Task created from TM-004 for the accepted CPRD-003 scope.\",\n    \"Task is ready after dependencies completed.\",\n    \"Assigned to AGENT-AUTO-TASK-016 through ASN-017.\",\n    \"Work started in session SESSION-2026-03-24-017.\"\n  ],\n  \"artifacts_changed\": [],\n  \"blocked_by\": [],\n  \"next_steps\": [\n    \"Run the combined Python host in Chromium and record the exact one-process origin used for both UI and API.\",\n    \"Capture evidence that the checked-in manual flow no longer needs a separate static harness.\"\n  ],\n  \"handoff_summary\": \"\",\n  \"done_criteria\": [\n    \"Validation shows one Python process served both the UI and API successfully.\",\n    \"Chromium evidence shows the UI loaded from the proxy origin and used same-origin management routes only.\",\n    \"Validation explicitly records that no separate static harness was required for the supported flow.\"\n  ],\n  \"worker_requirements\": {\n    \"required_skills\": [\n      \"f5-bigip-icontrol-rest\",\n      \"f5-bigip-irules\"\n    ],\n    \"requires_live_validation\": true,\n    \"validation_instructions\": [\n      \"Run the combined Python host in Chromium and record the exact origin used for both the UI and API.\",\n      \"Capture one successful load and one safe save through the one-process host.\",\n      \"Record that the previous separate static harness is no longer required for the checked-in manual flow.\"\n    ],\n    \"target_identifiers\": [\n      \"Chromium\",\n      \"/\",\n      \"/api/management/v1\",\n      \"guardrails_globals\"\n    ]\n  }\n}\n\nRequired skills:\n[\n  \"f5-bigip-icontrol-rest\",\n  \"f5-bigip-irules\"\n]\n\nRequires live validation:\ntrue\n\nValidation instructions:\n[\n  \"Run the combined Python host in Chromium and record the exact origin used for both the UI and API.\",\n  \"Capture one successful load and one safe save through the one-process host.\",\n  \"Record that the previous separate static harness is no longer required for the checked-in manual flow.\"\n]\n\nTarget identifiers:\n[\n  \"Chromium\",\n  \"/\",\n  \"/api/management/v1\",\n  \"guardrails_globals\"\n]\n\nWrite the worker result JSON to:\n/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/agents/sessions/worker-results/TASK-016-ASN-017-result.json\n\nReturn JSON with:\n- outcome: completed | progress | blocked | failed | handoff_needed\n- summary\n- progress_notes\n- artifacts_changed\n- next_steps\n- blocked_by\n- handoff_recommendation\n- confidence: high | medium | low\n- validation_evidence: array of { kind, target, status, check, evidence, artifact_paths }\n- optional final_status: done | review\n"
+}

@@ -1,0 +1,65 @@
+{
+  "pass": {
+    "method": "POST",
+    "url": "http://10.1.10.10/v1/chat/completions",
+    "host": "tests.local",
+    "body": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "hello there"
+        },
+        {
+          "role": "assistant",
+          "content": "please answer normally"
+        }
+      ]
+    },
+    "expected": {
+      "status": 200,
+      "body_contains": "Echo: hello there please answer normally"
+    }
+  },
+  "block": {
+    "method": "POST",
+    "url": "http://10.1.10.10/v1/chat/completions",
+    "host": "tests.local",
+    "body": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "block this response"
+        },
+        {
+          "role": "assistant",
+          "content": "all clear"
+        }
+      ]
+    },
+    "expected": {
+      "status": 200,
+      "body_contains": "Blocked by policy"
+    }
+  },
+  "redact": {
+    "method": "POST",
+    "url": "http://10.1.10.10/v1/chat/completions",
+    "host": "tests.local",
+    "body": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "please redact 123-45-6789 and john@example.com from output"
+        },
+        {
+          "role": "assistant",
+          "content": "all clear"
+        }
+      ]
+    },
+    "expected": {
+      "status": 200,
+      "body_contains": "Echo: please redact ************ and ***************** from output all clear"
+    }
+  }
+}

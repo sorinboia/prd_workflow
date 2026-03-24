@@ -1,0 +1,66 @@
+{
+  "task_id": "TASK-007",
+  "title": "Integrate multi-iRule ordering on TestVs and validate end-to-end BIG-IP behavior",
+  "source_prd_id": "PRD-BASE-001",
+  "requirement_refs": [
+    "§1.3",
+    "§3",
+    "§5",
+    "§6",
+    "§10.1",
+    "§10.2"
+  ],
+  "dependencies": [
+    "TASK-003",
+    "TASK-004",
+    "TASK-005",
+    "TASK-006"
+  ],
+  "status": "done",
+  "priority": 7,
+  "agent_id": "AGENT-AUTO-TASK-007",
+  "assignment_id": "ASN-008",
+  "session_id": "SESSION-2026-03-24-008",
+  "created_at": "2026-03-19T09:07:32.971Z",
+  "updated_at": "2026-03-24T07:35:21.299Z",
+  "progress_notes": [
+    "Task created from manifest application.",
+    "Task is ready after dependencies completed.",
+    "Assigned to AGENT-AUTO-TASK-007 through ASN-008.",
+    "Work started in session SESSION-2026-03-24-008.",
+    "Read the packet, PRD, manifest excerpt, task status, assignment, and owned rule sources before editing anything.",
+    "Added `app/bigip/attach_irules.py` as a conservative iControl REST helper that verifies or syncs the ordered `/Common/TestVs` iRule chain.",
+    "Merged a TASK-007 section into `app/validation/end_to_end_matrix.md` without removing the existing TASK-010 notes, so the shared validation doc now covers both the integration check and the deferred SSE redesign context.",
+    "Validated the live `/Common/TestVs` attachment order through iControl REST and then ran ordered request, buffered response, and SSE probes through the VIP.",
+    "Task moved to done."
+  ],
+  "artifacts_changed": [
+    "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/app/bigip/attach_irules.py",
+    "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/app/validation/end_to_end_matrix.md"
+  ],
+  "blocked_by": [],
+  "next_steps": [],
+  "handoff_summary": "Verified the ordered attachment set on `/Common/TestVs` and added the TASK-007 integration helper plus the shared end-to-end validation matrix entry. Live traffic through TestVs confirmed request pass/block/redact, buffered response pass/block/redact, and buffered SSE pass/block behavior; the stream pass probe assembled to `The capital of France is Paris.` and the block probe returned the configured block body.",
+  "done_criteria": [
+    "The separate iRules are attached to /Common/TestVs in a stable order without removing unrelated virtual settings.",
+    "End-to-end traffic through TestVs exercises the integrated request, response, and stream paths against the local simulators on 10.1.10.5.",
+    "Validation evidence proves the integrated BIG-IP behavior and captures any remaining gaps."
+  ],
+  "worker_requirements": {
+    "required_skills": [
+      "f5-bigip-icontrol-rest",
+      "f5-bigip-irules"
+    ],
+    "requires_live_validation": true,
+    "validation_instructions": [
+      "Attach the separate iRules to /Common/TestVs in the approved order and confirm the attachment set through iControl REST.",
+      "Run ordered end-to-end traffic across request, buffered response, and SSE scenarios.",
+      "Inspect /var/log/ltm and include explicit evidence for the integrated run."
+    ],
+    "target_identifiers": [
+      "/Common/TestVs",
+      "/Common/testPool",
+      "10.1.10.5:8080"
+    ]
+  }
+}

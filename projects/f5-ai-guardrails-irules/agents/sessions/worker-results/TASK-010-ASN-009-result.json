@@ -1,0 +1,47 @@
+{
+  "outcome": "handoff_needed",
+  "summary": "Implemented a conservative transport-aware redesign in app/irules/guardrails_stream_irule.tcl that recognizes passthrough and chunk-gated SSE modes, keeps the JSON handle safety pattern intact, and preserves buffered handling. Added app/validation/end_to_end_matrix.md to document disposable-path validation before any /Common/TestVs promotion.",
+  "progress_notes": [
+    "Read the packet, PRD, manifest, task status, assignment, and current stream iRule before editing.",
+    "Patched app/irules/guardrails_stream_irule.tcl to branch on responseStreamBufferingMode and responseStreamChunkGatingEnabled instead of hard-failing passthrough.",
+    "Created app/validation/end_to_end_matrix.md with buffer, passthrough, and chunk-gated cases plus the no-promote guardrail for /Common/TestVs."
+  ],
+  "artifacts_changed": [
+    "projects/f5-ai-guardrails-irules/app/irules/guardrails_stream_irule.tcl",
+    "projects/f5-ai-guardrails-irules/app/validation/end_to_end_matrix.md"
+  ],
+  "next_steps": [
+    "Run disposable-path live validation on BIG-IP for passthrough and chunk-gated SSE modes.",
+    "If the transport branch stays stable, promote the validated configuration to /Common/TestVs and capture /var/log/ltm evidence.",
+    "Rerun orchestrator review after live validation is recorded."
+  ],
+  "blocked_by": [
+    "No live BIG-IP validation was performed in this session.",
+    "The new passthrough/chunk-gated transport branch still needs disposable-path verification before it can be treated as production-safe."
+  ],
+  "handoff_recommendation": "Hand off for live validation on a disposable virtual server, then promote to /Common/TestVs only after the stream path is verified.",
+  "confidence": "medium",
+  "validation_evidence": [
+    {
+      "kind": "static_review",
+      "target": "projects/f5-ai-guardrails-irules/app/irules/guardrails_stream_irule.tcl",
+      "status": "passed",
+      "check": "Stream handler now branches on responseStreamBufferingMode and responseStreamChunkGatingEnabled instead of returning unsupported for passthrough.",
+      "evidence": "Added stream_inspect_assembled_text, transport-mode selection, passthrough/chunk-gated accumulation, and reject-on-block handling.",
+      "artifact_paths": [
+        "projects/f5-ai-guardrails-irules/app/irules/guardrails_stream_irule.tcl"
+      ]
+    },
+    {
+      "kind": "static_review",
+      "target": "projects/f5-ai-guardrails-irules/app/validation/end_to_end_matrix.md",
+      "status": "passed",
+      "check": "Disposable-path validation matrix exists for buffer, passthrough, and chunk-gated modes.",
+      "evidence": "Created a dedicated end-to-end matrix with explicit do-not-promote guidance for /Common/TestVs.",
+      "artifact_paths": [
+        "projects/f5-ai-guardrails-irules/app/validation/end_to_end_matrix.md"
+      ]
+    }
+  ],
+  "final_status": "review"
+}

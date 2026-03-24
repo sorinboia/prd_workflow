@@ -1,0 +1,19 @@
+assignment_id: ASN-009
+task_id: TASK-010
+agent_id: AGENT-AUTO-TASK-010
+agent_role: worker
+status: handoff_needed
+started_at: '2026-03-24T07:30:53.506Z'
+updated_at: '2026-03-24T07:35:23.343Z'
+session_id: SESSION-2026-03-24-009
+source_prd_id: CPRD-001
+requires_handoff: true
+handoff_to: AGENT-AUTO-TASK-010-B
+handoff_summary: >-
+  Hand off for live validation on a disposable virtual server, then promote to /Common/TestVs only after the stream path
+  is verified.
+constraints:
+  - This assignment is orchestrator-managed.
+  - Return structured worker results and do not mutate workflow state directly.
+  - Respect owned files and interface contracts from the manifest.
+artifacts_expected: []

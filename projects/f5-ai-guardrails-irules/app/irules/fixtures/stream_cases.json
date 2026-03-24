@@ -1,0 +1,53 @@
+{
+  "buffer_pass": {
+    "method": "GET",
+    "url": "http://10.1.10.10/v1/stream",
+    "host": "tests.local",
+    "config": {
+      "responseStreamBufferingMode": "buffer",
+      "responseStreamChunkSize": 16,
+      "responseStreamChunkOverlap": 4,
+      "responseStreamFinalEnabled": true,
+      "responseStreamCollectFullEnabled": false,
+      "responseStreamChunkGatingEnabled": false
+    },
+    "expected": {
+      "status": 200,
+      "body_contains": "The capital of France is Paris."
+    }
+  },
+  "passthrough_pass": {
+    "method": "GET",
+    "url": "http://10.1.10.10/v1/stream",
+    "host": "tests.local",
+    "config": {
+      "responseStreamBufferingMode": "passthrough",
+      "responseStreamChunkSize": 16,
+      "responseStreamChunkOverlap": 4,
+      "responseStreamFinalEnabled": true,
+      "responseStreamCollectFullEnabled": false,
+      "responseStreamChunkGatingEnabled": false
+    },
+    "expected": {
+      "status": 200,
+      "body_contains": "The capital of France is Paris."
+    }
+  },
+  "chunk_gated_pass": {
+    "method": "GET",
+    "url": "http://10.1.10.10/v1/stream",
+    "host": "tests.local",
+    "config": {
+      "responseStreamBufferingMode": "passthrough",
+      "responseStreamChunkSize": 16,
+      "responseStreamChunkOverlap": 4,
+      "responseStreamFinalEnabled": true,
+      "responseStreamCollectFullEnabled": false,
+      "responseStreamChunkGatingEnabled": true
+    },
+    "expected": {
+      "status": 200,
+      "body_contains": "The capital of France is Paris."
+    }
+  }
+}

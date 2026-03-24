@@ -1,0 +1,91 @@
+{
+  "task_id": "TASK-006",
+  "title": "Implement safe buffered SSE inspection iRule",
+  "source_prd_id": "CPRD-001",
+  "requirement_refs": [
+    "§5",
+    "§6",
+    "§10.2",
+    "§10.3",
+    "§10.4"
+  ],
+  "dependencies": [
+    "TASK-001",
+    "TASK-002",
+    "TASK-003"
+  ],
+  "status": "done",
+  "priority": 6,
+  "agent_id": "AGENT-AUTO-TASK-006",
+  "assignment_id": "ASN-007",
+  "session_id": "SESSION-2026-03-19-007",
+  "created_at": "2026-03-19T09:07:32.971Z",
+  "updated_at": "2026-03-24T07:22:00Z",
+  "progress_notes": [
+    "Task created from manifest application.",
+    "Task is ready after dependencies completed.",
+    "Assigned to AGENT-AUTO-TASK-006 through ASN-007.",
+    "Work started in session SESSION-2026-03-19-007.",
+    "Task blocked: Worker failure after retry: Re-checked the retry packet, verified the deployed stream rule and live `tests.local` config on BIG-IP, and reproduced the same live failure: direct backend SSE on `http://10.1.10.5:8080/v1/stream` succeeds, but traffic through `/Common/TestVs` still times out with 0 bytes received and produces no `guardrails_stream_irule` log lines.",
+    "Retried TASK-006 with a smaller SSE collect window and earlier detect logging in `app/irules/guardrails_stream_irule.tcl`, then deployed the updated rule to `/Common/guardrails_stream_irule`.",
+    "Reproduced the live BIG-IP failure with ordered validation: direct backend SSE and direct sideband checks passed, but a single GET `/v1/stream` through `/Common/TestVs` caused a fresh `tmm` core write while `/Common/guardrails_stream_irule` was attached.",
+    "Bisected the deployed rule on BIG-IP and confirmed the restart issue disappears when `/Common/guardrails_stream_irule` is detached or reduced to detect-only mode.",
+    "Isolated the crash boundary to the SSE `HTTP::collect` / `HTTP_RESPONSE_DATA` path itself: even a minimal handler that only enters `HTTP_RESPONSE_DATA` and calls `HTTP::release` reproduced the `tmm` core on TMOS 21.0.0.",
+    "Replaced the repo and deployed BIG-IP stream rule with a temporary detect-only safety version that logs SSE detection but does not call `HTTP::collect`, restoring VIP stability.",
+    "Validated that a minimal `TCP::collect` / `SERVER_DATA` probe on the same virtual is stable and can see the raw SSE HTTP response without creating a new `tmm` restart.",
+    "Attempted a first TCP-based stream implementation that parsed the raw SSE response and reused the existing scan logic from `SERVER_DATA`, but that version still hung the request and produced another fresh `tmm` core before emitting its expected TCP-path logs.",
+    "Restored the detect-only safety rule after the failed TCP implementation attempt so the BIG-IP returned to a stable SSE pass-through state.",
+    "User-led live minimization on BIG-IP reduced the failing `HTTP_RESPONSE` path to `set tss_stream_enabled [call guardrails_stream_irule::stream_json_bool $tss_host_object responseStreamEnabled 1]` after removing `HTTP_RESPONSE_DATA` entirely.",
+    "Validated that the host and global data-group JSON values on BIG-IP were well-formed; the crash was not caused by the `responseStreamEnabled` field value itself.",
+    "Confirmed the actual fault pattern: `stream_host_config_object` and `stream_global_config_object` returned `JSON::get ... object` handles backed by a local parse cache, and dereferencing the returned handle later in `stream_json_bool` reproduced another fresh `tmm` core.",
+    "Patched the repo and redeployed `/Common/guardrails_stream_irule` to keep stream config lookups JSON-text based across proc boundaries, leaving the stream rule in detect-only mode while removing the dangling JSON-handle helper pattern.",
+    "Restored `/Common/TestVs` to the standard three-rule attachment set and revalidated helper health plus VIP SSE pass-through (`200 OK`) without a new `tmm` restart.",
+    "Re-tested SSE on an isolated lab virtual with a minimal `HTTP::collect` / `HTTP_RESPONSE_DATA` path after the JSON-handle fix and confirmed the collect path itself is stable on this appliance when used as a single buffered collect.",
+    "Implemented buffered SSE inspection in `guardrails_stream_irule` using a single response `HTTP::collect`, SSE text assembly, in-memory chunk slicing with overlap, sideband scanning, and blocking response enforcement for flagged streams.",
+    "Added deterministic SSE fixtures to the backend simulator so live pass/block stream validation is repeatable through BIG-IP (`fixture=pass` and `fixture=block`).",
+    "Validated the reworked main VIP stream path live: `fixture=pass` streamed through as `text/event-stream`, `fixture=block` returned the BIG-IP blocking response, and no new `tmm` core was created.",
+    "Accepted CPRD-001 to re-scope TASK-006 to safe buffered SSE inspection only and moved deferred passthrough/chunk-gating work into new TASK-010."
+  ],
+  "artifacts_changed": [
+    "projects/f5-ai-guardrails-irules/app/irules/guardrails_stream_irule.tcl",
+    "projects/f5-ai-guardrails-irules/app/irules/guardrails_common.tcl",
+    "projects/f5-ai-guardrails-irules/app/irules/guardrails_response_irule.tcl",
+    "projects/f5-ai-guardrails-irules/app/test-services/backend_server.py",
+    "projects/f5-ai-guardrails-irules/tasks/manifests/TM-001-base.md",
+    "projects/f5-ai-guardrails-irules/tasks/manifests/TM-002-sse-buffer-mode-rebaseline.md",
+    "projects/f5-ai-guardrails-irules/prds/changes/CPRD-001-sse-buffer-mode-rebaseline.md",
+    "projects/f5-ai-guardrails-irules/tasks/task-status/TASK-006.json",
+    "projects/f5-ai-guardrails-irules/tasks/task-status/TASK-010.json",
+    "projects/f5-ai-guardrails-irules/agents/assignments/ASN-007.yaml",
+    "projects/f5-ai-guardrails-irules/agents/sessions/session-resume.md"
+  ],
+  "blocked_by": [],
+  "next_steps": [
+    "Use TASK-007 to validate the integrated request, buffered response, and buffered stream rule ordering on /Common/TestVs.",
+    "Treat passthrough and chunk-gated SSE support as deferred to TASK-010 under CPRD-001.",
+    "Keep JSON text, not JSON-derived element handles, as the only proc-boundary exchange format in future stream work."
+  ],
+  "handoff_summary": "TASK-006 is complete under accepted change PRD CPRD-001. Live validation on BIG-IP confirmed that the dangling JSON-handle bug was a real crash source, and that a revised buffered SSE design using a single response `HTTP::collect` is stable on this appliance. `/Common/guardrails_stream_irule` now buffers SSE responses, assembles stream text, slices chunks in memory, scans via sideband, and returns the blocking response for flagged streams; `/Common/TestVs` passes a clean stream fixture and blocks a flagged stream fixture without a new `tmm` core. Deferred passthrough and chunk-gated SSE modes moved to TASK-010.",
+  "done_criteria": [
+    "Buffered SSE inspection logic exists as a separate BIG-IP iRule file.",
+    "The implementation buffers SSE responses, extracts assembled text, supports chunking with overlap plus optional collectFull/final inspection in buffered mode, and enforces blocking responses for flagged streams.",
+    "Live SSE traffic through /Common/TestVs proves a clean stream passes through and a flagged stream is blocked without a new `tmm` core."
+  ],
+  "worker_requirements": {
+    "required_skills": [
+      "f5-bigip-icontrol-rest",
+      "f5-bigip-irules"
+    ],
+    "requires_live_validation": true,
+    "validation_instructions": [
+      "Deploy the stream iRule to BIG-IP and attach it in the approved order for SSE testing.",
+      "Run SSE client traffic through /Common/TestVs covering buffer, passthrough, and chunk-gated scenarios.",
+      "Inspect /var/log/ltm after traffic and include the relevant evidence."
+    ],
+    "target_identifiers": [
+      "/Common/TestVs",
+      "/Common/testPool",
+      "stream inspection"
+    ]
+  }
+}

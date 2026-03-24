@@ -1,0 +1,506 @@
+{
+  "manifest_id": "TM-001",
+  "source_prd_id": "PRD-BASE-001",
+  "generated_on": "2026-03-19",
+  "status": "draft",
+  "interface_contract": [
+    "TASK-001 owns the baseline snapshot and allowed mutation envelope for partition Common, /Common/TestVs, /Common/testPool, and member /Common/10.1.10.5:8080; no other task may modify live virtual or pool definitions directly.",
+    "TASK-002 owns the shared Tcl proc contracts for host normalization, config inheritance, JSON path access, pattern loading, and sideband response parsing; request and response iRule tasks may consume those procs but may not change their names, arguments, or return shapes without coordinated updates.",
+    "TASK-003 owns request-phase HTTP_REQUEST and HTTP_REQUEST_DATA behavior, including /api/tags bypass, request verdict variables, and request payload mutation semantics; TASK-004 may consume request context but may not redefine request verdict semantics.",
+    "TASK-004 owns response-phase HTTP_RESPONSE and HTTP_RESPONSE_DATA behavior, including buffered inspection, SSE assembly, chunking, final inspection, and passthrough gating semantics; no other task may replace those response contracts.",
+    "TASK-005 owns the management UI transport contract to BIG-IP iControl REST and the canonical JSON-to-data-group encoding for guardrails_globals, guardrails_host_configs, guardrails_api_keys, guardrails_patterns, and guardrails_collector; TASK-006 may build screens and workflows on top of that contract but may not change the wire format.",
+    "TASK-007 is the only task allowed to attach, order, or detach the AI_Guardrails iRules on /Common/TestVs and to touch the /Common/testPool membership plan; unrelated existing TestVs settings must be preserved.",
+    "TASK-008 owns acceptance evidence and review outcomes only; it may report defects or follow-up work but may not silently change iRule, UI, or BIG-IP object contracts."
+  ],
+  "tasks": [
+    {
+      "task_id": "TASK-001",
+      "title": "Establish the Common-partition BIG-IP object contract and guardrails scaffolding",
+      "requirement_refs": [
+        "PRD \u00a71.3 Target Architecture (BIG-IP iRules)",
+        "PRD \u00a77.2 Data Group Definitions",
+        "PRD \u00a77.6 Data Group Provisioning",
+        "PRD \u00a79 Environment Configuration",
+        "PRD \u00a710.5 Data Storage in BIG-IP",
+        "PRD \u00a713.8 Management UI + Data Groups"
+      ],
+      "dependencies": [],
+      "priority": 1,
+      "suggested_owner_type": "infra",
+      "owned_files": [
+        "projects/f5-ai-guardrails-irules/app/bigip/docs/object-contract.md",
+        "projects/f5-ai-guardrails-irules/app/bigip/payloads/common-object-snapshots.json",
+        "projects/f5-ai-guardrails-irules/app/bigip/payloads/create_guardrails_datagroups.json",
+        "projects/f5-ai-guardrails-irules/app/bigip/payloads/create_guardrails_sideband_pool.json",
+        "projects/f5-ai-guardrails-irules/app/bigip/payloads/create_guardrails_serverssl.json"
+      ],
+      "interface_ownership": "Owns the live BIG-IP object baseline for partition Common and defines the non-destructive update rules for /Common/TestVs, /Common/testPool, and member /Common/10.1.10.5:8080. Other tasks may prepare iRule or UI artifacts but may not change those live objects directly.",
+      "definition_of_done": [
+        "Current /Common/TestVs and /Common/testPool configuration is captured before changes, including the existing /Common/10.1.10.5:8080 member.",
+        "Guardrails data groups, sideband pool, and server-side TLS profile payloads exist for partition Common.",
+        "The update contract explicitly states that unrelated /Common/TestVs settings must be preserved."
+      ],
+      "deliverables": [
+        "projects/f5-ai-guardrails-irules/app/bigip/docs/object-contract.md",
+        "projects/f5-ai-guardrails-irules/app/bigip/payloads/common-object-snapshots.json",
+        "projects/f5-ai-guardrails-irules/app/bigip/payloads/create_guardrails_datagroups.json",
+        "projects/f5-ai-guardrails-irules/app/bigip/payloads/create_guardrails_sideband_pool.json",
+        "projects/f5-ai-guardrails-irules/app/bigip/payloads/create_guardrails_serverssl.json"
+      ],
+      "worker_requirements": {
+        "required_skills": [
+          "f5-bigip-icontrol-rest",
+          "f5-bigip-irules"
+        ],
+        "requires_live_validation": true,
+        "validation_instructions": [
+          "Read and save the current /Common/TestVs and /Common/testPool definitions before any mutation.",
+          "Create or verify the guardrails data groups, sideband pool, and server-side TLS profile in partition Common using non-destructive BIG-IP operations.",
+          "After scaffolding, re-read /Common/TestVs and prove unrelated settings are preserved."
+        ],
+        "target_identifiers": [
+          "partition:Common",
+          "/Common/TestVs",
+          "/Common/testPool",
+          "/Common/10.1.10.5:8080",
+          "/Common/guardrails_globals",
+          "/Common/guardrails_host_configs",
+          "/Common/guardrails_api_keys",
+          "/Common/guardrails_patterns",
+          "/Common/guardrails_collector",
+          "/Common/guardrails_sideband_pool",
+          "/Common/guardrails_serverssl"
+        ]
+      }
+    },
+    {
+      "task_id": "TASK-002",
+      "title": "Implement shared Tcl libraries for config resolution, JSON path access, and sideband parsing",
+      "requirement_refs": [
+        "PRD \u00a74 Configuration Resolution Algorithm",
+        "PRD \u00a75 JSON Path Accessor",
+        "PRD \u00a76.3 Request Format (Wire-Level)",
+        "PRD \u00a76.4 Response Format (Wire-Level)",
+        "PRD \u00a76.5 Complete Outcome Decision Tree",
+        "PRD \u00a77.5 iRule Data Group Access Patterns",
+        "PRD \u00a710.3 Sideband Connection in iRules",
+        "PRD \u00a710.4 JSON Handling in iRules",
+        "PRD \u00a712 Default Values Reference"
+      ],
+      "dependencies": [
+        "TASK-001"
+      ],
+      "priority": 2,
+      "suggested_owner_type": "infra",
+      "owned_files": [
+        "projects/f5-ai-guardrails-irules/app/bigip/irules/ai_guardrails_common.tcl",
+        "projects/f5-ai-guardrails-irules/app/bigip/irules/ai_guardrails_config_lib.tcl",
+        "projects/f5-ai-guardrails-irules/app/bigip/tests/json-path-cases.json"
+      ],
+      "interface_ownership": "Owns the shared Tcl proc signatures and default-value contracts consumed by all other BIG-IP iRules. Downstream iRule tasks may call those procedures but may not change their argument lists, return values, or default-setting semantics.",
+      "definition_of_done": [
+        "Shared Tcl procedures exist for host normalization, config inheritance, JSON path get/set, pattern enumeration, request body assembly, and sideband outcome parsing.",
+        "The shared library artifacts map cleanly to separate BIG-IP iRules such as /Common/AI_Guardrails_Common and /Common/AI_Guardrails_Config_Lib.",
+        "Live validation proves the shared libraries load on BIG-IP and support the downstream request and response tasks without redefining proc contracts."
+      ],
+      "deliverables": [
+        "projects/f5-ai-guardrails-irules/app/bigip/irules/ai_guardrails_common.tcl",
+        "projects/f5-ai-guardrails-irules/app/bigip/irules/ai_guardrails_config_lib.tcl",
+        "projects/f5-ai-guardrails-irules/app/bigip/tests/json-path-cases.json"
+      ],
+      "worker_requirements": {
+        "required_skills": [
+          "f5-bigip-icontrol-rest",
+          "f5-bigip-irules"
+        ],
+        "requires_live_validation": true,
+        "validation_instructions": [
+          "Create or update the shared BIG-IP iRule objects in partition Common without touching /Common/TestVs rule order.",
+          "Run targeted live checks that exercise config lookup, JSON path extraction, and sideband response parsing through a safe validation path.",
+          "Review BIG-IP LTM logs for Tcl or event-namespace errors after loading the shared iRules."
+        ],
+        "target_identifiers": [
+          "partition:Common",
+          "/Common/AI_Guardrails_Common",
+          "/Common/AI_Guardrails_Config_Lib",
+          "/Common/TestVs"
+        ]
+      }
+    },
+    {
+      "task_id": "TASK-003",
+      "title": "Implement request inspection, request-side sideband calls, and bypass handling",
+      "requirement_refs": [
+        "PRD \u00a73.2 Step 1: Host & Configuration Resolution",
+        "PRD \u00a73.3 Step 2: Load Patterns & Compute Flags",
+        "PRD \u00a73.4 Step 3: Request Inspection",
+        "PRD \u00a73.4.1 Pattern Matching",
+        "PRD \u00a73.4.2 Content Extraction",
+        "PRD \u00a73.4.3 Sideband Call",
+        "PRD \u00a73.4.4 Outcome Handling",
+        "PRD \u00a73.4.5 Redaction Details",
+        "PRD \u00a73.5 Step 4: Forward to Backend",
+        "PRD \u00a76.1 Endpoint & Network Topology",
+        "PRD \u00a76.2 Authentication",
+        "PRD \u00a76.8 Error Handling \u2014 Complete Matrix",
+        "PRD \u00a76.10 Multiple Scanning Calls Per Request",
+        "PRD \u00a78.1 Bypass Path: /api/tags",
+        "PRD \u00a713.1 Basic Request Inspection",
+        "PRD \u00a713.2 Request Redaction",
+        "PRD \u00a713.4 Multi-Pattern Evaluation",
+        "PRD \u00a713.5 Pattern Matching",
+        "PRD \u00a713.6 Fail-Open"
+      ],
+      "dependencies": [
+        "TASK-001",
+        "TASK-002"
+      ],
+      "priority": 3,
+      "suggested_owner_type": "infra",
+      "owned_files": [
+        "projects/f5-ai-guardrails-irules/app/bigip/irules/ai_guardrails_request.tcl",
+        "projects/f5-ai-guardrails-irules/app/bigip/irules/ai_guardrails_request_sideband.tcl",
+        "projects/f5-ai-guardrails-irules/app/bigip/tests/request-validation-cases.json"
+      ],
+      "interface_ownership": "Owns the HTTP_REQUEST and HTTP_REQUEST_DATA contract, including /api/tags bypass, request verdict variables, sequential versus parallel request extractor evaluation, and request payload mutation semantics. It consumes the shared proc API from TASK-002 and may not redefine those shared interfaces.",
+      "definition_of_done": [
+        "Request inspection supports block, redact, pass, and fail-open behavior as described in the PRD.",
+        "The request flow supports per-host config resolution, pattern filtering, token resolution, and multi-pattern evaluation.",
+        "Live validation shows /Common/TestVs correctly handles request blocking, request redaction, bypass for /api/tags, and sideband fail-open behavior."
+      ],
+      "deliverables": [
+        "projects/f5-ai-guardrails-irules/app/bigip/irules/ai_guardrails_request.tcl",
+        "projects/f5-ai-guardrails-irules/app/bigip/irules/ai_guardrails_request_sideband.tcl",
+        "projects/f5-ai-guardrails-irules/app/bigip/tests/request-validation-cases.json"
+      ],
+      "worker_requirements": {
+        "required_skills": [
+          "f5-bigip-icontrol-rest",
+          "f5-bigip-irules"
+        ],
+        "requires_live_validation": true,
+        "validation_instructions": [
+          "Load the request iRules into partition Common and attach them only through the integration contract when safe to do so.",
+          "Run live POST traffic through /Common/TestVs to prove clear, block, redact, multi-pattern, bypass, and fail-open request paths.",
+          "Capture /var/log/ltm evidence for request-phase errors or unexpected event ordering."
+        ],
+        "target_identifiers": [
+          "partition:Common",
+          "/Common/TestVs",
+          "/Common/AI_Guardrails_Request",
+          "/Common/AI_Guardrails_Request_Sideband",
+          "/Common/guardrails_host_configs",
+          "/Common/guardrails_api_keys",
+          "/Common/guardrails_patterns"
+        ]
+      }
+    },
+    {
+      "task_id": "TASK-004",
+      "title": "Implement buffered response inspection, SSE stream handling, and response redaction",
+      "requirement_refs": [
+        "PRD \u00a73.6 Step 5: Response Detection",
+        "PRD \u00a73.7 Step 6a: Streaming Response Inspection",
+        "PRD \u00a73.7.1 SSE Parsing",
+        "PRD \u00a73.7.2 Chunk-Based Inspection",
+        "PRD \u00a73.7.3 Full Assembled Text Inspection",
+        "PRD \u00a73.7.4 Buffering Modes",
+        "PRD \u00a73.8 Step 6b: Buffered (Non-Streaming) Response Inspection",
+        "PRD \u00a73.9 Step 7: Final Inspection",
+        "PRD \u00a73.12 Default Blocking Response",
+        "PRD \u00a76.13 Redaction Response \u2014 Detailed Parsing Guide",
+        "PRD \u00a710.2 Key iRules Events",
+        "PRD \u00a710.6 Performance Considerations",
+        "PRD \u00a713.3 Streaming Response"
+      ],
+      "dependencies": [
+        "TASK-001",
+        "TASK-002"
+      ],
+      "priority": 4,
+      "suggested_owner_type": "infra",
+      "owned_files": [
+        "projects/f5-ai-guardrails-irules/app/bigip/irules/ai_guardrails_response.tcl",
+        "projects/f5-ai-guardrails-irules/app/bigip/irules/ai_guardrails_stream.tcl",
+        "projects/f5-ai-guardrails-irules/app/bigip/tests/response-validation-cases.json"
+      ],
+      "interface_ownership": "Owns the HTTP_RESPONSE and HTTP_RESPONSE_DATA contract, including streaming detection, SSE assembly, chunk overlap handling, full-response buffering, passthrough chunk gating, blocking responses, and response payload mutation. It may consume request context and shared libraries but may not redefine them.",
+      "definition_of_done": [
+        "Response inspection supports buffered JSON inspection, SSE parsing, chunked stream scanning, final assembled-text inspection, block/drop behavior, and response redaction.",
+        "The task defines separate BIG-IP iRules for response and stream behavior so the live attachment order is explicit.",
+        "Live validation proves /Common/TestVs handles cleared, flagged, redacted, buffered, and streaming response paths according to the PRD."
+      ],
+      "deliverables": [
+        "projects/f5-ai-guardrails-irules/app/bigip/irules/ai_guardrails_response.tcl",
+        "projects/f5-ai-guardrails-irules/app/bigip/irules/ai_guardrails_stream.tcl",
+        "projects/f5-ai-guardrails-irules/app/bigip/tests/response-validation-cases.json"
+      ],
+      "worker_requirements": {
+        "required_skills": [
+          "f5-bigip-icontrol-rest",
+          "f5-bigip-irules"
+        ],
+        "requires_live_validation": true,
+        "validation_instructions": [
+          "Load the response and stream iRules into partition Common and integrate them through the owned TestVs attachment task rather than replacing unrelated rules.",
+          "Run live buffered and text/event-stream traffic through /Common/TestVs to verify chunking, overlap, final inspection, block behavior, and redaction.",
+          "Inspect BIG-IP LTM logs for response-event, payload, or stream-processing errors after live traffic."
+        ],
+        "target_identifiers": [
+          "partition:Common",
+          "/Common/TestVs",
+          "/Common/AI_Guardrails_Response",
+          "/Common/AI_Guardrails_Stream",
+          "/Common/guardrails_host_configs",
+          "/Common/guardrails_patterns"
+        ]
+      }
+    },
+    {
+      "task_id": "TASK-005",
+      "title": "Build the management UI shell, BIG-IP REST client, and data-group codec",
+      "requirement_refs": [
+        "PRD \u00a72.1.1 Store Schema",
+        "PRD \u00a77.1 Management Architecture",
+        "PRD \u00a77.2 Data Group Definitions",
+        "PRD \u00a77.3 Web UI Responsibilities",
+        "PRD \u00a77.3.1 BIG-IP iControl REST API \u2014 Data Group Operations",
+        "PRD \u00a710.5 Data Storage in BIG-IP"
+      ],
+      "dependencies": [
+        "TASK-001"
+      ],
+      "priority": 5,
+      "suggested_owner_type": "frontend",
+      "owned_files": [
+        "projects/f5-ai-guardrails-irules/app/index.html",
+        "projects/f5-ai-guardrails-irules/app/styles.css",
+        "projects/f5-ai-guardrails-irules/app/main.js",
+        "projects/f5-ai-guardrails-irules/app/lib/bigipClient.js",
+        "projects/f5-ai-guardrails-irules/app/lib/dataGroupCodec.js"
+      ],
+      "interface_ownership": "Owns the management SPA shell, BIG-IP iControl REST client behavior, authentication/session handling, and the canonical JSON-to-data-group encoding and decoding rules for all guardrails data groups. Feature tasks may build on those primitives but may not change the transport or codec contract.",
+      "definition_of_done": [
+        "The SPA shell loads and can authenticate to BIG-IP management endpoints for partition Common.",
+        "The REST client can GET and PATCH the required guardrails data groups via /mgmt/tm/ltm/data-group/internal/~Common~<name>.",
+        "The codec translates between UI store objects and BIG-IP data-group record format without changing the canonical JSON schema expected by the iRules."
+      ],
+      "deliverables": [
+        "projects/f5-ai-guardrails-irules/app/index.html",
+        "projects/f5-ai-guardrails-irules/app/styles.css",
+        "projects/f5-ai-guardrails-irules/app/main.js",
+        "projects/f5-ai-guardrails-irules/app/lib/bigipClient.js",
+        "projects/f5-ai-guardrails-irules/app/lib/dataGroupCodec.js"
+      ],
+      "worker_requirements": {
+        "required_skills": [
+          "f5-bigip-icontrol-rest"
+        ],
+        "requires_live_validation": true,
+        "validation_instructions": [
+          "Use live BIG-IP management calls to read the guardrails data groups from partition Common.",
+          "Patch a controlled guardrails data-group entry and verify round-trip encode/decode behavior without changing unrelated virtual-server settings.",
+          "Confirm the management client targets the Common partition and the expected iControl REST endpoints."
+        ],
+        "target_identifiers": [
+          "partition:Common",
+          "/mgmt/tm/ltm/data-group/internal/~Common~guardrails_globals",
+          "/mgmt/tm/ltm/data-group/internal/~Common~guardrails_host_configs",
+          "/mgmt/tm/ltm/data-group/internal/~Common~guardrails_api_keys",
+          "/mgmt/tm/ltm/data-group/internal/~Common~guardrails_patterns",
+          "/mgmt/tm/ltm/data-group/internal/~Common~guardrails_collector"
+        ]
+      }
+    },
+    {
+      "task_id": "TASK-006",
+      "title": "Implement UI CRUD workflows, client-side validation, collector controls, and import/export",
+      "requirement_refs": [
+        "PRD \u00a72.1.2 Per-Host Configuration Fields",
+        "PRD \u00a72.1.3 Invariants",
+        "PRD \u00a72.2 API Keys",
+        "PRD \u00a72.3 Pattern Rules",
+        "PRD \u00a72.3.1 Matcher Schema",
+        "PRD \u00a72.4 Collector",
+        "PRD \u00a77.3.2 UI Feature Map",
+        "PRD \u00a77.4 Validation Rules (Enforced by UI)",
+        "PRD \u00a711 Complete Enum Reference",
+        "PRD \u00a712 Default Values Reference",
+        "PRD \u00a713.8 Management UI + Data Groups"
+      ],
+      "dependencies": [
+        "TASK-005"
+      ],
+      "priority": 6,
+      "suggested_owner_type": "frontend",
+      "owned_files": [
+        "projects/f5-ai-guardrails-irules/app/features/hosts.js",
+        "projects/f5-ai-guardrails-irules/app/features/apiKeys.js",
+        "projects/f5-ai-guardrails-irules/app/features/patterns.js",
+        "projects/f5-ai-guardrails-irules/app/features/collector.js",
+        "projects/f5-ai-guardrails-irules/app/features/importExport.js"
+      ],
+      "interface_ownership": "Owns the UI workflows, forms, and client-side validation logic for host configs, API keys, patterns, collector operations, and import/export. It consumes the REST client and codec from TASK-005 and may not change their wire contract or the canonical data-group JSON model.",
+      "definition_of_done": [
+        "CRUD workflows exist for host configs, API keys, patterns, and collector scheduling/clearing.",
+        "Client-side validation enforces the PRD rules before any BIG-IP PATCH request is sent.",
+        "Import/export round-trips the unified store schema into the partition Common data groups."
+      ],
+      "deliverables": [
+        "projects/f5-ai-guardrails-irules/app/features/hosts.js",
+        "projects/f5-ai-guardrails-irules/app/features/apiKeys.js",
+        "projects/f5-ai-guardrails-irules/app/features/patterns.js",
+        "projects/f5-ai-guardrails-irules/app/features/collector.js",
+        "projects/f5-ai-guardrails-irules/app/features/importExport.js"
+      ],
+      "worker_requirements": {
+        "required_skills": [
+          "f5-bigip-icontrol-rest"
+        ],
+        "requires_live_validation": true,
+        "validation_instructions": [
+          "Run live add, edit, delete, export, and import flows against the guardrails data groups in partition Common.",
+          "Verify client-side validation blocks invalid enum values, regexes, matcher definitions, missing API-key references, and attempts to delete __default__.",
+          "Confirm UI-driven data-group updates are reflected immediately to the runtime contract without an iRule reload."
+        ],
+        "target_identifiers": [
+          "partition:Common",
+          "/Common/guardrails_host_configs",
+          "/Common/guardrails_api_keys",
+          "/Common/guardrails_patterns",
+          "/Common/guardrails_collector",
+          "/Common/guardrails_globals"
+        ]
+      }
+    },
+    {
+      "task_id": "TASK-007",
+      "title": "Integrate the guardrails iRules onto TestVs and preserve existing virtual-server behavior",
+      "requirement_refs": [
+        "PRD \u00a71.3 Target Architecture (BIG-IP iRules)",
+        "PRD \u00a77.5 iRule Data Group Access Patterns",
+        "PRD \u00a77.6 Data Group Provisioning",
+        "PRD \u00a78.1 Bypass Path: /api/tags",
+        "PRD \u00a710.1 iRules Architecture Map",
+        "PRD \u00a710.2 Key iRules Events",
+        "PRD \u00a710.3 Sideband Connection in iRules",
+        "PRD \u00a710.5 Data Storage in BIG-IP",
+        "PRD \u00a713.1 Basic Request Inspection",
+        "PRD \u00a713.2 Request Redaction",
+        "PRD \u00a713.3 Streaming Response",
+        "PRD \u00a713.6 Fail-Open",
+        "PRD \u00a713.7 Host Configuration Isolation"
+      ],
+      "dependencies": [
+        "TASK-001",
+        "TASK-002",
+        "TASK-003",
+        "TASK-004",
+        "TASK-006"
+      ],
+      "priority": 7,
+      "suggested_owner_type": "infra",
+      "owned_files": [
+        "projects/f5-ai-guardrails-irules/app/bigip/docs/rule-order.md",
+        "projects/f5-ai-guardrails-irules/app/bigip/payloads/patch_testvs_rules.json",
+        "projects/f5-ai-guardrails-irules/app/bigip/payloads/patch_testpool_members.json",
+        "projects/f5-ai-guardrails-irules/app/bigip/tests/live-integration-cases.json"
+      ],
+      "interface_ownership": "Owns the final live attachment order and activation of /Common/AI_Guardrails_* iRules on /Common/TestVs and any necessary /Common/testPool membership handling. This task must preserve unrelated existing /Common/TestVs settings and may not rebaseline the virtual server beyond the owned attachment and integration scope.",
+      "definition_of_done": [
+        "The final iRule order for /Common/TestVs is documented and applied using non-destructive BIG-IP updates.",
+        "The /Common/testPool membership plan preserves the existing /Common/10.1.10.5:8080 member unless an explicit PRD-backed change is required.",
+        "Live end-to-end traffic through /Common/TestVs demonstrates clear, block, redact, buffered-response, and streaming-response paths while unrelated TestVs settings remain intact."
+      ],
+      "deliverables": [
+        "projects/f5-ai-guardrails-irules/app/bigip/docs/rule-order.md",
+        "projects/f5-ai-guardrails-irules/app/bigip/payloads/patch_testvs_rules.json",
+        "projects/f5-ai-guardrails-irules/app/bigip/payloads/patch_testpool_members.json",
+        "projects/f5-ai-guardrails-irules/app/bigip/tests/live-integration-cases.json"
+      ],
+      "worker_requirements": {
+        "required_skills": [
+          "f5-bigip-icontrol-rest",
+          "f5-bigip-irules"
+        ],
+        "requires_live_validation": true,
+        "validation_instructions": [
+          "Snapshot /Common/TestVs before integration, patch only the owned iRule attachment and intended pool changes, then re-read the object to verify unrelated settings are unchanged.",
+          "Verify /Common/testPool still contains /Common/10.1.10.5:8080 after integration unless an explicit, documented update is required.",
+          "Run ordered live traffic checks through /Common/TestVs for request clear/block/redact, response clear/redact, streaming block/pass, and fail-open scenarios."
+        ],
+        "target_identifiers": [
+          "partition:Common",
+          "/Common/TestVs",
+          "/Common/testPool",
+          "/Common/10.1.10.5:8080",
+          "/Common/AI_Guardrails_Common",
+          "/Common/AI_Guardrails_Config_Lib",
+          "/Common/AI_Guardrails_Request",
+          "/Common/AI_Guardrails_Request_Sideband",
+          "/Common/AI_Guardrails_Response",
+          "/Common/AI_Guardrails_Stream"
+        ]
+      }
+    },
+    {
+      "task_id": "TASK-008",
+      "title": "Run acceptance review and publish live validation evidence",
+      "requirement_refs": [
+        "PRD \u00a73 Request Processing Pipeline",
+        "PRD \u00a77 Management Plane \u2014 BIG-IP Data Groups + Web UI",
+        "PRD \u00a713.1 Basic Request Inspection",
+        "PRD \u00a713.2 Request Redaction",
+        "PRD \u00a713.3 Streaming Response",
+        "PRD \u00a713.4 Multi-Pattern Evaluation",
+        "PRD \u00a713.5 Pattern Matching",
+        "PRD \u00a713.6 Fail-Open",
+        "PRD \u00a713.7 Host Configuration Isolation",
+        "PRD \u00a713.8 Management UI + Data Groups"
+      ],
+      "dependencies": [
+        "TASK-007"
+      ],
+      "priority": 8,
+      "suggested_owner_type": "reviewer",
+      "owned_files": [
+        "projects/f5-ai-guardrails-irules/app/docs/acceptance-matrix.md",
+        "projects/f5-ai-guardrails-irules/app/docs/live-validation-evidence.md",
+        "projects/f5-ai-guardrails-irules/app/docs/open-issues.md"
+      ],
+      "interface_ownership": "Consumes the established iRule, UI, and BIG-IP object contracts and owns the acceptance evidence pack only. It may report gaps and recommend follow-up tasks, but it may not redefine live interfaces or mutate the owned TestVs contract without a new task.",
+      "definition_of_done": [
+        "Every PRD acceptance scenario is checked against the live implementation and recorded with pass/fail evidence.",
+        "Validation evidence includes BIG-IP traffic checks, management-plane checks, and any relevant /var/log/ltm findings.",
+        "Open issues and follow-up work are documented without modifying the approved interface boundaries."
+      ],
+      "deliverables": [
+        "projects/f5-ai-guardrails-irules/app/docs/acceptance-matrix.md",
+        "projects/f5-ai-guardrails-irules/app/docs/live-validation-evidence.md",
+        "projects/f5-ai-guardrails-irules/app/docs/open-issues.md"
+      ],
+      "worker_requirements": {
+        "required_skills": [
+          "f5-bigip-icontrol-rest",
+          "f5-bigip-irules"
+        ],
+        "requires_live_validation": true,
+        "validation_instructions": [
+          "Execute the PRD acceptance scenarios against the live /Common/TestVs deployment and capture evidence for each outcome.",
+          "Use BIG-IP object reads and LTM logs to confirm the deployed configuration still matches the owned contracts from earlier tasks.",
+          "Do not change live BIG-IP behavior during review; record defects as findings instead."
+        ],
+        "target_identifiers": [
+          "partition:Common",
+          "/Common/TestVs",
+          "/Common/testPool",
+          "/Common/10.1.10.5:8080",
+          "/Common/guardrails_host_configs",
+          "/Common/guardrails_api_keys",
+          "/Common/guardrails_patterns",
+          "/Common/guardrails_collector"
+        ]
+      }
+    }
+  ]
+}

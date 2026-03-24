@@ -1,0 +1,71 @@
+{
+  "task_id": "TASK-013",
+  "title": "Validate the browser-safe management flow and runtime effect after a safe save",
+  "source_prd_id": "CPRD-002",
+  "requirement_refs": [
+    "§Summary",
+    "§User Stories",
+    "§Functional Requirements",
+    "§Success Metrics"
+  ],
+  "dependencies": [
+    "TASK-011",
+    "TASK-012"
+  ],
+  "status": "done",
+  "priority": 13,
+  "agent_id": "AGENT-AUTO-TASK-013",
+  "assignment_id": "ASN-014",
+  "session_id": "SESSION-2026-03-24-014",
+  "created_at": "2026-03-24T08:14:01.778Z",
+  "updated_at": "2026-03-24T09:11:01.073Z",
+  "progress_notes": [
+    "Task created from manifest application.",
+    "Task is ready after dependencies completed.",
+    "Assigned to AGENT-AUTO-TASK-013 through ASN-014.",
+    "Work started in session SESSION-2026-03-24-014.",
+    "Read the TASK-013 packet and used the accepted TASK-011 and TASK-012 proxy/UI behavior as the live validation baseline.",
+    "Captured the browser validation matrix in `app/validation/browser_proxy_matrix.md` and the detailed narrative evidence in `app/validation/browser_proxy_evidence.md`.",
+    "Used the Chromium same-origin harness at `127.0.0.1:4100` with the local proxy at `127.0.0.1:3100` as the browser validation environment.",
+    "Recorded that the browser load flow used only same-origin `/api/management/v1/...` routes and not direct `https://10.1.1.4/mgmt/...` requests.",
+    "Recorded the safe no-op browser save evidence for `guardrails_globals`, including duplicate-save blocking while the request was in flight.",
+    "Read back `guardrails_globals`, `guardrails_host_configs`, `guardrails_api_keys`, and `guardrails_patterns` directly from BIG-IP after the browser-backed save path and captured their current generations and record counts.",
+    "Started the local backend and sideband simulators on `10.1.10.5:8080` and `10.1.10.5:18081` so the post-save runtime path through `/Common/TestVs` could be exercised cleanly.",
+    "Re-ran representative pass traffic through `/Common/TestVs` and captured both the backend echo response and the corresponding BIG-IP pass logs.",
+    "Task moved to done."
+  ],
+  "artifacts_changed": [
+    "projects/f5-ai-guardrails-irules/app/validation/browser_proxy_matrix.md",
+    "projects/f5-ai-guardrails-irules/app/validation/browser_proxy_evidence.md",
+    "projects/f5-ai-guardrails-irules/agents/sessions/worker-results/TASK-013-ASN-014-result.json"
+  ],
+  "blocked_by": [],
+  "next_steps": [],
+  "handoff_summary": "Completed TASK-013 by recording the Chromium same-origin proxy validation matrix and evidence, confirming post-save BIG-IP readback for the four stable data groups, and re-running representative pass traffic through `/Common/TestVs` after the browser-managed save path.",
+  "done_criteria": [
+    "Chromium can load all four data groups through the same-origin proxy without browser certificate errors.",
+    "A safe no-op or reversible browser save completes successfully and is confirmed by BIG-IP readback.",
+    "A post-save traffic check through /Common/TestVs confirms the management flow still affects runtime behavior."
+  ],
+  "worker_requirements": {
+    "required_skills": [
+      "f5-bigip-icontrol-rest",
+      "f5-bigip-irules"
+    ],
+    "requires_live_validation": true,
+    "validation_instructions": [
+      "Run the browser validation flow in Chromium and capture the exact load and save actions against the proxy-backed UI.",
+      "Confirm BIG-IP readback reflects the saved result before recording success.",
+      "Run the representative /Common/TestVs traffic check after the browser save and record the outcome."
+    ],
+    "target_identifiers": [
+      "Chromium",
+      "BIGIP_HOST",
+      "/Common/TestVs",
+      "guardrails_globals",
+      "guardrails_host_configs",
+      "guardrails_api_keys",
+      "guardrails_patterns"
+    ]
+  }
+}

@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "run_id": "ORCH-2026-03-19-001",
+  "project_dir": "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules",
+  "status": "completed",
+  "current_phase": "completed",
+  "pending_approval": null,
+  "active_workers": [],
+  "task_retries": {
+    "TASK-006": 1
+  },
+  "approvals": [
+    {
+      "at": "2026-03-19T09:03:51.337Z",
+      "type": "prd",
+      "file": "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/prds/base/PRD-BASE-001-f5-ai-guardrails-irules.md"
+    },
+    {
+      "at": "2026-03-19T09:07:33.273Z",
+      "type": "manifest",
+      "file": "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/agents/sessions/prompts/TM-001-base-proposal.json"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-03-19T09:03:27.448Z",
+      "event": "bootstrap",
+      "detail": "Generated base PRD prompt at /home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/agents/sessions/prompts/ORCH-2026-03-19-001-base-prd-prompt.md."
+    },
+    {
+      "at": "2026-03-19T09:03:51.337Z",
+      "event": "prd_approved",
+      "detail": "Approved PRD /home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/prds/base/PRD-BASE-001-f5-ai-guardrails-irules.md; generated manifest prompt /home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/agents/sessions/prompts/ORCH-2026-03-19-001-manifest-proposal-prompt.md."
+    },
+    {
+      "at": "2026-03-19T09:07:33.273Z",
+      "event": "manifest_approved",
+      "detail": "Applied manifest proposal /home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/agents/sessions/prompts/TM-001-base-proposal.json."
+    },
+    {
+      "at": "2026-03-19T09:07:44.706Z",
+      "event": "worker_dispatched",
+      "detail": "Dispatched TASK-001 via ASN-001."
+    },
+    {
+      "at": "2026-03-19T09:12:47.714Z",
+      "event": "worker_completed",
+      "detail": "Completed TASK-001."
+    },
+    {
+      "at": "2026-03-19T09:12:48.665Z",
+      "event": "worker_dispatched",
+      "detail": "Dispatched TASK-002 via ASN-002."
+    },
+    {
+      "at": "2026-03-19T09:12:48.904Z",
+      "event": "worker_dispatched",
+      "detail": "Dispatched TASK-003 via ASN-003."
+    },
+    {
+      "at": "2026-03-19T09:21:42.995Z",
+      "event": "worker_completed",
+      "detail": "Completed TASK-003."
+    },
+    {
+      "at": "2026-03-19T09:21:43.787Z",
+      "event": "worker_dispatched",
+      "detail": "Dispatched TASK-008 via ASN-004."
+    },
+    {
+      "at": "2026-03-19T09:24:22.836Z",
+      "event": "worker_completed",
+      "detail": "Completed TASK-002."
+    },
+    {
+      "at": "2026-03-19T09:24:24.396Z",
+      "event": "worker_dispatched",
+      "detail": "Dispatched TASK-004 via ASN-005."
+    },
+    {
+      "at": "2026-03-19T09:24:24.632Z",
+      "event": "worker_dispatched",
+      "detail": "Dispatched TASK-005 via ASN-006."
+    },
+    {
+      "at": "2026-03-19T09:24:24.872Z",
+      "event": "worker_dispatched",
+      "detail": "Dispatched TASK-006 via ASN-007."
+    },
+    {
+      "at": "2026-03-19T09:30:51.671Z",
+      "event": "worker_completed",
+      "detail": "Completed TASK-008."
+    },
+    {
+      "at": "2026-03-19T09:30:53.340Z",
+      "event": "worker_completed",
+      "detail": "Completed TASK-004."
+    },
+    {
+      "at": "2026-03-19T11:55:54.512Z",
+      "event": "worker_completed",
+      "detail": "Completed TASK-005."
+    },
+    {
+      "at": "2026-03-19T11:55:54.524Z",
+      "event": "worker_retried",
+      "detail": "Retried TASK-006 after low-confidence or failed result."
+    },
+    {
+      "at": "2026-03-19T11:59:51.410Z",
+      "event": "worker_escalated",
+      "detail": "Escalated TASK-006 after retry exhaustion."
+    },
+    {
+      "at": "2026-03-24T07:30:53.813Z",
+      "event": "worker_dispatched",
+      "detail": "Dispatched TASK-007 via ASN-008."
+    },
+    {
+      "at": "2026-03-24T07:30:54.060Z",
+      "event": "worker_dispatched",
+      "detail": "Dispatched TASK-010 via ASN-009."
+    },
+    {
+      "at": "2026-03-24T07:35:21.358Z",
+      "event": "worker_completed",
+      "detail": "Completed TASK-007."
+    },
+    {
+      "at": "2026-03-24T07:35:23.388Z",
+      "event": "worker_handoff",
+      "detail": "Handed off TASK-010 after worker recommendation."
+    },
+    {
+      "at": "2026-03-24T07:35:24.300Z",
+      "event": "worker_dispatched",
+      "detail": "Dispatched TASK-009 via ASN-011."
+    },
+    {
+      "at": "2026-03-24T07:35:24.329Z",
+      "event": "worker_dispatched",
+      "detail": "Dispatched TASK-010 via ASN-010."
+    },
+    {
+      "at": "2026-03-24T07:43:45.994Z",
+      "event": "worker_completed",
+      "detail": "Completed TASK-009."
+    },
+    {
+      "at": "2026-03-24T07:43:47.413Z",
+      "event": "worker_completed",
+      "detail": "Completed TASK-010."
+    },
+    {
+      "at": "2026-03-24T07:45:05.807Z",
+      "event": "task_approved",
+      "detail": "Approved review task TASK-009."
+    },
+    {
+      "at": "2026-03-24T08:18:50.881Z",
+      "event": "worker_dispatched",
+      "detail": "Dispatched TASK-011 via ASN-012."
+    },
+    {
+      "at": "2026-03-24T08:26:03.917Z",
+      "event": "worker_completed",
+      "detail": "Completed TASK-011."
+    },
+    {
+      "at": "2026-03-24T08:26:04.653Z",
+      "event": "worker_dispatched",
+      "detail": "Dispatched TASK-012 via ASN-013."
+    },
+    {
+      "at": "2026-03-24T09:06:31.845Z",
+      "event": "worker_completed",
+      "detail": "Completed TASK-012."
+    },
+    {
+      "at": "2026-03-24T09:06:32.598Z",
+      "event": "worker_dispatched",
+      "detail": "Dispatched TASK-013 via ASN-014."
+    },
+    {
+      "at": "2026-03-24T09:11:01.134Z",
+      "event": "worker_completed",
+      "detail": "Completed TASK-013."
+    },
+    {
+      "at": "2026-03-24T09:39:32.312Z",
+      "event": "worker_dispatched",
+      "detail": "Dispatched TASK-014 via ASN-015."
+    },
+    {
+      "at": "2026-03-24T09:45:08.254Z",
+      "event": "worker_completed",
+      "detail": "Completed TASK-014."
+    },
+    {
+      "at": "2026-03-24T09:45:09.023Z",
+      "event": "worker_dispatched",
+      "detail": "Dispatched TASK-015 via ASN-016."
+    },
+    {
+      "at": "2026-03-24T09:52:59.477Z",
+      "event": "worker_completed",
+      "detail": "Completed TASK-015."
+    },
+    {
+      "at": "2026-03-24T09:53:00.263Z",
+      "event": "worker_dispatched",
+      "detail": "Dispatched TASK-016 via ASN-017."
+    },
+    {
+      "at": "2026-03-24T09:59:58.428Z",
+      "event": "worker_completed",
+      "detail": "Completed TASK-016."
+    }
+  ],
+  "last_validation": {
+    "at": "2026-03-24T09:59:59.077Z",
+    "status": "passed",
+    "message": "Project validation passed."
+  },
+  "created_at": "2026-03-19T09:03:27.263Z",
+  "updated_at": "2026-03-24T09:59:59.090Z"
+}

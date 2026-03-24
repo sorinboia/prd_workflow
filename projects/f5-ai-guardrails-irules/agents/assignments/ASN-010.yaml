@@ -1,0 +1,18 @@
+assignment_id: ASN-010
+task_id: TASK-010
+agent_id: AGENT-AUTO-TASK-010-B
+agent_role: worker
+status: completed
+started_at: '2026-03-24T07:35:23.349Z'
+updated_at: '2026-03-24T07:43:47.363Z'
+session_id: SESSION-2026-03-24-010
+source_prd_id: CPRD-001
+requires_handoff: false
+handoff_to: ''
+handoff_summary: >-
+  Deployed the repo's current `app/irules/guardrails_stream_irule.tcl` to `/Common/guardrails_stream_irule`, temporarily
+  switched the disposable `TestVsCollectLab` virtual to that rule, validated passthrough and chunk-gated SSE pass/block
+  behavior with temporary host-config records, and restored the lab virtual and datagroup afterward.
+constraints:
+  - Resume from the current task status file and preserve prior session history.
+artifacts_expected: []

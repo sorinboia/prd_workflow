@@ -1,0 +1,21 @@
+assignment_id: ASN-017
+task_id: TASK-016
+agent_id: AGENT-AUTO-TASK-016
+agent_role: worker
+status: completed
+started_at: '2026-03-24T09:52:59.918Z'
+updated_at: '2026-03-24T09:59:58.362Z'
+session_id: SESSION-2026-03-24-017
+source_prd_id: CPRD-003
+requires_handoff: false
+handoff_to: ''
+handoff_summary: >-
+  Replaced the old `:4100` harness-based validation baseline with TASK-016 evidence for the one-process proxy-served
+  host at `http://127.0.0.1:3000`, and live-validated in Chromium that the UI loaded from `/`, used only same-origin
+  `/api/management/v1` routes, and completed a safe no-op save for `guardrails_globals` without any separate static
+  harness.
+constraints:
+  - This assignment is orchestrator-managed.
+  - Return structured worker results and do not mutate workflow state directly.
+  - Respect owned files and interface contracts from the manifest.
+artifacts_expected: []

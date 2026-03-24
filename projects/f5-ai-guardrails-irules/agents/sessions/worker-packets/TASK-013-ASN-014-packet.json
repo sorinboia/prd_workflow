@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "task_id": "TASK-013",
+  "assignment_id": "ASN-014",
+  "session_id": "SESSION-2026-03-24-014",
+  "project_dir": "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules",
+  "source_prd_path": "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/prds/changes/CPRD-002-ui-browser-management-proxy.md",
+  "manifest_path": "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/tasks/manifests/TM-003-ui-browser-management-proxy.md",
+  "manifest_excerpt": "### TASK-013: Validate the browser-safe management flow and runtime effect after a safe save\n\n- Source PRD: `CPRD-002`\n- Requirement Refs: `§Summary`, `§User Stories`, `§Functional Requirements`, `§Success Metrics`\n- Depends On: `TASK-011`, `TASK-012`\n- Priority: `13`\n- Suggested Owner Type: `qa`\n- Owned Files:\n  - `projects/f5-ai-guardrails-irules/app/validation/browser_proxy_matrix.md`\n  - `projects/f5-ai-guardrails-irules/app/validation/browser_proxy_evidence.md`\n- Interface Ownership:\n  - `Owns the browser validation matrix and evidence artifacts only. It may record the results of the proxy and UI flow, but it must not modify the proxy contract, UI transport contract, or BIG-IP object model.`\n- Definition of Done:\n  - `Chromium can load all four data groups through the same-origin proxy without browser certificate errors.`\n  - `A safe no-op or reversible browser save completes successfully and is confirmed by BIG-IP readback.`\n  - `A post-save traffic check through /Common/TestVs confirms the management flow still affects runtime behavior.`\n- Deliverables:\n  - `projects/f5-ai-guardrails-irules/app/validation/browser_proxy_matrix.md`\n  - `projects/f5-ai-guardrails-irules/app/validation/browser_proxy_evidence.md`\n- Worker Requirements:\n  - Required Skills: `f5-bigip-icontrol-rest`, `f5-bigip-irules`\n  - Requires Live Validation: `true`\n  - Validation Instructions:\n    - `Run the browser validation flow in Chromium and capture the exact load and save actions against the proxy-backed UI.`\n    - `Confirm BIG-IP readback reflects the saved result before recording success.`\n    - `Run the representative /Common/TestVs traffic check after the browser save and record the outcome.`\n  - Target Identifiers:\n    - `Chromium`\n    - `BIGIP_HOST`\n    - `/Common/TestVs`\n    - `guardrails_globals`\n    - `guardrails_host_configs`\n    - `guardrails_api_keys`\n    - `guardrails_patterns`",
+  "task_status": {
+    "task_id": "TASK-013",
+    "title": "Validate the browser-safe management flow and runtime effect after a safe save",
+    "source_prd_id": "CPRD-002",
+    "requirement_refs": [
+      "§Summary",
+      "§User Stories",
+      "§Functional Requirements",
+      "§Success Metrics"
+    ],
+    "dependencies": [
+      "TASK-011",
+      "TASK-012"
+    ],
+    "status": "in_progress",
+    "priority": 13,
+    "agent_id": "AGENT-AUTO-TASK-013",
+    "assignment_id": "ASN-014",
+    "session_id": "SESSION-2026-03-24-014",
+    "created_at": "2026-03-24T08:14:01.778Z",
+    "updated_at": "2026-03-24T09:06:32.529Z",
+    "progress_notes": [
+      "Task created from manifest application.",
+      "Task is ready after dependencies completed.",
+      "Assigned to AGENT-AUTO-TASK-013 through ASN-014.",
+      "Work started in session SESSION-2026-03-24-014."
+    ],
+    "artifacts_changed": [],
+    "blocked_by": [],
+    "next_steps": [],
+    "handoff_summary": "",
+    "done_criteria": [
+      "Chromium can load all four data groups through the same-origin proxy without browser certificate errors.",
+      "A safe no-op or reversible browser save completes successfully and is confirmed by BIG-IP readback.",
+      "A post-save traffic check through /Common/TestVs confirms the management flow still affects runtime behavior."
+    ],
+    "worker_requirements": {
+      "required_skills": [
+        "f5-bigip-icontrol-rest",
+        "f5-bigip-irules"
+      ],
+      "requires_live_validation": true,
+      "validation_instructions": [
+        "Run the browser validation flow in Chromium and capture the exact load and save actions against the proxy-backed UI.",
+        "Confirm BIG-IP readback reflects the saved result before recording success.",
+        "Run the representative /Common/TestVs traffic check after the browser save and record the outcome."
+      ],
+      "target_identifiers": [
+        "Chromium",
+        "BIGIP_HOST",
+        "/Common/TestVs",
+        "guardrails_globals",
+        "guardrails_host_configs",
+        "guardrails_api_keys",
+        "guardrails_patterns"
+      ]
+    }
+  },
+  "required_skills": [
+    "f5-bigip-icontrol-rest",
+    "f5-bigip-irules"
+  ],
+  "requires_live_validation": true,
+  "validation_instructions": [
+    "Run the browser validation flow in Chromium and capture the exact load and save actions against the proxy-backed UI.",
+    "Confirm BIG-IP readback reflects the saved result before recording success.",
+    "Run the representative /Common/TestVs traffic check after the browser save and record the outcome."
+  ],
+  "target_identifiers": [
+    "Chromium",
+    "BIGIP_HOST",
+    "/Common/TestVs",
+    "guardrails_globals",
+    "guardrails_host_configs",
+    "guardrails_api_keys",
+    "guardrails_patterns"
+  ],
+  "expected_result_path": "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/agents/sessions/worker-results/TASK-013-ASN-014-result.json",
+  "result_file": "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/agents/sessions/worker-results/TASK-013-ASN-014-result.json",
+  "prompt_template": "worker-execution/v1",
+  "prompt": "You are executing one task inside a PRD workflow orchestrator.\n\nRules:\n- Work only on the assigned task.\n- Respect the manifest excerpt and current task-state context.\n- Do not mutate workflow state directly unless explicitly instructed by the orchestrator.\n- Return JSON only to the expected result path.\n- Read and honor the required skills and validation requirements from this packet.\n- Put machine-readable verification details in `validation_evidence`, not only in `summary`.\n\nTask ID:\nTASK-013\n\nAssignment ID:\nASN-014\n\nSession ID:\nSESSION-2026-03-24-014\n\nProject directory:\n/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules\n\nSource PRD path:\n/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/prds/changes/CPRD-002-ui-browser-management-proxy.md\n\nManifest excerpt:\n### TASK-013: Validate the browser-safe management flow and runtime effect after a safe save\n\n- Source PRD: `CPRD-002`\n- Requirement Refs: `§Summary`, `§User Stories`, `§Functional Requirements`, `§Success Metrics`\n- Depends On: `TASK-011`, `TASK-012`\n- Priority: `13`\n- Suggested Owner Type: `qa`\n- Owned Files:\n  - `projects/f5-ai-guardrails-irules/app/validation/browser_proxy_matrix.md`\n  - `projects/f5-ai-guardrails-irules/app/validation/browser_proxy_evidence.md`\n- Interface Ownership:\n  - `Owns the browser validation matrix and evidence artifacts only. It may record the results of the proxy and UI flow, but it must not modify the proxy contract, UI transport contract, or BIG-IP object model.`\n- Definition of Done:\n  - `Chromium can load all four data groups through the same-origin proxy without browser certificate errors.`\n  - `A safe no-op or reversible browser save completes successfully and is confirmed by BIG-IP readback.`\n  - `A post-save traffic check through /Common/TestVs confirms the management flow still affects runtime behavior.`\n- Deliverables:\n  - `projects/f5-ai-guardrails-irules/app/validation/browser_proxy_matrix.md`\n  - `projects/f5-ai-guardrails-irules/app/validation/browser_proxy_evidence.md`\n- Worker Requirements:\n  - Required Skills: `f5-bigip-icontrol-rest`, `f5-bigip-irules`\n  - Requires Live Validation: `true`\n  - Validation Instructions:\n    - `Run the browser validation flow in Chromium and capture the exact load and save actions against the proxy-backed UI.`\n    - `Confirm BIG-IP readback reflects the saved result before recording success.`\n    - `Run the representative /Common/TestVs traffic check after the browser save and record the outcome.`\n  - Target Identifiers:\n    - `Chromium`\n    - `BIGIP_HOST`\n    - `/Common/TestVs`\n    - `guardrails_globals`\n    - `guardrails_host_configs`\n    - `guardrails_api_keys`\n    - `guardrails_patterns`\n\nCurrent task status JSON:\n{\n  \"task_id\": \"TASK-013\",\n  \"title\": \"Validate the browser-safe management flow and runtime effect after a safe save\",\n  \"source_prd_id\": \"CPRD-002\",\n  \"requirement_refs\": [\n    \"§Summary\",\n    \"§User Stories\",\n    \"§Functional Requirements\",\n    \"§Success Metrics\"\n  ],\n  \"dependencies\": [\n    \"TASK-011\",\n    \"TASK-012\"\n  ],\n  \"status\": \"in_progress\",\n  \"priority\": 13,\n  \"agent_id\": \"AGENT-AUTO-TASK-013\",\n  \"assignment_id\": \"ASN-014\",\n  \"session_id\": \"SESSION-2026-03-24-014\",\n  \"created_at\": \"2026-03-24T08:14:01.778Z\",\n  \"updated_at\": \"2026-03-24T09:06:32.529Z\",\n  \"progress_notes\": [\n    \"Task created from manifest application.\",\n    \"Task is ready after dependencies completed.\",\n    \"Assigned to AGENT-AUTO-TASK-013 through ASN-014.\",\n    \"Work started in session SESSION-2026-03-24-014.\"\n  ],\n  \"artifacts_changed\": [],\n  \"blocked_by\": [],\n  \"next_steps\": [],\n  \"handoff_summary\": \"\",\n  \"done_criteria\": [\n    \"Chromium can load all four data groups through the same-origin proxy without browser certificate errors.\",\n    \"A safe no-op or reversible browser save completes successfully and is confirmed by BIG-IP readback.\",\n    \"A post-save traffic check through /Common/TestVs confirms the management flow still affects runtime behavior.\"\n  ],\n  \"worker_requirements\": {\n    \"required_skills\": [\n      \"f5-bigip-icontrol-rest\",\n      \"f5-bigip-irules\"\n    ],\n    \"requires_live_validation\": true,\n    \"validation_instructions\": [\n      \"Run the browser validation flow in Chromium and capture the exact load and save actions against the proxy-backed UI.\",\n      \"Confirm BIG-IP readback reflects the saved result before recording success.\",\n      \"Run the representative /Common/TestVs traffic check after the browser save and record the outcome.\"\n    ],\n    \"target_identifiers\": [\n      \"Chromium\",\n      \"BIGIP_HOST\",\n      \"/Common/TestVs\",\n      \"guardrails_globals\",\n      \"guardrails_host_configs\",\n      \"guardrails_api_keys\",\n      \"guardrails_patterns\"\n    ]\n  }\n}\n\nRequired skills:\n[\n  \"f5-bigip-icontrol-rest\",\n  \"f5-bigip-irules\"\n]\n\nRequires live validation:\ntrue\n\nValidation instructions:\n[\n  \"Run the browser validation flow in Chromium and capture the exact load and save actions against the proxy-backed UI.\",\n  \"Confirm BIG-IP readback reflects the saved result before recording success.\",\n  \"Run the representative /Common/TestVs traffic check after the browser save and record the outcome.\"\n]\n\nTarget identifiers:\n[\n  \"Chromium\",\n  \"BIGIP_HOST\",\n  \"/Common/TestVs\",\n  \"guardrails_globals\",\n  \"guardrails_host_configs\",\n  \"guardrails_api_keys\",\n  \"guardrails_patterns\"\n]\n\nWrite the worker result JSON to:\n/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/agents/sessions/worker-results/TASK-013-ASN-014-result.json\n\nReturn JSON with:\n- outcome: completed | progress | blocked | failed | handoff_needed\n- summary\n- progress_notes\n- artifacts_changed\n- next_steps\n- blocked_by\n- handoff_recommendation\n- confidence: high | medium | low\n- validation_evidence: array of { kind, target, status, check, evidence, artifact_paths }\n- optional final_status: done | review\n"
+}

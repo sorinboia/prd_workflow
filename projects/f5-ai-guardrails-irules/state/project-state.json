@@ -1,0 +1,30 @@
+{
+  "project_id": "PROJECT-910",
+  "name": "F5 AI Guardrails Connector",
+  "base_prd_id": "PRD-BASE-001",
+  "accepted_change_prds": [
+    "CPRD-001",
+    "CPRD-002",
+    "CPRD-003"
+  ],
+  "active_manifests": [
+    "TM-001",
+    "TM-002",
+    "TM-003",
+    "TM-004"
+  ],
+  "task_summary": {
+    "todo": 0,
+    "ready": 0,
+    "in_progress": 0,
+    "blocked": 0,
+    "review": 0,
+    "done": 16,
+    "cancelled": 0
+  },
+  "updated_at": "2026-03-24T09:59:59.065Z",
+  "notes": [
+    "CPRD-001 accepted: TASK-006 re-scoped to safe buffered SSE inspection, with deferred passthrough/chunk-gated stream work moved to TASK-010.",
+    "CPRD-003 accepted: the checked-in Python proxy must also serve the operator UI so one same-origin Python process owns both / and /api/management/v1 for the supported browser flow."
+  ]
+}

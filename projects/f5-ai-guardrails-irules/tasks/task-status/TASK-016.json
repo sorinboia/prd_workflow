@@ -1,0 +1,69 @@
+{
+  "task_id": "TASK-016",
+  "title": "Record validation evidence for the one-process proxy-served UI flow",
+  "source_prd_id": "CPRD-003",
+  "requirement_refs": [
+    "§User Stories",
+    "§Functional Requirements",
+    "§Success Metrics"
+  ],
+  "dependencies": [
+    "TASK-014",
+    "TASK-015"
+  ],
+  "status": "done",
+  "priority": 16,
+  "agent_id": "AGENT-AUTO-TASK-016",
+  "assignment_id": "ASN-017",
+  "session_id": "SESSION-2026-03-24-017",
+  "created_at": "2026-03-24T09:30:55Z",
+  "updated_at": "2026-03-24T09:59:58.362Z",
+  "progress_notes": [
+    "Task created from TM-004 for the accepted CPRD-003 scope.",
+    "Task is ready after dependencies completed.",
+    "Assigned to AGENT-AUTO-TASK-016 through ASN-017.",
+    "Work started in session SESSION-2026-03-24-017.",
+    "Read the TASK-016 packet, CPRD-003, TM-004, TASK-016 status JSON, and ASN-017 assignment before changing evidence artifacts.",
+    "Loaded the required `f5-bigip-icontrol-rest` and `f5-bigip-irules` skill instructions and kept the task scoped to evidence-only files.",
+    "Confirmed no proxy was already listening on `127.0.0.1:3000`, then started the checked-in combined host with `python3 app/proxy/management_proxy.py --config app/proxy/config.example.json`.",
+    "Verified `GET /` and `GET /api/management/v1/healthz` both returned `200` from the same Python process on `http://127.0.0.1:3000`.",
+    "Confirmed the same-origin proxy load route could reach BIG-IP `10.1.1.4` successfully before driving the browser flow.",
+    "Ran a scripted Chromium validation against `http://127.0.0.1:3000/` and captured same-origin request and response evidence for the load and safe save flow.",
+    "Updated the validation matrix and evidence markdown to record the one-process host origin, successful Chromium load/save results, and the removal of the previous separate static harness.",
+    "Task moved to done."
+  ],
+  "artifacts_changed": [
+    "projects/f5-ai-guardrails-irules/app/validation/browser_proxy_matrix.md",
+    "projects/f5-ai-guardrails-irules/app/validation/browser_proxy_evidence.md",
+    "projects/f5-ai-guardrails-irules/agents/sessions/worker-results/TASK-016-ASN-017-result.json"
+  ],
+  "blocked_by": [],
+  "next_steps": [
+    "Run the combined Python host in Chromium and record the exact one-process origin used for both UI and API.",
+    "Capture evidence that the checked-in manual flow no longer needs a separate static harness."
+  ],
+  "handoff_summary": "Replaced the old `:4100` harness-based validation baseline with TASK-016 evidence for the one-process proxy-served host at `http://127.0.0.1:3000`, and live-validated in Chromium that the UI loaded from `/`, used only same-origin `/api/management/v1` routes, and completed a safe no-op save for `guardrails_globals` without any separate static harness.",
+  "done_criteria": [
+    "Validation shows one Python process served both the UI and API successfully.",
+    "Chromium evidence shows the UI loaded from the proxy origin and used same-origin management routes only.",
+    "Validation explicitly records that no separate static harness was required for the supported flow."
+  ],
+  "worker_requirements": {
+    "required_skills": [
+      "f5-bigip-icontrol-rest",
+      "f5-bigip-irules"
+    ],
+    "requires_live_validation": true,
+    "validation_instructions": [
+      "Run the combined Python host in Chromium and record the exact origin used for both the UI and API.",
+      "Capture one successful load and one safe save through the one-process host.",
+      "Record that the previous separate static harness is no longer required for the checked-in manual flow."
+    ],
+    "target_identifiers": [
+      "Chromium",
+      "/",
+      "/api/management/v1",
+      "guardrails_globals"
+    ]
+  }
+}

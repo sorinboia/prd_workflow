@@ -1,0 +1,64 @@
+{
+  "task_id": "TASK-002",
+  "title": "Author shared guardrails iRule library files and proc contracts",
+  "source_prd_id": "PRD-BASE-001",
+  "requirement_refs": [
+    "§2",
+    "§3",
+    "§6.11",
+    "§10.3",
+    "§10.4",
+    "§10.5"
+  ],
+  "dependencies": [
+    "TASK-001"
+  ],
+  "status": "done",
+  "priority": 2,
+  "agent_id": "AGENT-AUTO-TASK-002",
+  "assignment_id": "ASN-002",
+  "session_id": "SESSION-2026-03-19-002",
+  "created_at": "2026-03-19T09:07:32.971Z",
+  "updated_at": "2026-03-19T09:24:22.778Z",
+  "progress_notes": [
+    "Task created from manifest application.",
+    "Task is ready after dependencies completed.",
+    "Assigned to AGENT-AUTO-TASK-002 through ASN-002.",
+    "Work started in session SESSION-2026-03-19-002.",
+    "Created three shared iRule library source files for common helpers, JSON extraction, and redaction logic.",
+    "Published the library sources to BIG-IP as standalone iRule objects in /Common using the iControl REST helper.",
+    "Verified the three library iRule objects read back cleanly from BIG-IP and found no guardrails-specific load/runtime errors in the recent LTM log window.",
+    "Task moved to done."
+  ],
+  "artifacts_changed": [
+    "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/app/irules/guardrails_common.tcl",
+    "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/app/irules/guardrails_json.tcl",
+    "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/app/irules/guardrails_redaction.tcl"
+  ],
+  "blocked_by": [],
+  "next_steps": [
+    "Build the request and response data-plane iRules against the published /Common/guardrails_*_lib library objects.",
+    "Use the provisioned guardrails data groups and sideband pool in the downstream request/response task logic."
+  ],
+  "handoff_summary": "Added the shared guardrails library source files, published them to BIG-IP as /Common/guardrails_common_lib, /Common/guardrails_json_lib, and /Common/guardrails_redaction_lib, and verified they load cleanly for later request/response iRules.",
+  "done_criteria": [
+    "Reusable TCL/iRule library source files exist and define stable proc interfaces for the downstream data-plane iRules.",
+    "The shared code covers data-group lookup, sideband request assembly, verdict parsing, and redaction helper behavior required by the PRD.",
+    "The library files are structured so multiple BIG-IP iRules can share them without duplicating logic."
+  ],
+  "worker_requirements": {
+    "required_skills": [
+      "f5-bigip-icontrol-rest",
+      "f5-bigip-irules"
+    ],
+    "requires_live_validation": true,
+    "validation_instructions": [
+      "Deploy library-backed iRule code to BIG-IP in /Common and verify the resulting iRule objects load without syntax errors.",
+      "Inspect /var/log/ltm after deployment to confirm no runtime or parse errors are emitted."
+    ],
+    "target_identifiers": [
+      "/Common",
+      "/Common/TestVs"
+    ]
+  }
+}

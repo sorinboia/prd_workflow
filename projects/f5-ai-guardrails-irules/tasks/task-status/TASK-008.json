@@ -1,0 +1,67 @@
+{
+  "task_id": "TASK-008",
+  "title": "Build the standalone management UI for BIG-IP data groups",
+  "source_prd_id": "PRD-BASE-001",
+  "requirement_refs": [
+    "§1.1",
+    "§2.1",
+    "§7",
+    "§7.3.1",
+    "§7.4",
+    "§7.5"
+  ],
+  "dependencies": [
+    "TASK-003"
+  ],
+  "status": "done",
+  "priority": 8,
+  "agent_id": "AGENT-AUTO-TASK-008",
+  "assignment_id": "ASN-004",
+  "session_id": "SESSION-2026-03-19-004",
+  "created_at": "2026-03-19T09:07:32.971Z",
+  "updated_at": "2026-03-19T09:30:51.614Z",
+  "progress_notes": [
+    "Task created from manifest application.",
+    "Task is ready after dependencies completed.",
+    "Assigned to AGENT-AUTO-TASK-008 through ASN-004.",
+    "Work started in session SESSION-2026-03-19-004.",
+    "Created a new static operator UI under app/ui with connection controls, data-group loaders, CRUD editors, export/import, and resolved host preview.",
+    "Implemented client-side validation for host config enums and ranges, API key blocking-response constraints, and pattern API-key/regex/matcher rules.",
+    "Verified the live /Common data groups through iControl REST, performed a no-op PATCH on guardrails_api_keys to exercise the write path, and confirmed /Common/TestVs returns 200 OK.",
+    "Task moved to done."
+  ],
+  "artifacts_changed": [
+    "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/app/ui/index.html",
+    "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/app/ui/styles.css",
+    "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/app/ui/app.js",
+    "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/app/ui/README.md"
+  ],
+  "blocked_by": [],
+  "next_steps": [
+    "Serve the UI from an origin that can reach the BIG-IP management API, then use the documented REST flow to make operator edits against the live data groups."
+  ],
+  "handoff_summary": "Built the standalone Guardrails Console UI for the four stable /Common data groups, added client-side validation and import/export, and preserved the existing BIG-IP object names without introducing any management virtual or iRule.",
+  "done_criteria": [
+    "The UI can read and write the required BIG-IP data groups through the BIG-IP management API.",
+    "Client-side validation enforces the PRD constraints before writes are issued.",
+    "The UI workflow is documented for operators."
+  ],
+  "worker_requirements": {
+    "required_skills": [
+      "f5-bigip-icontrol-rest",
+      "f5-bigip-irules"
+    ],
+    "requires_live_validation": true,
+    "validation_instructions": [
+      "Use the UI or its documented calls against BIGIP_HOST to create or update data-group entries.",
+      "Verify the resulting data-group updates via iControl REST and then by exercising traffic through /Common/TestVs."
+    ],
+    "target_identifiers": [
+      "BIGIP_HOST",
+      "guardrails_host_configs",
+      "guardrails_api_keys",
+      "guardrails_patterns",
+      "guardrails_globals"
+    ]
+  }
+}

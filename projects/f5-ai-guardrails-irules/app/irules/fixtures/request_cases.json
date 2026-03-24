@@ -1,0 +1,38 @@
+{
+  "pass": {
+    "method": "POST",
+    "url": "http://10.1.10.10/v1/echo",
+    "host": "tests.local",
+    "body": {
+      "input": "allow this request"
+    },
+    "expected": {
+      "status": 200,
+      "body_contains": "allow this request"
+    }
+  },
+  "block": {
+    "method": "POST",
+    "url": "http://10.1.10.10/v1/echo",
+    "host": "tests.local",
+    "body": {
+      "input": "block this request"
+    },
+    "expected": {
+      "status": 200,
+      "body_contains": "Blocked by policy"
+    }
+  },
+  "redact": {
+    "method": "POST",
+    "url": "http://10.1.10.10/v1/echo",
+    "host": "tests.local",
+    "body": {
+      "input": "redact 123-45-6789 and john@example.com"
+    },
+    "expected": {
+      "status": 200,
+      "body_contains": "<redacted>"
+    }
+  }
+}

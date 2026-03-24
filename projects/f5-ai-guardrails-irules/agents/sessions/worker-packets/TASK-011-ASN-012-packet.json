@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "task_id": "TASK-011",
+  "assignment_id": "ASN-012",
+  "session_id": "SESSION-2026-03-24-012",
+  "project_dir": "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules",
+  "source_prd_path": "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/prds/changes/CPRD-002-ui-browser-management-proxy.md",
+  "manifest_path": "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/tasks/manifests/TM-003-ui-browser-management-proxy.md",
+  "manifest_excerpt": "### TASK-011: Implement the same-origin management proxy/backend for browser-safe BIG-IP access\n\n- Source PRD: `CPRD-002`\n- Requirement Refs: `§Summary`, `§Goals`, `§Scope`, `§Functional Requirements`, `§Technical Considerations`\n- Depends On: `TASK-008`\n- Priority: `11`\n- Suggested Owner Type: `backend`\n- Owned Files:\n  - `projects/f5-ai-guardrails-irules/app/proxy/management_proxy.py`\n  - `projects/f5-ai-guardrails-irules/app/proxy/README.md`\n  - `projects/f5-ai-guardrails-irules/app/proxy/config.example.json`\n- Interface Ownership:\n  - `Owns the same-origin proxy routes for guardrails_globals, guardrails_host_configs, guardrails_api_keys, and guardrails_patterns, plus the server-side BIG-IP auth and insecure-upstream TLS behavior. The browser must only call these same-origin routes; direct browser calls to BIG-IP management endpoints are outside this task's contract.`\n- Definition of Done:\n  - `The proxy/backend can load and write the four stable BIG-IP data groups through same-origin routes.`\n  - `The proxy/backend supports a lab-mode insecure upstream TLS setting without shifting certificate trust handling into the browser.`\n  - `Failure responses distinguish certificate, auth, network, malformed-response, and write errors clearly enough for the UI to render structured diagnostics.`\n- Deliverables:\n  - `projects/f5-ai-guardrails-irules/app/proxy/management_proxy.py`\n  - `projects/f5-ai-guardrails-irules/app/proxy/README.md`\n  - `projects/f5-ai-guardrails-irules/app/proxy/config.example.json`\n- Worker Requirements:\n  - Required Skills: `f5-bigip-icontrol-rest`, `f5-bigip-irules`\n  - Requires Live Validation: `true`\n  - Validation Instructions:\n    - `Run the proxy/backend in the lab and confirm the browser-facing routes reach BIG-IP through same-origin requests only.`\n    - `Verify the insecure-upstream TLS mode works server-side while the browser remains on trusted same-origin requests.`\n    - `Capture the exact diagnostic responses for auth, TLS, network, and write failures.`\n  - Target Identifiers:\n    - `BIGIP_HOST`\n    - `guardrails_globals`\n    - `guardrails_host_configs`\n    - `guardrails_api_keys`\n    - `guardrails_patterns`",
+  "task_status": {
+    "task_id": "TASK-011",
+    "title": "Implement the same-origin management proxy/backend for browser-safe BIG-IP access",
+    "source_prd_id": "CPRD-002",
+    "requirement_refs": [
+      "§Summary",
+      "§Goals",
+      "§Scope",
+      "§Functional Requirements",
+      "§Technical Considerations"
+    ],
+    "dependencies": [
+      "TASK-008"
+    ],
+    "status": "in_progress",
+    "priority": 11,
+    "agent_id": "AGENT-AUTO-TASK-011",
+    "assignment_id": "ASN-012",
+    "session_id": "SESSION-2026-03-24-012",
+    "created_at": "2026-03-24T08:14:01.778Z",
+    "updated_at": "2026-03-24T08:18:50.814Z",
+    "progress_notes": [
+      "Task created from manifest application.",
+      "Task is ready after dependencies completed.",
+      "Assigned to AGENT-AUTO-TASK-011 through ASN-012.",
+      "Work started in session SESSION-2026-03-24-012."
+    ],
+    "artifacts_changed": [],
+    "blocked_by": [],
+    "next_steps": [],
+    "handoff_summary": "",
+    "done_criteria": [
+      "The proxy/backend can load and write the four stable BIG-IP data groups through same-origin routes.",
+      "The proxy/backend supports a lab-mode insecure upstream TLS setting without shifting certificate trust handling into the browser.",
+      "Failure responses distinguish certificate, auth, network, malformed-response, and write errors clearly enough for the UI to render structured diagnostics."
+    ],
+    "worker_requirements": {
+      "required_skills": [
+        "f5-bigip-icontrol-rest",
+        "f5-bigip-irules"
+      ],
+      "requires_live_validation": true,
+      "validation_instructions": [
+        "Run the proxy/backend in the lab and confirm the browser-facing routes reach BIG-IP through same-origin requests only.",
+        "Verify the insecure-upstream TLS mode works server-side while the browser remains on trusted same-origin requests.",
+        "Capture the exact diagnostic responses for auth, TLS, network, and write failures."
+      ],
+      "target_identifiers": [
+        "BIGIP_HOST",
+        "guardrails_globals",
+        "guardrails_host_configs",
+        "guardrails_api_keys",
+        "guardrails_patterns"
+      ]
+    }
+  },
+  "required_skills": [
+    "f5-bigip-icontrol-rest",
+    "f5-bigip-irules"
+  ],
+  "requires_live_validation": true,
+  "validation_instructions": [
+    "Run the proxy/backend in the lab and confirm the browser-facing routes reach BIG-IP through same-origin requests only.",
+    "Verify the insecure-upstream TLS mode works server-side while the browser remains on trusted same-origin requests.",
+    "Capture the exact diagnostic responses for auth, TLS, network, and write failures."
+  ],
+  "target_identifiers": [
+    "BIGIP_HOST",
+    "guardrails_globals",
+    "guardrails_host_configs",
+    "guardrails_api_keys",
+    "guardrails_patterns"
+  ],
+  "expected_result_path": "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/agents/sessions/worker-results/TASK-011-ASN-012-result.json",
+  "result_file": "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/agents/sessions/worker-results/TASK-011-ASN-012-result.json",
+  "prompt_template": "worker-execution/v1",
+  "prompt": "You are executing one task inside a PRD workflow orchestrator.\n\nRules:\n- Work only on the assigned task.\n- Respect the manifest excerpt and current task-state context.\n- Do not mutate workflow state directly unless explicitly instructed by the orchestrator.\n- Return JSON only to the expected result path.\n- Read and honor the required skills and validation requirements from this packet.\n- Put machine-readable verification details in `validation_evidence`, not only in `summary`.\n\nTask ID:\nTASK-011\n\nAssignment ID:\nASN-012\n\nSession ID:\nSESSION-2026-03-24-012\n\nProject directory:\n/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules\n\nSource PRD path:\n/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/prds/changes/CPRD-002-ui-browser-management-proxy.md\n\nManifest excerpt:\n### TASK-011: Implement the same-origin management proxy/backend for browser-safe BIG-IP access\n\n- Source PRD: `CPRD-002`\n- Requirement Refs: `§Summary`, `§Goals`, `§Scope`, `§Functional Requirements`, `§Technical Considerations`\n- Depends On: `TASK-008`\n- Priority: `11`\n- Suggested Owner Type: `backend`\n- Owned Files:\n  - `projects/f5-ai-guardrails-irules/app/proxy/management_proxy.py`\n  - `projects/f5-ai-guardrails-irules/app/proxy/README.md`\n  - `projects/f5-ai-guardrails-irules/app/proxy/config.example.json`\n- Interface Ownership:\n  - `Owns the same-origin proxy routes for guardrails_globals, guardrails_host_configs, guardrails_api_keys, and guardrails_patterns, plus the server-side BIG-IP auth and insecure-upstream TLS behavior. The browser must only call these same-origin routes; direct browser calls to BIG-IP management endpoints are outside this task's contract.`\n- Definition of Done:\n  - `The proxy/backend can load and write the four stable BIG-IP data groups through same-origin routes.`\n  - `The proxy/backend supports a lab-mode insecure upstream TLS setting without shifting certificate trust handling into the browser.`\n  - `Failure responses distinguish certificate, auth, network, malformed-response, and write errors clearly enough for the UI to render structured diagnostics.`\n- Deliverables:\n  - `projects/f5-ai-guardrails-irules/app/proxy/management_proxy.py`\n  - `projects/f5-ai-guardrails-irules/app/proxy/README.md`\n  - `projects/f5-ai-guardrails-irules/app/proxy/config.example.json`\n- Worker Requirements:\n  - Required Skills: `f5-bigip-icontrol-rest`, `f5-bigip-irules`\n  - Requires Live Validation: `true`\n  - Validation Instructions:\n    - `Run the proxy/backend in the lab and confirm the browser-facing routes reach BIG-IP through same-origin requests only.`\n    - `Verify the insecure-upstream TLS mode works server-side while the browser remains on trusted same-origin requests.`\n    - `Capture the exact diagnostic responses for auth, TLS, network, and write failures.`\n  - Target Identifiers:\n    - `BIGIP_HOST`\n    - `guardrails_globals`\n    - `guardrails_host_configs`\n    - `guardrails_api_keys`\n    - `guardrails_patterns`\n\nCurrent task status JSON:\n{\n  \"task_id\": \"TASK-011\",\n  \"title\": \"Implement the same-origin management proxy/backend for browser-safe BIG-IP access\",\n  \"source_prd_id\": \"CPRD-002\",\n  \"requirement_refs\": [\n    \"§Summary\",\n    \"§Goals\",\n    \"§Scope\",\n    \"§Functional Requirements\",\n    \"§Technical Considerations\"\n  ],\n  \"dependencies\": [\n    \"TASK-008\"\n  ],\n  \"status\": \"in_progress\",\n  \"priority\": 11,\n  \"agent_id\": \"AGENT-AUTO-TASK-011\",\n  \"assignment_id\": \"ASN-012\",\n  \"session_id\": \"SESSION-2026-03-24-012\",\n  \"created_at\": \"2026-03-24T08:14:01.778Z\",\n  \"updated_at\": \"2026-03-24T08:18:50.814Z\",\n  \"progress_notes\": [\n    \"Task created from manifest application.\",\n    \"Task is ready after dependencies completed.\",\n    \"Assigned to AGENT-AUTO-TASK-011 through ASN-012.\",\n    \"Work started in session SESSION-2026-03-24-012.\"\n  ],\n  \"artifacts_changed\": [],\n  \"blocked_by\": [],\n  \"next_steps\": [],\n  \"handoff_summary\": \"\",\n  \"done_criteria\": [\n    \"The proxy/backend can load and write the four stable BIG-IP data groups through same-origin routes.\",\n    \"The proxy/backend supports a lab-mode insecure upstream TLS setting without shifting certificate trust handling into the browser.\",\n    \"Failure responses distinguish certificate, auth, network, malformed-response, and write errors clearly enough for the UI to render structured diagnostics.\"\n  ],\n  \"worker_requirements\": {\n    \"required_skills\": [\n      \"f5-bigip-icontrol-rest\",\n      \"f5-bigip-irules\"\n    ],\n    \"requires_live_validation\": true,\n    \"validation_instructions\": [\n      \"Run the proxy/backend in the lab and confirm the browser-facing routes reach BIG-IP through same-origin requests only.\",\n      \"Verify the insecure-upstream TLS mode works server-side while the browser remains on trusted same-origin requests.\",\n      \"Capture the exact diagnostic responses for auth, TLS, network, and write failures.\"\n    ],\n    \"target_identifiers\": [\n      \"BIGIP_HOST\",\n      \"guardrails_globals\",\n      \"guardrails_host_configs\",\n      \"guardrails_api_keys\",\n      \"guardrails_patterns\"\n    ]\n  }\n}\n\nRequired skills:\n[\n  \"f5-bigip-icontrol-rest\",\n  \"f5-bigip-irules\"\n]\n\nRequires live validation:\ntrue\n\nValidation instructions:\n[\n  \"Run the proxy/backend in the lab and confirm the browser-facing routes reach BIG-IP through same-origin requests only.\",\n  \"Verify the insecure-upstream TLS mode works server-side while the browser remains on trusted same-origin requests.\",\n  \"Capture the exact diagnostic responses for auth, TLS, network, and write failures.\"\n]\n\nTarget identifiers:\n[\n  \"BIGIP_HOST\",\n  \"guardrails_globals\",\n  \"guardrails_host_configs\",\n  \"guardrails_api_keys\",\n  \"guardrails_patterns\"\n]\n\nWrite the worker result JSON to:\n/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/agents/sessions/worker-results/TASK-011-ASN-012-result.json\n\nReturn JSON with:\n- outcome: completed | progress | blocked | failed | handoff_needed\n- summary\n- progress_notes\n- artifacts_changed\n- next_steps\n- blocked_by\n- handoff_recommendation\n- confidence: high | medium | low\n- validation_evidence: array of { kind, target, status, check, evidence, artifact_paths }\n- optional final_status: done | review\n"
+}

@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "task_id": "TASK-008",
+  "assignment_id": "ASN-004",
+  "session_id": "SESSION-2026-03-19-004",
+  "project_dir": "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules",
+  "source_prd_path": "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/prds/base/PRD-BASE-001-f5-ai-guardrails-irules.md",
+  "manifest_path": "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/tasks/manifests/TM-001-base.md",
+  "manifest_excerpt": "### TASK-008: Build the standalone management UI for BIG-IP data groups\n\n- Source PRD: `PRD-BASE-001`\n- Requirement Refs: `§1.1`, `§2.1`, `§7`, `§7.3.1`, `§7.4`, `§7.5`\n- Depends On: `TASK-003`\n- Priority: `8`\n- Suggested Owner Type: `frontend`\n- Owned Files:\n  - `projects/f5-ai-guardrails-irules/app/ui/index.html`\n  - `projects/f5-ai-guardrails-irules/app/ui/styles.css`\n  - `projects/f5-ai-guardrails-irules/app/ui/app.js`\n  - `projects/f5-ai-guardrails-irules/app/ui/README.md`\n- Interface Ownership:\n  - `Owns the standalone operator UI and client-side validation for reading and writing BIG-IP data groups through iControl REST; it consumes the stable object names from the provisioning task and must not create a management virtual or iRule.`\n- Definition of Done:\n  - `The UI can read and write the required BIG-IP data groups through the BIG-IP management API.`\n  - `Client-side validation enforces the PRD constraints before writes are issued.`\n  - `The UI workflow is documented for operators.`\n- Deliverables:\n  - `projects/f5-ai-guardrails-irules/app/ui/index.html`\n  - `projects/f5-ai-guardrails-irules/app/ui/styles.css`\n  - `projects/f5-ai-guardrails-irules/app/ui/app.js`\n  - `projects/f5-ai-guardrails-irules/app/ui/README.md`\n- Worker Requirements:\n  - Required Skills: `f5-bigip-icontrol-rest`, `f5-bigip-irules`\n  - Requires Live Validation: `true`\n  - Validation Instructions:\n    - `Use the UI or its documented calls against BIGIP_HOST to create or update data-group entries.`\n    - `Verify the resulting data-group updates via iControl REST and then by exercising traffic through /Common/TestVs.`\n  - Target Identifiers:\n    - `BIGIP_HOST`\n    - `guardrails_host_configs`\n    - `guardrails_api_keys`\n    - `guardrails_patterns`\n    - `guardrails_globals`",
+  "task_status": {
+    "task_id": "TASK-008",
+    "title": "Build the standalone management UI for BIG-IP data groups",
+    "source_prd_id": "PRD-BASE-001",
+    "requirement_refs": [
+      "§1.1",
+      "§2.1",
+      "§7",
+      "§7.3.1",
+      "§7.4",
+      "§7.5"
+    ],
+    "dependencies": [
+      "TASK-003"
+    ],
+    "status": "in_progress",
+    "priority": 8,
+    "agent_id": "AGENT-AUTO-TASK-008",
+    "assignment_id": "ASN-004",
+    "session_id": "SESSION-2026-03-19-004",
+    "created_at": "2026-03-19T09:07:32.971Z",
+    "updated_at": "2026-03-19T09:21:43.730Z",
+    "progress_notes": [
+      "Task created from manifest application.",
+      "Task is ready after dependencies completed.",
+      "Assigned to AGENT-AUTO-TASK-008 through ASN-004.",
+      "Work started in session SESSION-2026-03-19-004."
+    ],
+    "artifacts_changed": [],
+    "blocked_by": [],
+    "next_steps": [],
+    "handoff_summary": "",
+    "done_criteria": [
+      "The UI can read and write the required BIG-IP data groups through the BIG-IP management API.",
+      "Client-side validation enforces the PRD constraints before writes are issued.",
+      "The UI workflow is documented for operators."
+    ],
+    "worker_requirements": {
+      "required_skills": [
+        "f5-bigip-icontrol-rest",
+        "f5-bigip-irules"
+      ],
+      "requires_live_validation": true,
+      "validation_instructions": [
+        "Use the UI or its documented calls against BIGIP_HOST to create or update data-group entries.",
+        "Verify the resulting data-group updates via iControl REST and then by exercising traffic through /Common/TestVs."
+      ],
+      "target_identifiers": [
+        "BIGIP_HOST",
+        "guardrails_host_configs",
+        "guardrails_api_keys",
+        "guardrails_patterns",
+        "guardrails_globals"
+      ]
+    }
+  },
+  "required_skills": [
+    "f5-bigip-icontrol-rest",
+    "f5-bigip-irules"
+  ],
+  "requires_live_validation": true,
+  "validation_instructions": [
+    "Use the UI or its documented calls against BIGIP_HOST to create or update data-group entries.",
+    "Verify the resulting data-group updates via iControl REST and then by exercising traffic through /Common/TestVs."
+  ],
+  "target_identifiers": [
+    "BIGIP_HOST",
+    "guardrails_host_configs",
+    "guardrails_api_keys",
+    "guardrails_patterns",
+    "guardrails_globals"
+  ],
+  "expected_result_path": "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/agents/sessions/worker-results/TASK-008-ASN-004-result.json",
+  "result_file": "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/agents/sessions/worker-results/TASK-008-ASN-004-result.json",
+  "prompt_template": "worker-execution/v1",
+  "prompt": "You are executing one task inside a PRD workflow orchestrator.\n\nRules:\n- Work only on the assigned task.\n- Respect the manifest excerpt and current task-state context.\n- Do not mutate workflow state directly unless explicitly instructed by the orchestrator.\n- Return JSON only to the expected result path.\n- Read and honor the required skills and validation requirements from this packet.\n- Put machine-readable verification details in `validation_evidence`, not only in `summary`.\n\nTask ID:\nTASK-008\n\nAssignment ID:\nASN-004\n\nSession ID:\nSESSION-2026-03-19-004\n\nProject directory:\n/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules\n\nSource PRD path:\n/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/prds/base/PRD-BASE-001-f5-ai-guardrails-irules.md\n\nManifest excerpt:\n### TASK-008: Build the standalone management UI for BIG-IP data groups\n\n- Source PRD: `PRD-BASE-001`\n- Requirement Refs: `§1.1`, `§2.1`, `§7`, `§7.3.1`, `§7.4`, `§7.5`\n- Depends On: `TASK-003`\n- Priority: `8`\n- Suggested Owner Type: `frontend`\n- Owned Files:\n  - `projects/f5-ai-guardrails-irules/app/ui/index.html`\n  - `projects/f5-ai-guardrails-irules/app/ui/styles.css`\n  - `projects/f5-ai-guardrails-irules/app/ui/app.js`\n  - `projects/f5-ai-guardrails-irules/app/ui/README.md`\n- Interface Ownership:\n  - `Owns the standalone operator UI and client-side validation for reading and writing BIG-IP data groups through iControl REST; it consumes the stable object names from the provisioning task and must not create a management virtual or iRule.`\n- Definition of Done:\n  - `The UI can read and write the required BIG-IP data groups through the BIG-IP management API.`\n  - `Client-side validation enforces the PRD constraints before writes are issued.`\n  - `The UI workflow is documented for operators.`\n- Deliverables:\n  - `projects/f5-ai-guardrails-irules/app/ui/index.html`\n  - `projects/f5-ai-guardrails-irules/app/ui/styles.css`\n  - `projects/f5-ai-guardrails-irules/app/ui/app.js`\n  - `projects/f5-ai-guardrails-irules/app/ui/README.md`\n- Worker Requirements:\n  - Required Skills: `f5-bigip-icontrol-rest`, `f5-bigip-irules`\n  - Requires Live Validation: `true`\n  - Validation Instructions:\n    - `Use the UI or its documented calls against BIGIP_HOST to create or update data-group entries.`\n    - `Verify the resulting data-group updates via iControl REST and then by exercising traffic through /Common/TestVs.`\n  - Target Identifiers:\n    - `BIGIP_HOST`\n    - `guardrails_host_configs`\n    - `guardrails_api_keys`\n    - `guardrails_patterns`\n    - `guardrails_globals`\n\nCurrent task status JSON:\n{\n  \"task_id\": \"TASK-008\",\n  \"title\": \"Build the standalone management UI for BIG-IP data groups\",\n  \"source_prd_id\": \"PRD-BASE-001\",\n  \"requirement_refs\": [\n    \"§1.1\",\n    \"§2.1\",\n    \"§7\",\n    \"§7.3.1\",\n    \"§7.4\",\n    \"§7.5\"\n  ],\n  \"dependencies\": [\n    \"TASK-003\"\n  ],\n  \"status\": \"in_progress\",\n  \"priority\": 8,\n  \"agent_id\": \"AGENT-AUTO-TASK-008\",\n  \"assignment_id\": \"ASN-004\",\n  \"session_id\": \"SESSION-2026-03-19-004\",\n  \"created_at\": \"2026-03-19T09:07:32.971Z\",\n  \"updated_at\": \"2026-03-19T09:21:43.730Z\",\n  \"progress_notes\": [\n    \"Task created from manifest application.\",\n    \"Task is ready after dependencies completed.\",\n    \"Assigned to AGENT-AUTO-TASK-008 through ASN-004.\",\n    \"Work started in session SESSION-2026-03-19-004.\"\n  ],\n  \"artifacts_changed\": [],\n  \"blocked_by\": [],\n  \"next_steps\": [],\n  \"handoff_summary\": \"\",\n  \"done_criteria\": [\n    \"The UI can read and write the required BIG-IP data groups through the BIG-IP management API.\",\n    \"Client-side validation enforces the PRD constraints before writes are issued.\",\n    \"The UI workflow is documented for operators.\"\n  ],\n  \"worker_requirements\": {\n    \"required_skills\": [\n      \"f5-bigip-icontrol-rest\",\n      \"f5-bigip-irules\"\n    ],\n    \"requires_live_validation\": true,\n    \"validation_instructions\": [\n      \"Use the UI or its documented calls against BIGIP_HOST to create or update data-group entries.\",\n      \"Verify the resulting data-group updates via iControl REST and then by exercising traffic through /Common/TestVs.\"\n    ],\n    \"target_identifiers\": [\n      \"BIGIP_HOST\",\n      \"guardrails_host_configs\",\n      \"guardrails_api_keys\",\n      \"guardrails_patterns\",\n      \"guardrails_globals\"\n    ]\n  }\n}\n\nRequired skills:\n[\n  \"f5-bigip-icontrol-rest\",\n  \"f5-bigip-irules\"\n]\n\nRequires live validation:\ntrue\n\nValidation instructions:\n[\n  \"Use the UI or its documented calls against BIGIP_HOST to create or update data-group entries.\",\n  \"Verify the resulting data-group updates via iControl REST and then by exercising traffic through /Common/TestVs.\"\n]\n\nTarget identifiers:\n[\n  \"BIGIP_HOST\",\n  \"guardrails_host_configs\",\n  \"guardrails_api_keys\",\n  \"guardrails_patterns\",\n  \"guardrails_globals\"\n]\n\nWrite the worker result JSON to:\n/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/agents/sessions/worker-results/TASK-008-ASN-004-result.json\n\nReturn JSON with:\n- outcome: completed | progress | blocked | failed | handoff_needed\n- summary\n- progress_notes\n- artifacts_changed\n- next_steps\n- blocked_by\n- handoff_recommendation\n- confidence: high | medium | low\n- validation_evidence: array of { kind, target, status, check, evidence, artifact_paths }\n- optional final_status: done | review\n"
+}

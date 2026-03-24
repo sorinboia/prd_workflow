@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "task_id": "TASK-007",
+  "assignment_id": "ASN-008",
+  "session_id": "SESSION-2026-03-24-008",
+  "project_dir": "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules",
+  "source_prd_path": "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/prds/base/PRD-BASE-001-f5-ai-guardrails-irules.md",
+  "manifest_path": "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/tasks/manifests/TM-001-base.md",
+  "manifest_excerpt": "### TASK-007: Integrate multi-iRule ordering on TestVs and validate end-to-end BIG-IP behavior\n\n- Source PRD: `PRD-BASE-001`\n- Requirement Refs: `§1.3`, `§3`, `§5`, `§6`, `§10.1`, `§10.2`\n- Depends On: `TASK-003`, `TASK-004`, `TASK-005`, `TASK-006`\n- Priority: `7`\n- Suggested Owner Type: `platform`\n- Owned Files:\n  - `projects/f5-ai-guardrails-irules/app/bigip/attach_irules.py`\n  - `projects/f5-ai-guardrails-irules/app/validation/end_to_end_matrix.md`\n- Interface Ownership:\n  - `Owns the final ordered attachment of the multiple BIG-IP iRules to /Common/TestVs and the integrated end-to-end validation matrix across request, response, and stream flows.`\n- Definition of Done:\n  - `The separate iRules are attached to /Common/TestVs in a stable order without removing unrelated virtual settings.`\n  - `End-to-end traffic through TestVs exercises the integrated request, response, and stream paths against the local simulators on 10.1.10.5.`\n  - `Validation evidence proves the integrated BIG-IP behavior and captures any remaining gaps.`\n- Deliverables:\n  - `projects/f5-ai-guardrails-irules/app/bigip/attach_irules.py`\n  - `projects/f5-ai-guardrails-irules/app/validation/end_to_end_matrix.md`\n- Worker Requirements:\n  - Required Skills: `f5-bigip-icontrol-rest`, `f5-bigip-irules`\n  - Requires Live Validation: `true`\n  - Validation Instructions:\n    - `Attach the separate iRules to /Common/TestVs in the approved order and confirm the attachment set through iControl REST.`\n    - `Run ordered end-to-end traffic across request, buffered response, and SSE scenarios.`\n    - `Inspect /var/log/ltm and include explicit evidence for the integrated run.`\n  - Target Identifiers:\n    - `/Common/TestVs`\n    - `/Common/testPool`\n    - `10.1.10.5:8080`",
+  "task_status": {
+    "task_id": "TASK-007",
+    "title": "Integrate multi-iRule ordering on TestVs and validate end-to-end BIG-IP behavior",
+    "source_prd_id": "PRD-BASE-001",
+    "requirement_refs": [
+      "§1.3",
+      "§3",
+      "§5",
+      "§6",
+      "§10.1",
+      "§10.2"
+    ],
+    "dependencies": [
+      "TASK-003",
+      "TASK-004",
+      "TASK-005",
+      "TASK-006"
+    ],
+    "status": "in_progress",
+    "priority": 7,
+    "agent_id": "AGENT-AUTO-TASK-007",
+    "assignment_id": "ASN-008",
+    "session_id": "SESSION-2026-03-24-008",
+    "created_at": "2026-03-19T09:07:32.971Z",
+    "updated_at": "2026-03-24T07:30:53.753Z",
+    "progress_notes": [
+      "Task created from manifest application.",
+      "Task is ready after dependencies completed.",
+      "Assigned to AGENT-AUTO-TASK-007 through ASN-008.",
+      "Work started in session SESSION-2026-03-24-008."
+    ],
+    "artifacts_changed": [],
+    "blocked_by": [],
+    "next_steps": [],
+    "handoff_summary": "",
+    "done_criteria": [
+      "The separate iRules are attached to /Common/TestVs in a stable order without removing unrelated virtual settings.",
+      "End-to-end traffic through TestVs exercises the integrated request, response, and stream paths against the local simulators on 10.1.10.5.",
+      "Validation evidence proves the integrated BIG-IP behavior and captures any remaining gaps."
+    ],
+    "worker_requirements": {
+      "required_skills": [
+        "f5-bigip-icontrol-rest",
+        "f5-bigip-irules"
+      ],
+      "requires_live_validation": true,
+      "validation_instructions": [
+        "Attach the separate iRules to /Common/TestVs in the approved order and confirm the attachment set through iControl REST.",
+        "Run ordered end-to-end traffic across request, buffered response, and SSE scenarios.",
+        "Inspect /var/log/ltm and include explicit evidence for the integrated run."
+      ],
+      "target_identifiers": [
+        "/Common/TestVs",
+        "/Common/testPool",
+        "10.1.10.5:8080"
+      ]
+    }
+  },
+  "required_skills": [
+    "f5-bigip-icontrol-rest",
+    "f5-bigip-irules"
+  ],
+  "requires_live_validation": true,
+  "validation_instructions": [
+    "Attach the separate iRules to /Common/TestVs in the approved order and confirm the attachment set through iControl REST.",
+    "Run ordered end-to-end traffic across request, buffered response, and SSE scenarios.",
+    "Inspect /var/log/ltm and include explicit evidence for the integrated run."
+  ],
+  "target_identifiers": [
+    "/Common/TestVs",
+    "/Common/testPool",
+    "10.1.10.5:8080"
+  ],
+  "expected_result_path": "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/agents/sessions/worker-results/TASK-007-ASN-008-result.json",
+  "result_file": "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/agents/sessions/worker-results/TASK-007-ASN-008-result.json",
+  "prompt_template": "worker-execution/v1",
+  "prompt": "You are executing one task inside a PRD workflow orchestrator.\n\nRules:\n- Work only on the assigned task.\n- Respect the manifest excerpt and current task-state context.\n- Do not mutate workflow state directly unless explicitly instructed by the orchestrator.\n- Return JSON only to the expected result path.\n- Read and honor the required skills and validation requirements from this packet.\n- Put machine-readable verification details in `validation_evidence`, not only in `summary`.\n\nTask ID:\nTASK-007\n\nAssignment ID:\nASN-008\n\nSession ID:\nSESSION-2026-03-24-008\n\nProject directory:\n/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules\n\nSource PRD path:\n/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/prds/base/PRD-BASE-001-f5-ai-guardrails-irules.md\n\nManifest excerpt:\n### TASK-007: Integrate multi-iRule ordering on TestVs and validate end-to-end BIG-IP behavior\n\n- Source PRD: `PRD-BASE-001`\n- Requirement Refs: `§1.3`, `§3`, `§5`, `§6`, `§10.1`, `§10.2`\n- Depends On: `TASK-003`, `TASK-004`, `TASK-005`, `TASK-006`\n- Priority: `7`\n- Suggested Owner Type: `platform`\n- Owned Files:\n  - `projects/f5-ai-guardrails-irules/app/bigip/attach_irules.py`\n  - `projects/f5-ai-guardrails-irules/app/validation/end_to_end_matrix.md`\n- Interface Ownership:\n  - `Owns the final ordered attachment of the multiple BIG-IP iRules to /Common/TestVs and the integrated end-to-end validation matrix across request, response, and stream flows.`\n- Definition of Done:\n  - `The separate iRules are attached to /Common/TestVs in a stable order without removing unrelated virtual settings.`\n  - `End-to-end traffic through TestVs exercises the integrated request, response, and stream paths against the local simulators on 10.1.10.5.`\n  - `Validation evidence proves the integrated BIG-IP behavior and captures any remaining gaps.`\n- Deliverables:\n  - `projects/f5-ai-guardrails-irules/app/bigip/attach_irules.py`\n  - `projects/f5-ai-guardrails-irules/app/validation/end_to_end_matrix.md`\n- Worker Requirements:\n  - Required Skills: `f5-bigip-icontrol-rest`, `f5-bigip-irules`\n  - Requires Live Validation: `true`\n  - Validation Instructions:\n    - `Attach the separate iRules to /Common/TestVs in the approved order and confirm the attachment set through iControl REST.`\n    - `Run ordered end-to-end traffic across request, buffered response, and SSE scenarios.`\n    - `Inspect /var/log/ltm and include explicit evidence for the integrated run.`\n  - Target Identifiers:\n    - `/Common/TestVs`\n    - `/Common/testPool`\n    - `10.1.10.5:8080`\n\nCurrent task status JSON:\n{\n  \"task_id\": \"TASK-007\",\n  \"title\": \"Integrate multi-iRule ordering on TestVs and validate end-to-end BIG-IP behavior\",\n  \"source_prd_id\": \"PRD-BASE-001\",\n  \"requirement_refs\": [\n    \"§1.3\",\n    \"§3\",\n    \"§5\",\n    \"§6\",\n    \"§10.1\",\n    \"§10.2\"\n  ],\n  \"dependencies\": [\n    \"TASK-003\",\n    \"TASK-004\",\n    \"TASK-005\",\n    \"TASK-006\"\n  ],\n  \"status\": \"in_progress\",\n  \"priority\": 7,\n  \"agent_id\": \"AGENT-AUTO-TASK-007\",\n  \"assignment_id\": \"ASN-008\",\n  \"session_id\": \"SESSION-2026-03-24-008\",\n  \"created_at\": \"2026-03-19T09:07:32.971Z\",\n  \"updated_at\": \"2026-03-24T07:30:53.753Z\",\n  \"progress_notes\": [\n    \"Task created from manifest application.\",\n    \"Task is ready after dependencies completed.\",\n    \"Assigned to AGENT-AUTO-TASK-007 through ASN-008.\",\n    \"Work started in session SESSION-2026-03-24-008.\"\n  ],\n  \"artifacts_changed\": [],\n  \"blocked_by\": [],\n  \"next_steps\": [],\n  \"handoff_summary\": \"\",\n  \"done_criteria\": [\n    \"The separate iRules are attached to /Common/TestVs in a stable order without removing unrelated virtual settings.\",\n    \"End-to-end traffic through TestVs exercises the integrated request, response, and stream paths against the local simulators on 10.1.10.5.\",\n    \"Validation evidence proves the integrated BIG-IP behavior and captures any remaining gaps.\"\n  ],\n  \"worker_requirements\": {\n    \"required_skills\": [\n      \"f5-bigip-icontrol-rest\",\n      \"f5-bigip-irules\"\n    ],\n    \"requires_live_validation\": true,\n    \"validation_instructions\": [\n      \"Attach the separate iRules to /Common/TestVs in the approved order and confirm the attachment set through iControl REST.\",\n      \"Run ordered end-to-end traffic across request, buffered response, and SSE scenarios.\",\n      \"Inspect /var/log/ltm and include explicit evidence for the integrated run.\"\n    ],\n    \"target_identifiers\": [\n      \"/Common/TestVs\",\n      \"/Common/testPool\",\n      \"10.1.10.5:8080\"\n    ]\n  }\n}\n\nRequired skills:\n[\n  \"f5-bigip-icontrol-rest\",\n  \"f5-bigip-irules\"\n]\n\nRequires live validation:\ntrue\n\nValidation instructions:\n[\n  \"Attach the separate iRules to /Common/TestVs in the approved order and confirm the attachment set through iControl REST.\",\n  \"Run ordered end-to-end traffic across request, buffered response, and SSE scenarios.\",\n  \"Inspect /var/log/ltm and include explicit evidence for the integrated run.\"\n]\n\nTarget identifiers:\n[\n  \"/Common/TestVs\",\n  \"/Common/testPool\",\n  \"10.1.10.5:8080\"\n]\n\nWrite the worker result JSON to:\n/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/agents/sessions/worker-results/TASK-007-ASN-008-result.json\n\nReturn JSON with:\n- outcome: completed | progress | blocked | failed | handoff_needed\n- summary\n- progress_notes\n- artifacts_changed\n- next_steps\n- blocked_by\n- handoff_recommendation\n- confidence: high | medium | low\n- validation_evidence: array of { kind, target, status, check, evidence, artifact_paths }\n- optional final_status: done | review\n"
+}

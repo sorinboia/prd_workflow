@@ -1,0 +1,66 @@
+{
+  "outcome": "completed",
+  "summary": "Provisioned the guardrails data groups in /Common, created a dedicated /Common/guardrails_sideband_pool to 10.1.10.5:18081, and added a repeatable provisioning script plus seed data for later tasks.",
+  "progress_notes": [
+    "Added repeatable BIG-IP provisioning assets under the owned app/bigip directory.",
+    "Created or recreated the managed guardrails data groups in /Common with escaped JSON string values suitable for BIG-IP internal string data groups.",
+    "Created /Common/guardrails_sideband_pool with member /Common/10.1.10.5:18081 and confirmed the local backend is reachable on 10.1.10.5:8080 for the existing /Common/testPool path."
+  ],
+  "artifacts_changed": [
+    "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/app/bigip/provision_guardrails.py",
+    "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/app/bigip/guardrails_seed_data.json",
+    "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/app/bigip/README.md"
+  ],
+  "next_steps": [
+    "Use the provisioned data-group names and /Common/guardrails_sideband_pool in the shared iRule library task.",
+    "Attach later iRules to /Common/TestVs without modifying unrelated existing virtual-server settings."
+  ],
+  "blocked_by": [],
+  "handoff_recommendation": "Ready for the shared iRule library task and subsequent request/response iRule work.",
+  "confidence": "high",
+  "validation_evidence": [
+    {
+      "kind": "syntax",
+      "target": "projects/f5-ai-guardrails-irules/app/bigip/provision_guardrails.py",
+      "status": "passed",
+      "check": "python3 -m py_compile",
+      "evidence": "The provisioning script compiled without syntax errors.",
+      "artifact_paths": [
+        "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/app/bigip/provision_guardrails.py"
+      ]
+    },
+    {
+      "kind": "bigip_object",
+      "target": "/Common/guardrails_globals, /Common/guardrails_host_configs, /Common/guardrails_api_keys, /Common/guardrails_patterns",
+      "status": "passed",
+      "check": "provision_guardrails.py plus iControl REST GET verification",
+      "evidence": "All four managed internal string data groups exist in /Common with the expected record counts and escaped JSON-style record values.",
+      "artifact_paths": [
+        "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/app/bigip/provision_guardrails.py",
+        "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/app/bigip/guardrails_seed_data.json"
+      ]
+    },
+    {
+      "kind": "bigip_object",
+      "target": "/Common/guardrails_sideband_pool",
+      "status": "passed",
+      "check": "iControl REST GET pool expandSubcollections=true",
+      "evidence": "The dedicated sideband pool exists with member /Common/10.1.10.5:18081.",
+      "artifact_paths": [
+        "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/app/bigip/provision_guardrails.py",
+        "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/app/bigip/guardrails_seed_data.json"
+      ]
+    },
+    {
+      "kind": "endpoint",
+      "target": "http://10.1.10.5:8080/healthz and http://10.1.10.5:18081/healthz",
+      "status": "passed",
+      "check": "curl health checks",
+      "evidence": "The backend simulator is reachable on 10.1.10.5:8080 and the sideband simulator is reachable on 10.1.10.5:18081, aligning the local fixtures with TestVs backend and sideband paths.",
+      "artifact_paths": [
+        "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/app/bigip/README.md"
+      ]
+    }
+  ],
+  "final_status": "done"
+}

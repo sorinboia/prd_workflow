@@ -1,0 +1,73 @@
+{
+  "partition": "Common",
+  "data_groups": [
+    {
+      "name": "guardrails_globals",
+      "type": "string",
+      "records": [
+        {
+          "name": "config",
+          "data": "{\"sidebandUrl\":\"http://10.1.10.5:18081/backend/v1/scans\",\"sidebandBearer\":\"Bearer local-guardrails-token\",\"sidebandUa\":\"njs-sideband/1.0\",\"sidebandTimeoutMs\":5000,\"backendOrigin\":\"http://10.1.10.5:8080\",\"virtualServer\":\"/Common/TestVs\",\"backendPool\":\"/Common/testPool\",\"sidebandPool\":\"/Common/guardrails_sideband_pool\"}"
+        },
+        {
+          "name": "collector",
+          "data": "{\"entries\":[],\"total\":0,\"remaining\":0}"
+        }
+      ]
+    },
+    {
+      "name": "guardrails_host_configs",
+      "type": "string",
+      "records": [
+        {
+          "name": "__default__",
+          "data": "{\"inspectMode\":\"both\",\"redactMode\":\"both\",\"logLevel\":\"debug\",\"requestForwardMode\":\"sequential\",\"backendOrigin\":\"http://10.1.10.5:8080\",\"requestExtractor\":\"\",\"responseExtractor\":\"\",\"requestExtractors\":[\"request-default\"],\"responseExtractors\":[\"response-default\"],\"extractorParallel\":false,\"responseStreamEnabled\":true,\"responseStreamChunkSize\":2048,\"responseStreamChunkOverlap\":128,\"responseStreamFinalEnabled\":true,\"responseStreamCollectFullEnabled\":false,\"responseStreamBufferingMode\":\"buffer\",\"responseStreamChunkGatingEnabled\":false}"
+        },
+        {
+          "name": "tests.local",
+          "data": "{\"inspectMode\":\"both\",\"redactMode\":\"both\",\"logLevel\":\"debug\",\"requestForwardMode\":\"sequential\",\"backendOrigin\":\"http://10.1.10.5:8080\",\"requestExtractor\":\"\",\"responseExtractor\":\"\",\"requestExtractors\":[\"request-default\"],\"responseExtractors\":[\"response-default\"],\"extractorParallel\":false,\"responseStreamEnabled\":true,\"responseStreamChunkSize\":2048,\"responseStreamChunkOverlap\":128,\"responseStreamFinalEnabled\":true,\"responseStreamCollectFullEnabled\":false,\"responseStreamBufferingMode\":\"buffer\",\"responseStreamChunkGatingEnabled\":false}"
+        }
+      ]
+    },
+    {
+      "name": "guardrails_api_keys",
+      "type": "string",
+      "records": [
+        {
+          "name": "local-test-key",
+          "data": "{\"id\":\"ak_local_test_001\",\"name\":\"local-test-key\",\"key\":\"Bearer local-guardrails-token\",\"blockingResponse\":{\"status\":200,\"contentType\":\"application/json; charset=utf-8\",\"body\":\"{\\\"message\\\":{\\\"role\\\":\\\"assistant\\\",\\\"content\\\":\\\"Blocked by policy\\\"}}\"},\"created_at\":\"2026-03-19T00:00:00.000Z\",\"updated_at\":\"2026-03-19T00:00:00.000Z\"}"
+        }
+      ]
+    },
+    {
+      "name": "guardrails_patterns",
+      "type": "string",
+      "records": [
+        {
+          "name": "request-default",
+          "data": "{\"id\":\"pat_request_default\",\"name\":\"request-default\",\"context\":\"request\",\"apiKeyName\":\"local-test-key\",\"paths\":[\".messages[-1].content\",\".prompt\",\".input\"],\"matchers\":[],\"urlRegex\":\".*\",\"notes\":\"Default request inspection pattern\",\"created_at\":\"2026-03-19T00:00:00.000Z\",\"updated_at\":\"2026-03-19T00:00:00.000Z\"}"
+        },
+        {
+          "name": "response-default",
+          "data": "{\"id\":\"pat_response_default\",\"name\":\"response-default\",\"context\":\"response\",\"apiKeyName\":\"local-test-key\",\"paths\":[\".choices[-1].message.content\",\".message.content\"],\"matchers\":[],\"urlRegex\":\".*\",\"notes\":\"Default buffered response inspection pattern\",\"created_at\":\"2026-03-19T00:00:00.000Z\",\"updated_at\":\"2026-03-19T00:00:00.000Z\"}"
+        },
+        {
+          "name": "response-stream-default",
+          "data": "{\"id\":\"pat_response_stream_default\",\"name\":\"response-stream-default\",\"context\":\"response_stream\",\"apiKeyName\":\"local-test-key\",\"paths\":[\".choices[-1].delta.content\"],\"matchers\":[],\"urlRegex\":\".*\",\"notes\":\"Default stream inspection pattern\",\"created_at\":\"2026-03-19T00:00:00.000Z\",\"updated_at\":\"2026-03-19T00:00:00.000Z\"}"
+        }
+      ]
+    }
+  ],
+  "pools": [
+    {
+      "name": "guardrails_sideband_pool",
+      "partition": "Common",
+      "loadBalancingMode": "round-robin",
+      "members": [
+        {
+          "name": "10.1.10.5:18081"
+        }
+      ]
+    }
+  ]
+}

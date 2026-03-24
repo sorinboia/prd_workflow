@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "task_id": "TASK-006",
+  "assignment_id": "ASN-007",
+  "session_id": "SESSION-2026-03-19-007",
+  "project_dir": "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules",
+  "source_prd_path": "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/prds/base/PRD-BASE-001-f5-ai-guardrails-irules.md",
+  "manifest_path": "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/tasks/manifests/TM-001-base.md",
+  "manifest_excerpt": "### TASK-006: Implement streaming SSE inspection and chunk-gating iRule\n\n- Source PRD: `PRD-BASE-001`\n- Requirement Refs: `§5`, `§6`, `§10.2`, `§10.3`, `§10.4`\n- Depends On: `TASK-001`, `TASK-002`, `TASK-003`\n- Priority: `6`\n- Suggested Owner Type: `backend`\n- Owned Files:\n  - `projects/f5-ai-guardrails-irules/app/irules/guardrails_stream_irule.tcl`\n  - `projects/f5-ai-guardrails-irules/app/irules/fixtures/stream_cases.json`\n- Interface Ownership:\n  - `Owns SSE and long-lived stream parsing, buffering, passthrough, chunk overlap, final inspection, and chunk-gating behavior; it does not own non-stream request or buffered response logic.`\n- Definition of Done:\n  - `Streaming inspection logic exists as a separate BIG-IP iRule file.`\n  - `The implementation covers the PRD stream modes, including buffer mode, passthrough mode, chunking, overlap, and optional final/full-body inspection.`\n  - `Live SSE traffic through /Common/TestVs proves stream behavior and logs are correct.`\n- Deliverables:\n  - `projects/f5-ai-guardrails-irules/app/irules/guardrails_stream_irule.tcl`\n  - `projects/f5-ai-guardrails-irules/app/irules/fixtures/stream_cases.json`\n- Worker Requirements:\n  - Required Skills: `f5-bigip-icontrol-rest`, `f5-bigip-irules`\n  - Requires Live Validation: `true`\n  - Validation Instructions:\n    - `Deploy the stream iRule to BIG-IP and attach it in the approved order for SSE testing.`\n    - `Run SSE client traffic through /Common/TestVs covering buffer, passthrough, and chunk-gated scenarios.`\n    - `Inspect /var/log/ltm after traffic and include the relevant evidence.`\n  - Target Identifiers:\n    - `/Common/TestVs`\n    - `/Common/testPool`\n    - `stream inspection`",
+  "task_status": {
+    "task_id": "TASK-006",
+    "title": "Implement streaming SSE inspection and chunk-gating iRule",
+    "source_prd_id": "PRD-BASE-001",
+    "requirement_refs": [
+      "§5",
+      "§6",
+      "§10.2",
+      "§10.3",
+      "§10.4"
+    ],
+    "dependencies": [
+      "TASK-001",
+      "TASK-002",
+      "TASK-003"
+    ],
+    "status": "in_progress",
+    "priority": 6,
+    "agent_id": "AGENT-AUTO-TASK-006",
+    "assignment_id": "ASN-007",
+    "session_id": "SESSION-2026-03-19-007",
+    "created_at": "2026-03-19T09:07:32.971Z",
+    "updated_at": "2026-03-19T09:24:24.813Z",
+    "progress_notes": [
+      "Task created from manifest application.",
+      "Task is ready after dependencies completed.",
+      "Assigned to AGENT-AUTO-TASK-006 through ASN-007.",
+      "Work started in session SESSION-2026-03-19-007."
+    ],
+    "artifacts_changed": [],
+    "blocked_by": [],
+    "next_steps": [],
+    "handoff_summary": "",
+    "done_criteria": [
+      "Streaming inspection logic exists as a separate BIG-IP iRule file.",
+      "The implementation covers the PRD stream modes, including buffer mode, passthrough mode, chunking, overlap, and optional final/full-body inspection.",
+      "Live SSE traffic through /Common/TestVs proves stream behavior and logs are correct."
+    ],
+    "worker_requirements": {
+      "required_skills": [
+        "f5-bigip-icontrol-rest",
+        "f5-bigip-irules"
+      ],
+      "requires_live_validation": true,
+      "validation_instructions": [
+        "Deploy the stream iRule to BIG-IP and attach it in the approved order for SSE testing.",
+        "Run SSE client traffic through /Common/TestVs covering buffer, passthrough, and chunk-gated scenarios.",
+        "Inspect /var/log/ltm after traffic and include the relevant evidence."
+      ],
+      "target_identifiers": [
+        "/Common/TestVs",
+        "/Common/testPool",
+        "stream inspection"
+      ]
+    }
+  },
+  "required_skills": [
+    "f5-bigip-icontrol-rest",
+    "f5-bigip-irules"
+  ],
+  "requires_live_validation": true,
+  "validation_instructions": [
+    "Deploy the stream iRule to BIG-IP and attach it in the approved order for SSE testing.",
+    "Run SSE client traffic through /Common/TestVs covering buffer, passthrough, and chunk-gated scenarios.",
+    "Inspect /var/log/ltm after traffic and include the relevant evidence."
+  ],
+  "target_identifiers": [
+    "/Common/TestVs",
+    "/Common/testPool",
+    "stream inspection"
+  ],
+  "expected_result_path": "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/agents/sessions/worker-results/TASK-006-ASN-007-result.json",
+  "result_file": "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/agents/sessions/worker-results/TASK-006-ASN-007-result.json",
+  "prompt_template": "worker-retry/v1",
+  "prompt": "You are retrying one task after a failed or low-confidence worker result.\n\nRules:\n- Re-read the full packet before acting.\n- Focus on the exact failure or uncertainty from the previous run.\n- Return JSON only to the same result path.\n\nTask ID:\nTASK-006\n\nAssignment ID:\nASN-007\n\nPrevious summary:\nPatched `projects/f5-ai-guardrails-irules/app/irules/guardrails_stream_irule.tcl` to raise the stream handler priority on `HTTP_RESPONSE`/`HTTP_RESPONSE_DATA` and deployed it to BIG-IP. Direct backend SSE validation against `http://10.1.10.5:8080/v1/stream` succeeded, but live validation through `/Common/TestVs` still timed out with 0 bytes received and produced no `guardrails_stream_irule` log entries, even after temporarily isolating the response rule from the virtual server.\n\nPrevious result JSON:\n{\n  \"outcome\": \"handoff_needed\",\n  \"summary\": \"Patched `projects/f5-ai-guardrails-irules/app/irules/guardrails_stream_irule.tcl` to raise the stream handler priority on `HTTP_RESPONSE`/`HTTP_RESPONSE_DATA` and deployed it to BIG-IP. Direct backend SSE validation against `http://10.1.10.5:8080/v1/stream` succeeded, but live validation through `/Common/TestVs` still timed out with 0 bytes received and produced no `guardrails_stream_irule` log entries, even after temporarily isolating the response rule from the virtual server.\",\n  \"progress_notes\": [\n    \"Read the packet, PRD stream contract, and current deployed BIG-IP state before making changes.\",\n    \"Updated the owned stream iRule to use earlier event priority and pushed the revised rule to `/Common/guardrails_stream_irule`.\",\n    \"Temporarily adjusted `/Common/TestVs` attachment order for validation, including a stream-only isolation attempt, but live `/v1/stream` traffic through the VIP still did not complete.\"\n  ],\n  \"artifacts_changed\": [\n    \"projects/f5-ai-guardrails-irules/app/irules/guardrails_stream_irule.tcl\"\n  ],\n  \"next_steps\": [\n    \"Restore `/Common/TestVs` to the intended final attachment set under the integration task.\",\n    \"Investigate the VIP event-sequencing / attachment-chain interaction that prevents SSE traffic from reaching `guardrails_stream_irule` logs on `/Common/TestVs`.\",\n    \"Re-run live SSE validation once the integration chain is confirmed.\"\n  ],\n  \"blocked_by\": [\n    \"Live `/Common/TestVs` SSE requests still time out with 0 bytes received.\",\n    \"No `guardrails_stream_irule` log entries were observed for the VIP stream request, even after temporarily removing the response rule from the attachment chain.\",\n    \"The remaining issue appears to be in live attachment / event sequencing rather than the owned stream fixture.\"\n  ],\n  \"handoff_recommendation\": \"Hand off to the integration owner for `/Common/TestVs` attachment sequencing, or resume once the live VIP chain is known to allow `guardrails_stream_irule` to receive SSE responses. The stream iRule change itself is deployed and ready for re-validation.\",\n  \"confidence\": \"low\",\n  \"validation_evidence\": [\n    {\n      \"kind\": \"direct_backend_validation\",\n      \"target\": \"http://10.1.10.5:8080/v1/stream\",\n      \"status\": \"passed\",\n      \"check\": \"Backend SSE fixture returned the expected deterministic stream.\",\n      \"evidence\": \"Direct curl to the backend returned HTTP 200 with SSE frames containing `The capital of France is Paris.`\",\n      \"artifact_paths\": []\n    },\n    {\n      \"kind\": \"live_vip_validation\",\n      \"target\": \"/Common/TestVs\",\n      \"status\": \"failed\",\n      \"check\": \"GET `/v1/stream` through the VIP with Host `tests.local` did not return bytes before client timeout.\",\n      \"evidence\": \"curl to `http://10.1.10.10/v1/stream` with `Host: tests.local` timed out after 30s with 0 bytes received.\",\n      \"artifact_paths\": []\n    },\n    {\n      \"kind\": \"live_log_check\",\n      \"target\": \"/var/log/ltm\",\n      \"status\": \"failed\",\n      \"check\": \"Stream-rule log lines were not observed for the VIP SSE request.\",\n      \"evidence\": \"Log tail showed buffered-response activity for `/v1/chat/completions`, but no `guardrails_stream_irule` lines for `/v1/stream`.\",\n      \"artifact_paths\": []\n    },\n    {\n      \"kind\": \"deployed_state_check\",\n      \"target\": \"/Common/guardrails_stream_irule\",\n      \"status\": \"passed\",\n      \"check\": \"Deployed rule source reflects the stream-priority change.\",\n      \"evidence\": \"iControl REST readback shows the updated `HTTP_RESPONSE priority 100` and `HTTP_RESPONSE_DATA priority 100` handlers.\",\n      \"artifact_paths\": [\n        \"projects/f5-ai-guardrails-irules/app/irules/guardrails_stream_irule.tcl\"\n      ]\n    }\n  ],\n  \"final_status\": \"review\"\n}\n\nOriginal packet file:\n/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/agents/sessions/worker-packets/TASK-006-ASN-007-packet.json\n\nWrite the retry result JSON to:\n/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/agents/sessions/worker-results/TASK-006-ASN-007-result.json\n",
+  "retry_count": 1
+}

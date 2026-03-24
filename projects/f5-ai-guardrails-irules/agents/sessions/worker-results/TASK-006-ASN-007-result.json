@@ -1,0 +1,61 @@
+{
+  "outcome": "handoff_needed",
+  "summary": "Patched `projects/f5-ai-guardrails-irules/app/irules/guardrails_stream_irule.tcl` to lower the SSE fallback collect window to 64 and move the detect log before `HTTP::collect`, then deployed the revised rule to `/Common/guardrails_stream_irule`. Live `/Common/TestVs` SSE validation is still incomplete: the operator-side backend saw BIG-IP self IP `10.1.10.4` reach the backend and then reset the connection, and a fresh local replay against `http://10.1.10.10/v1/stream` with `Host: tests.local` still did not return headers or body.",
+  "progress_notes": [
+    "Read the retry packet, PRD stream requirements, manifest excerpt, task status, assignment, and the owned stream iRule before changing anything.",
+    "Patched the stream iRule to reduce the SSE collect window from 1 MiB to 64 bytes and moved the stream detect log ahead of `HTTP::collect` so the live path can be observed earlier.",
+    "Deployed the updated rule to `/Common/guardrails_stream_irule`, then re-ran the live `/Common/TestVs` stream replay, but the VIP path still did not return a clean SSE response."
+  ],
+  "artifacts_changed": [
+    "projects/f5-ai-guardrails-irules/app/irules/guardrails_stream_irule.tcl"
+  ],
+  "next_steps": [
+    "Re-run the live `/Common/TestVs` SSE validation once the VIP path is returning headers again.",
+    "If the stream still hangs, revisit the SSE collect/release strategy in `guardrails_stream_irule.tcl` with the new backend reset evidence in hand.",
+    "If the VIP path remains unstable, hand the integration owner the backend reset evidence and the deployed rule state."
+  ],
+  "blocked_by": [
+    "Operator-side backend logs show BIG-IP self IP `10.1.10.4` reaching the backend and then ending with `ConnectionResetError: [Errno 104] Connection reset by peer` during the hanging `/v1/stream` validation.",
+    "A fresh local replay against `http://10.1.10.10/v1/stream` with `Host: tests.local` still did not return headers or body after the stream-rule patch.",
+    "No fresh `guardrails_stream_irule` log lines were observed for the retry traffic, so the VIP path still is not giving us a complete end-to-end SSE validation signal."
+  ],
+  "handoff_recommendation": "Hand off to the integration or virtual-server owner for `/Common/TestVs` path verification, or resume once the VIP path is known to return SSE headers normally. The stream rule source is deployed and the remaining blocker is now the live VIP/backend response path.",
+  "confidence": "low",
+  "validation_evidence": [
+    {
+      "kind": "deployed_state_check",
+      "target": "/Common/guardrails_stream_irule",
+      "status": "passed",
+      "check": "Confirmed the deployed rule source reflects the reduced SSE collect window and earlier detect logging.",
+      "evidence": "Live iRule readback from BIG-IP shows `static::guardrails_stream_default_collect` set to `64` and the `guardrails_stream_irule detect` log emitted before `HTTP::collect`.",
+      "artifact_paths": [
+        "projects/f5-ai-guardrails-irules/app/irules/guardrails_stream_irule.tcl"
+      ]
+    },
+    {
+      "kind": "operator_backend_log_check",
+      "target": "backend simulator /v1/stream",
+      "status": "failed",
+      "check": "Operator-side backend logs showed the BIG-IP forwarding path reaching the backend and then resetting during the hanging SSE replay.",
+      "evidence": "Backend simulator logs reported connections arriving from BIG-IP self IP `10.1.10.4` and later ending with `ConnectionResetError: [Errno 104] Connection reset by peer` during `/v1/stream` validation.",
+      "artifact_paths": []
+    },
+    {
+      "kind": "live_vip_validation",
+      "target": "/Common/TestVs",
+      "status": "failed",
+      "check": "GET `/v1/stream` with `Host: tests.local` did not return headers or body through the VIP after the patch.",
+      "evidence": "A fresh replay against `http://10.1.10.10/v1/stream` still exited without response data after the stream-rule update.",
+      "artifact_paths": []
+    },
+    {
+      "kind": "live_log_check",
+      "target": "/var/log/ltm",
+      "status": "failed",
+      "check": "No fresh stream-rule log lines were observed for the retry traffic.",
+      "evidence": "Latest local log tails did not show new `guardrails_stream_irule` entries for the replayed SSE request.",
+      "artifact_paths": []
+    }
+  ],
+  "final_status": "review"
+}

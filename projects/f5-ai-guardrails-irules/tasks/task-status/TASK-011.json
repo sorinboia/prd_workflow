@@ -1,0 +1,73 @@
+{
+  "task_id": "TASK-011",
+  "title": "Implement the same-origin management proxy/backend for browser-safe BIG-IP access",
+  "source_prd_id": "CPRD-002",
+  "requirement_refs": [
+    "§Summary",
+    "§Goals",
+    "§Scope",
+    "§Functional Requirements",
+    "§Technical Considerations"
+  ],
+  "dependencies": [
+    "TASK-008"
+  ],
+  "status": "done",
+  "priority": 11,
+  "agent_id": "AGENT-AUTO-TASK-011",
+  "assignment_id": "ASN-012",
+  "session_id": "SESSION-2026-03-24-012",
+  "created_at": "2026-03-24T08:14:01.778Z",
+  "updated_at": "2026-03-24T08:26:03.868Z",
+  "progress_notes": [
+    "Task created from manifest application.",
+    "Task is ready after dependencies completed.",
+    "Assigned to AGENT-AUTO-TASK-011 through ASN-012.",
+    "Work started in session SESSION-2026-03-24-012.",
+    "Read the TASK-011 packet, CPRD-002, TM-003, and the current UI transport behavior before implementing the proxy contract.",
+    "Added `app/proxy/management_proxy.py` as a small same-origin HTTP service for load, save, and ensure operations on `guardrails_globals`, `guardrails_host_configs`, `guardrails_api_keys`, and `guardrails_patterns`.",
+    "Added `app/proxy/README.md` and `app/proxy/config.example.json` to document the proxy routes, request shape, error envelope, environment variables, and local run flow.",
+    "Patched upstream HTTP error handling so BIG-IP `401 Unauthorized` responses preserve `upstreamStatus` and classify as `auth` instead of collapsing into a generic write-style failure.",
+    "Verified the proxy file passes `python3 -m py_compile`.",
+    "Ran the proxy locally on `127.0.0.1:3100`, loaded all four stable data groups through same-origin `/api/management/v1/data-groups/load`, and confirmed successful read counts from BIG-IP `10.1.1.4` with server-side `verifySsl=false`.",
+    "Executed a no-op `PUT /api/management/v1/data-groups/guardrails_globals` using the live records returned by the proxy and confirmed the write path succeeded.",
+    "Captured structured proxy diagnostics for auth failure (`401` with `kind=auth`), upstream TLS verification failure (`kind=certificate`), upstream timeout (`kind=network`), and malformed client payload (`kind=malformed-request`).",
+    "Task moved to done."
+  ],
+  "artifacts_changed": [
+    "projects/f5-ai-guardrails-irules/app/proxy/management_proxy.py",
+    "projects/f5-ai-guardrails-irules/app/proxy/README.md",
+    "projects/f5-ai-guardrails-irules/app/proxy/config.example.json",
+    "projects/f5-ai-guardrails-irules/agents/sessions/worker-results/TASK-011-ASN-012-result.json"
+  ],
+  "blocked_by": [],
+  "next_steps": [
+    "TASK-012 should replace direct browser BIG-IP fetches with same-origin calls to `/api/management/v1` and surface the proxy's structured diagnostics in the UI.",
+    "TASK-012 should reinterpret the existing `Verify SSL` control as upstream proxy verification state rather than a browser networking toggle."
+  ],
+  "handoff_summary": "Implemented a same-origin management proxy/backend for the four stable guardrails BIG-IP data groups, documented the route and config contract, fixed upstream HTTP error classification so auth failures retain their status code, and live-validated proxy load and no-op save behavior against BIG-IP `10.1.1.4` with structured auth, certificate, network, and malformed-request diagnostics.",
+  "done_criteria": [
+    "The proxy/backend can load and write the four stable BIG-IP data groups through same-origin routes.",
+    "The proxy/backend supports a lab-mode insecure upstream TLS setting without shifting certificate trust handling into the browser.",
+    "Failure responses distinguish certificate, auth, network, malformed-response, and write errors clearly enough for the UI to render structured diagnostics."
+  ],
+  "worker_requirements": {
+    "required_skills": [
+      "f5-bigip-icontrol-rest",
+      "f5-bigip-irules"
+    ],
+    "requires_live_validation": true,
+    "validation_instructions": [
+      "Run the proxy/backend in the lab and confirm the browser-facing routes reach BIG-IP through same-origin requests only.",
+      "Verify the insecure-upstream TLS mode works server-side while the browser remains on trusted same-origin requests.",
+      "Capture the exact diagnostic responses for auth, TLS, network, and write failures."
+    ],
+    "target_identifiers": [
+      "BIGIP_HOST",
+      "guardrails_globals",
+      "guardrails_host_configs",
+      "guardrails_api_keys",
+      "guardrails_patterns"
+    ]
+  }
+}

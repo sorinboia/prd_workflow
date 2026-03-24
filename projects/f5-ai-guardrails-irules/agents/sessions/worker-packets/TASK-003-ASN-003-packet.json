@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "task_id": "TASK-003",
+  "assignment_id": "ASN-003",
+  "session_id": "SESSION-2026-03-19-003",
+  "project_dir": "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules",
+  "source_prd_path": "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/prds/base/PRD-BASE-001-f5-ai-guardrails-irules.md",
+  "manifest_path": "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/tasks/manifests/TM-001-base.md",
+  "manifest_excerpt": "### TASK-003: Provision guardrails data groups and supporting BIG-IP objects\n\n- Source PRD: `PRD-BASE-001`\n- Requirement Refs: `§2.1`, `§6.12`, `§7`, `§7.3.1`, `§7.5`, `§10.5`\n- Depends On: `TASK-001`\n- Priority: `3`\n- Suggested Owner Type: `platform`\n- Owned Files:\n  - `projects/f5-ai-guardrails-irules/app/bigip/provision_guardrails.py`\n  - `projects/f5-ai-guardrails-irules/app/bigip/guardrails_seed_data.json`\n  - `projects/f5-ai-guardrails-irules/app/bigip/README.md`\n- Interface Ownership:\n  - `Owns creation and update of BIG-IP data groups, monitors, any new sideband test pool or profile references, and the stable object names consumed by the iRule and UI tasks.`\n- Definition of Done:\n  - `Required guardrails data groups are created or updated in /Common with seed data that supports the PRD flows.`\n  - `Supporting BIG-IP objects needed for sideband and test traffic are provisioned without disturbing unrelated TestVs settings.`\n  - `Provisioning is repeatable through a scripted interface.`\n- Deliverables:\n  - `projects/f5-ai-guardrails-irules/app/bigip/provision_guardrails.py`\n  - `projects/f5-ai-guardrails-irules/app/bigip/guardrails_seed_data.json`\n  - `projects/f5-ai-guardrails-irules/app/bigip/README.md`\n- Worker Requirements:\n  - Required Skills: `f5-bigip-icontrol-rest`, `f5-bigip-irules`\n  - Requires Live Validation: `true`\n  - Validation Instructions:\n    - `Use iControl REST against BIGIP_HOST to create or verify the required /Common data groups and supporting objects.`\n    - `Verify object existence after creation and record exact BIG-IP identifiers in validation evidence.`\n  - Target Identifiers:\n    - `/Common/TestVs`\n    - `/Common/testPool`\n    - `guardrails_host_configs`\n    - `guardrails_api_keys`\n    - `guardrails_patterns`\n    - `guardrails_globals`",
+  "task_status": {
+    "task_id": "TASK-003",
+    "title": "Provision guardrails data groups and supporting BIG-IP objects",
+    "source_prd_id": "PRD-BASE-001",
+    "requirement_refs": [
+      "§2.1",
+      "§6.12",
+      "§7",
+      "§7.3.1",
+      "§7.5",
+      "§10.5"
+    ],
+    "dependencies": [
+      "TASK-001"
+    ],
+    "status": "in_progress",
+    "priority": 3,
+    "agent_id": "AGENT-AUTO-TASK-003",
+    "assignment_id": "ASN-003",
+    "session_id": "SESSION-2026-03-19-003",
+    "created_at": "2026-03-19T09:07:32.971Z",
+    "updated_at": "2026-03-19T09:12:48.846Z",
+    "progress_notes": [
+      "Task created from manifest application.",
+      "Task is ready after dependencies completed.",
+      "Assigned to AGENT-AUTO-TASK-003 through ASN-003.",
+      "Work started in session SESSION-2026-03-19-003."
+    ],
+    "artifacts_changed": [],
+    "blocked_by": [],
+    "next_steps": [],
+    "handoff_summary": "",
+    "done_criteria": [
+      "Required guardrails data groups are created or updated in /Common with seed data that supports the PRD flows.",
+      "Supporting BIG-IP objects needed for sideband and test traffic are provisioned without disturbing unrelated TestVs settings.",
+      "Provisioning is repeatable through a scripted interface."
+    ],
+    "worker_requirements": {
+      "required_skills": [
+        "f5-bigip-icontrol-rest",
+        "f5-bigip-irules"
+      ],
+      "requires_live_validation": true,
+      "validation_instructions": [
+        "Use iControl REST against BIGIP_HOST to create or verify the required /Common data groups and supporting objects.",
+        "Verify object existence after creation and record exact BIG-IP identifiers in validation evidence."
+      ],
+      "target_identifiers": [
+        "/Common/TestVs",
+        "/Common/testPool",
+        "guardrails_host_configs",
+        "guardrails_api_keys",
+        "guardrails_patterns",
+        "guardrails_globals"
+      ]
+    }
+  },
+  "required_skills": [
+    "f5-bigip-icontrol-rest",
+    "f5-bigip-irules"
+  ],
+  "requires_live_validation": true,
+  "validation_instructions": [
+    "Use iControl REST against BIGIP_HOST to create or verify the required /Common data groups and supporting objects.",
+    "Verify object existence after creation and record exact BIG-IP identifiers in validation evidence."
+  ],
+  "target_identifiers": [
+    "/Common/TestVs",
+    "/Common/testPool",
+    "guardrails_host_configs",
+    "guardrails_api_keys",
+    "guardrails_patterns",
+    "guardrails_globals"
+  ],
+  "expected_result_path": "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/agents/sessions/worker-results/TASK-003-ASN-003-result.json",
+  "result_file": "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/agents/sessions/worker-results/TASK-003-ASN-003-result.json",
+  "prompt_template": "worker-execution/v1",
+  "prompt": "You are executing one task inside a PRD workflow orchestrator.\n\nRules:\n- Work only on the assigned task.\n- Respect the manifest excerpt and current task-state context.\n- Do not mutate workflow state directly unless explicitly instructed by the orchestrator.\n- Return JSON only to the expected result path.\n- Read and honor the required skills and validation requirements from this packet.\n- Put machine-readable verification details in `validation_evidence`, not only in `summary`.\n\nTask ID:\nTASK-003\n\nAssignment ID:\nASN-003\n\nSession ID:\nSESSION-2026-03-19-003\n\nProject directory:\n/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules\n\nSource PRD path:\n/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/prds/base/PRD-BASE-001-f5-ai-guardrails-irules.md\n\nManifest excerpt:\n### TASK-003: Provision guardrails data groups and supporting BIG-IP objects\n\n- Source PRD: `PRD-BASE-001`\n- Requirement Refs: `§2.1`, `§6.12`, `§7`, `§7.3.1`, `§7.5`, `§10.5`\n- Depends On: `TASK-001`\n- Priority: `3`\n- Suggested Owner Type: `platform`\n- Owned Files:\n  - `projects/f5-ai-guardrails-irules/app/bigip/provision_guardrails.py`\n  - `projects/f5-ai-guardrails-irules/app/bigip/guardrails_seed_data.json`\n  - `projects/f5-ai-guardrails-irules/app/bigip/README.md`\n- Interface Ownership:\n  - `Owns creation and update of BIG-IP data groups, monitors, any new sideband test pool or profile references, and the stable object names consumed by the iRule and UI tasks.`\n- Definition of Done:\n  - `Required guardrails data groups are created or updated in /Common with seed data that supports the PRD flows.`\n  - `Supporting BIG-IP objects needed for sideband and test traffic are provisioned without disturbing unrelated TestVs settings.`\n  - `Provisioning is repeatable through a scripted interface.`\n- Deliverables:\n  - `projects/f5-ai-guardrails-irules/app/bigip/provision_guardrails.py`\n  - `projects/f5-ai-guardrails-irules/app/bigip/guardrails_seed_data.json`\n  - `projects/f5-ai-guardrails-irules/app/bigip/README.md`\n- Worker Requirements:\n  - Required Skills: `f5-bigip-icontrol-rest`, `f5-bigip-irules`\n  - Requires Live Validation: `true`\n  - Validation Instructions:\n    - `Use iControl REST against BIGIP_HOST to create or verify the required /Common data groups and supporting objects.`\n    - `Verify object existence after creation and record exact BIG-IP identifiers in validation evidence.`\n  - Target Identifiers:\n    - `/Common/TestVs`\n    - `/Common/testPool`\n    - `guardrails_host_configs`\n    - `guardrails_api_keys`\n    - `guardrails_patterns`\n    - `guardrails_globals`\n\nCurrent task status JSON:\n{\n  \"task_id\": \"TASK-003\",\n  \"title\": \"Provision guardrails data groups and supporting BIG-IP objects\",\n  \"source_prd_id\": \"PRD-BASE-001\",\n  \"requirement_refs\": [\n    \"§2.1\",\n    \"§6.12\",\n    \"§7\",\n    \"§7.3.1\",\n    \"§7.5\",\n    \"§10.5\"\n  ],\n  \"dependencies\": [\n    \"TASK-001\"\n  ],\n  \"status\": \"in_progress\",\n  \"priority\": 3,\n  \"agent_id\": \"AGENT-AUTO-TASK-003\",\n  \"assignment_id\": \"ASN-003\",\n  \"session_id\": \"SESSION-2026-03-19-003\",\n  \"created_at\": \"2026-03-19T09:07:32.971Z\",\n  \"updated_at\": \"2026-03-19T09:12:48.846Z\",\n  \"progress_notes\": [\n    \"Task created from manifest application.\",\n    \"Task is ready after dependencies completed.\",\n    \"Assigned to AGENT-AUTO-TASK-003 through ASN-003.\",\n    \"Work started in session SESSION-2026-03-19-003.\"\n  ],\n  \"artifacts_changed\": [],\n  \"blocked_by\": [],\n  \"next_steps\": [],\n  \"handoff_summary\": \"\",\n  \"done_criteria\": [\n    \"Required guardrails data groups are created or updated in /Common with seed data that supports the PRD flows.\",\n    \"Supporting BIG-IP objects needed for sideband and test traffic are provisioned without disturbing unrelated TestVs settings.\",\n    \"Provisioning is repeatable through a scripted interface.\"\n  ],\n  \"worker_requirements\": {\n    \"required_skills\": [\n      \"f5-bigip-icontrol-rest\",\n      \"f5-bigip-irules\"\n    ],\n    \"requires_live_validation\": true,\n    \"validation_instructions\": [\n      \"Use iControl REST against BIGIP_HOST to create or verify the required /Common data groups and supporting objects.\",\n      \"Verify object existence after creation and record exact BIG-IP identifiers in validation evidence.\"\n    ],\n    \"target_identifiers\": [\n      \"/Common/TestVs\",\n      \"/Common/testPool\",\n      \"guardrails_host_configs\",\n      \"guardrails_api_keys\",\n      \"guardrails_patterns\",\n      \"guardrails_globals\"\n    ]\n  }\n}\n\nRequired skills:\n[\n  \"f5-bigip-icontrol-rest\",\n  \"f5-bigip-irules\"\n]\n\nRequires live validation:\ntrue\n\nValidation instructions:\n[\n  \"Use iControl REST against BIGIP_HOST to create or verify the required /Common data groups and supporting objects.\",\n  \"Verify object existence after creation and record exact BIG-IP identifiers in validation evidence.\"\n]\n\nTarget identifiers:\n[\n  \"/Common/TestVs\",\n  \"/Common/testPool\",\n  \"guardrails_host_configs\",\n  \"guardrails_api_keys\",\n  \"guardrails_patterns\",\n  \"guardrails_globals\"\n]\n\nWrite the worker result JSON to:\n/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/agents/sessions/worker-results/TASK-003-ASN-003-result.json\n\nReturn JSON with:\n- outcome: completed | progress | blocked | failed | handoff_needed\n- summary\n- progress_notes\n- artifacts_changed\n- next_steps\n- blocked_by\n- handoff_recommendation\n- confidence: high | medium | low\n- validation_evidence: array of { kind, target, status, check, evidence, artifact_paths }\n- optional final_status: done | review\n"
+}

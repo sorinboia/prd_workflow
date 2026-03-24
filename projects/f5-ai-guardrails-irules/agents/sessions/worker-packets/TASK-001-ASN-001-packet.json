@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "task_id": "TASK-001",
+  "assignment_id": "ASN-001",
+  "session_id": "SESSION-2026-03-19-001",
+  "project_dir": "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules",
+  "source_prd_path": "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/prds/base/PRD-BASE-001-f5-ai-guardrails-irules.md",
+  "manifest_path": "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/tasks/manifests/TM-001-base.md",
+  "manifest_excerpt": "### TASK-001: Create deterministic backend and sideband simulators on 10.1.10.5\n\n- Source PRD: `PRD-BASE-001`\n- Requirement Refs: `§1.1`, `§3`, `§6`, `§8`\n- Depends On: `none`\n- Priority: `1`\n- Suggested Owner Type: `backend`\n- Owned Files:\n  - `projects/f5-ai-guardrails-irules/app/test-services/backend_server.py`\n  - `projects/f5-ai-guardrails-irules/app/test-services/sideband_server.py`\n  - `projects/f5-ai-guardrails-irules/app/test-services/README.md`\n- Interface Ownership:\n  - `Owns the deterministic backend and sideband simulator contracts, ports, request/response fixtures, and how local services bind to 10.1.10.5 for later BIG-IP validation.`\n- Definition of Done:\n  - `A local backend service on 10.1.10.5 provides repeatable JSON and SSE responses needed by the PRD flows.`\n  - `A local sideband simulator on 10.1.10.5 returns pass, block, and redact verdicts with deterministic payloads.`\n  - `Service startup and smoke-check instructions are documented for later validation tasks.`\n- Deliverables:\n  - `projects/f5-ai-guardrails-irules/app/test-services/backend_server.py`\n  - `projects/f5-ai-guardrails-irules/app/test-services/sideband_server.py`\n  - `projects/f5-ai-guardrails-irules/app/test-services/README.md`\n- Worker Requirements:\n  - Required Skills: `f5-bigip-icontrol-rest`, `f5-bigip-irules`\n  - Requires Live Validation: `false`\n  - Validation Instructions:\n    - `Start both local services on 10.1.10.5 and confirm their endpoints respond before handing off.`\n  - Target Identifiers:\n    - `10.1.10.5`\n    - `backend simulator`\n    - `sideband simulator`",
+  "task_status": {
+    "task_id": "TASK-001",
+    "title": "Create deterministic backend and sideband simulators on 10.1.10.5",
+    "source_prd_id": "PRD-BASE-001",
+    "requirement_refs": [
+      "§1.1",
+      "§3",
+      "§6",
+      "§8"
+    ],
+    "dependencies": [],
+    "status": "in_progress",
+    "priority": 1,
+    "agent_id": "AGENT-AUTO-TASK-001",
+    "assignment_id": "ASN-001",
+    "session_id": "SESSION-2026-03-19-001",
+    "created_at": "2026-03-19T09:07:32.971Z",
+    "updated_at": "2026-03-19T09:07:44.661Z",
+    "progress_notes": [
+      "Task created from manifest application.",
+      "Assigned to AGENT-AUTO-TASK-001 through ASN-001.",
+      "Work started in session SESSION-2026-03-19-001."
+    ],
+    "artifacts_changed": [],
+    "blocked_by": [],
+    "next_steps": [],
+    "handoff_summary": "",
+    "done_criteria": [
+      "A local backend service on 10.1.10.5 provides repeatable JSON and SSE responses needed by the PRD flows.",
+      "A local sideband simulator on 10.1.10.5 returns pass, block, and redact verdicts with deterministic payloads.",
+      "Service startup and smoke-check instructions are documented for later validation tasks."
+    ],
+    "worker_requirements": {
+      "required_skills": [
+        "f5-bigip-icontrol-rest",
+        "f5-bigip-irules"
+      ],
+      "requires_live_validation": false,
+      "validation_instructions": [
+        "Start both local services on 10.1.10.5 and confirm their endpoints respond before handing off."
+      ],
+      "target_identifiers": [
+        "10.1.10.5",
+        "backend simulator",
+        "sideband simulator"
+      ]
+    }
+  },
+  "required_skills": [
+    "f5-bigip-icontrol-rest",
+    "f5-bigip-irules"
+  ],
+  "requires_live_validation": false,
+  "validation_instructions": [
+    "Start both local services on 10.1.10.5 and confirm their endpoints respond before handing off."
+  ],
+  "target_identifiers": [
+    "10.1.10.5",
+    "backend simulator",
+    "sideband simulator"
+  ],
+  "expected_result_path": "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/agents/sessions/worker-results/TASK-001-ASN-001-result.json",
+  "result_file": "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/agents/sessions/worker-results/TASK-001-ASN-001-result.json",
+  "prompt_template": "worker-execution/v1",
+  "prompt": "You are executing one task inside a PRD workflow orchestrator.\n\nRules:\n- Work only on the assigned task.\n- Respect the manifest excerpt and current task-state context.\n- Do not mutate workflow state directly unless explicitly instructed by the orchestrator.\n- Return JSON only to the expected result path.\n- Read and honor the required skills and validation requirements from this packet.\n- Put machine-readable verification details in `validation_evidence`, not only in `summary`.\n\nTask ID:\nTASK-001\n\nAssignment ID:\nASN-001\n\nSession ID:\nSESSION-2026-03-19-001\n\nProject directory:\n/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules\n\nSource PRD path:\n/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/prds/base/PRD-BASE-001-f5-ai-guardrails-irules.md\n\nManifest excerpt:\n### TASK-001: Create deterministic backend and sideband simulators on 10.1.10.5\n\n- Source PRD: `PRD-BASE-001`\n- Requirement Refs: `§1.1`, `§3`, `§6`, `§8`\n- Depends On: `none`\n- Priority: `1`\n- Suggested Owner Type: `backend`\n- Owned Files:\n  - `projects/f5-ai-guardrails-irules/app/test-services/backend_server.py`\n  - `projects/f5-ai-guardrails-irules/app/test-services/sideband_server.py`\n  - `projects/f5-ai-guardrails-irules/app/test-services/README.md`\n- Interface Ownership:\n  - `Owns the deterministic backend and sideband simulator contracts, ports, request/response fixtures, and how local services bind to 10.1.10.5 for later BIG-IP validation.`\n- Definition of Done:\n  - `A local backend service on 10.1.10.5 provides repeatable JSON and SSE responses needed by the PRD flows.`\n  - `A local sideband simulator on 10.1.10.5 returns pass, block, and redact verdicts with deterministic payloads.`\n  - `Service startup and smoke-check instructions are documented for later validation tasks.`\n- Deliverables:\n  - `projects/f5-ai-guardrails-irules/app/test-services/backend_server.py`\n  - `projects/f5-ai-guardrails-irules/app/test-services/sideband_server.py`\n  - `projects/f5-ai-guardrails-irules/app/test-services/README.md`\n- Worker Requirements:\n  - Required Skills: `f5-bigip-icontrol-rest`, `f5-bigip-irules`\n  - Requires Live Validation: `false`\n  - Validation Instructions:\n    - `Start both local services on 10.1.10.5 and confirm their endpoints respond before handing off.`\n  - Target Identifiers:\n    - `10.1.10.5`\n    - `backend simulator`\n    - `sideband simulator`\n\nCurrent task status JSON:\n{\n  \"task_id\": \"TASK-001\",\n  \"title\": \"Create deterministic backend and sideband simulators on 10.1.10.5\",\n  \"source_prd_id\": \"PRD-BASE-001\",\n  \"requirement_refs\": [\n    \"§1.1\",\n    \"§3\",\n    \"§6\",\n    \"§8\"\n  ],\n  \"dependencies\": [],\n  \"status\": \"in_progress\",\n  \"priority\": 1,\n  \"agent_id\": \"AGENT-AUTO-TASK-001\",\n  \"assignment_id\": \"ASN-001\",\n  \"session_id\": \"SESSION-2026-03-19-001\",\n  \"created_at\": \"2026-03-19T09:07:32.971Z\",\n  \"updated_at\": \"2026-03-19T09:07:44.661Z\",\n  \"progress_notes\": [\n    \"Task created from manifest application.\",\n    \"Assigned to AGENT-AUTO-TASK-001 through ASN-001.\",\n    \"Work started in session SESSION-2026-03-19-001.\"\n  ],\n  \"artifacts_changed\": [],\n  \"blocked_by\": [],\n  \"next_steps\": [],\n  \"handoff_summary\": \"\",\n  \"done_criteria\": [\n    \"A local backend service on 10.1.10.5 provides repeatable JSON and SSE responses needed by the PRD flows.\",\n    \"A local sideband simulator on 10.1.10.5 returns pass, block, and redact verdicts with deterministic payloads.\",\n    \"Service startup and smoke-check instructions are documented for later validation tasks.\"\n  ],\n  \"worker_requirements\": {\n    \"required_skills\": [\n      \"f5-bigip-icontrol-rest\",\n      \"f5-bigip-irules\"\n    ],\n    \"requires_live_validation\": false,\n    \"validation_instructions\": [\n      \"Start both local services on 10.1.10.5 and confirm their endpoints respond before handing off.\"\n    ],\n    \"target_identifiers\": [\n      \"10.1.10.5\",\n      \"backend simulator\",\n      \"sideband simulator\"\n    ]\n  }\n}\n\nRequired skills:\n[\n  \"f5-bigip-icontrol-rest\",\n  \"f5-bigip-irules\"\n]\n\nRequires live validation:\nfalse\n\nValidation instructions:\n[\n  \"Start both local services on 10.1.10.5 and confirm their endpoints respond before handing off.\"\n]\n\nTarget identifiers:\n[\n  \"10.1.10.5\",\n  \"backend simulator\",\n  \"sideband simulator\"\n]\n\nWrite the worker result JSON to:\n/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/agents/sessions/worker-results/TASK-001-ASN-001-result.json\n\nReturn JSON with:\n- outcome: completed | progress | blocked | failed | handoff_needed\n- summary\n- progress_notes\n- artifacts_changed\n- next_steps\n- blocked_by\n- handoff_recommendation\n- confidence: high | medium | low\n- validation_evidence: array of { kind, target, status, check, evidence, artifact_paths }\n- optional final_status: done | review\n"
+}

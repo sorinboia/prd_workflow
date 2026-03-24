@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "task_id": "TASK-010",
+  "assignment_id": "ASN-010",
+  "session_id": "SESSION-2026-03-24-010",
+  "project_dir": "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules",
+  "source_prd_path": "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/prds/changes/CPRD-001-sse-buffer-mode-rebaseline.md",
+  "manifest_path": "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/tasks/manifests/TM-002-sse-buffer-mode-rebaseline.md",
+  "manifest_excerpt": "### TASK-010: Implement passthrough and chunk-gated SSE inspection redesign\n\n- Source PRD: `CPRD-001`\n- Requirement Refs: `§Accepted Scope Change`, `§Follow-On Work`\n- Depends On: `TASK-006`\n- Priority: `10`\n- Suggested Owner Type: `backend`\n- Owned Files:\n  - `projects/f5-ai-guardrails-irules/app/irules/guardrails_stream_irule.tcl`\n  - `projects/f5-ai-guardrails-irules/app/validation/end_to_end_matrix.md`\n- Interface Ownership:\n  - `Owns deferred passthrough and chunk-gated SSE behavior and any transport-specific redesign needed to implement it safely.`\n- Definition of Done:\n  - `Passthrough and chunk-gated SSE inspection are implemented without reintroducing the known TMOS crash patterns.`\n  - `Live validation proves pass/block behavior for the deferred stream modes on BIG-IP.`",
+  "task_status": {
+    "task_id": "TASK-010",
+    "title": "Implement passthrough and chunk-gated SSE inspection redesign",
+    "source_prd_id": "CPRD-001",
+    "requirement_refs": [
+      "§Accepted Scope Change",
+      "§Follow-On Work"
+    ],
+    "dependencies": [
+      "TASK-006"
+    ],
+    "status": "in_progress",
+    "priority": 10,
+    "agent_id": "AGENT-AUTO-TASK-010-B",
+    "assignment_id": "ASN-010",
+    "session_id": "SESSION-2026-03-24-010",
+    "created_at": "2026-03-24T07:22:00Z",
+    "updated_at": "2026-03-24T07:35:23.512Z",
+    "progress_notes": [
+      "Task created from CPRD-001 to carry deferred passthrough and chunk-gated SSE work.",
+      "Task is ready after dependencies completed.",
+      "Assigned to AGENT-AUTO-TASK-010 through ASN-009.",
+      "Work started in session SESSION-2026-03-24-009.",
+      "Read the packet, PRD, manifest, task status, assignment, and current stream iRule before editing.",
+      "Patched app/irules/guardrails_stream_irule.tcl to branch on responseStreamBufferingMode and responseStreamChunkGatingEnabled instead of hard-failing passthrough.",
+      "Created app/validation/end_to_end_matrix.md with buffer, passthrough, and chunk-gated cases plus the no-promote guardrail for /Common/TestVs.",
+      "Task handed off to AGENT-AUTO-TASK-010-B through ASN-010.",
+      "Implemented a conservative transport-aware redesign in app/irules/guardrails_stream_irule.tcl that recognizes passthrough and chunk-gated SSE modes, keeps the JSON handle safety pattern intact, and preserves buffered handling. Added app/validation/end_to_end_matrix.md to document disposable-path validation before any /Common/TestVs promotion."
+    ],
+    "artifacts_changed": [
+      "projects/f5-ai-guardrails-irules/tasks/task-status/TASK-010.json",
+      "projects/f5-ai-guardrails-irules/tasks/manifests/TM-002-sse-buffer-mode-rebaseline.md",
+      "projects/f5-ai-guardrails-irules/prds/changes/CPRD-001-sse-buffer-mode-rebaseline.md",
+      "projects/f5-ai-guardrails-irules/app/irules/guardrails_stream_irule.tcl",
+      "projects/f5-ai-guardrails-irules/app/validation/end_to_end_matrix.md"
+    ],
+    "blocked_by": [],
+    "next_steps": [
+      "Design and validate a safe transport-specific path for passthrough and chunk-gated SSE inspection.",
+      "Avoid the known TMOS crash patterns around the prior SSE collect path and proc-returned JSON element handles.",
+      "Run disposable-path live validation on BIG-IP for passthrough and chunk-gated SSE modes.",
+      "If the transport branch stays stable, promote the validated configuration to /Common/TestVs and capture /var/log/ltm evidence.",
+      "Rerun orchestrator review after live validation is recorded."
+    ],
+    "handoff_summary": "Hand off for live validation on a disposable virtual server, then promote to /Common/TestVs only after the stream path is verified.",
+    "done_criteria": [
+      "Passthrough and chunk-gated SSE inspection are implemented without reintroducing the known crash patterns.",
+      "Live validation proves pass/block behavior for the deferred stream modes on BIG-IP."
+    ],
+    "worker_requirements": {
+      "required_skills": [
+        "f5-bigip-icontrol-rest",
+        "f5-bigip-irules"
+      ],
+      "requires_live_validation": true,
+      "validation_instructions": [
+        "Deploy the redesigned stream iRule to BIG-IP and validate passthrough and chunk-gated SSE modes on a disposable path before promoting it to /Common/TestVs."
+      ],
+      "target_identifiers": [
+        "/Common/TestVs",
+        "stream inspection passthrough redesign"
+      ]
+    }
+  },
+  "required_skills": [
+    "f5-bigip-icontrol-rest",
+    "f5-bigip-irules"
+  ],
+  "requires_live_validation": true,
+  "validation_instructions": [
+    "Deploy the redesigned stream iRule to BIG-IP and validate passthrough and chunk-gated SSE modes on a disposable path before promoting it to /Common/TestVs."
+  ],
+  "target_identifiers": [
+    "/Common/TestVs",
+    "stream inspection passthrough redesign"
+  ],
+  "expected_result_path": "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/agents/sessions/worker-results/TASK-010-ASN-010-result.json",
+  "result_file": "/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/agents/sessions/worker-results/TASK-010-ASN-010-result.json",
+  "prompt_template": "worker-execution/v1",
+  "prompt": "You are executing one task inside a PRD workflow orchestrator.\n\nRules:\n- Work only on the assigned task.\n- Respect the manifest excerpt and current task-state context.\n- Do not mutate workflow state directly unless explicitly instructed by the orchestrator.\n- Return JSON only to the expected result path.\n- Read and honor the required skills and validation requirements from this packet.\n- Put machine-readable verification details in `validation_evidence`, not only in `summary`.\n\nTask ID:\nTASK-010\n\nAssignment ID:\nASN-010\n\nSession ID:\nSESSION-2026-03-24-010\n\nProject directory:\n/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules\n\nSource PRD path:\n/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/prds/changes/CPRD-001-sse-buffer-mode-rebaseline.md\n\nManifest excerpt:\n### TASK-010: Implement passthrough and chunk-gated SSE inspection redesign\n\n- Source PRD: `CPRD-001`\n- Requirement Refs: `§Accepted Scope Change`, `§Follow-On Work`\n- Depends On: `TASK-006`\n- Priority: `10`\n- Suggested Owner Type: `backend`\n- Owned Files:\n  - `projects/f5-ai-guardrails-irules/app/irules/guardrails_stream_irule.tcl`\n  - `projects/f5-ai-guardrails-irules/app/validation/end_to_end_matrix.md`\n- Interface Ownership:\n  - `Owns deferred passthrough and chunk-gated SSE behavior and any transport-specific redesign needed to implement it safely.`\n- Definition of Done:\n  - `Passthrough and chunk-gated SSE inspection are implemented without reintroducing the known TMOS crash patterns.`\n  - `Live validation proves pass/block behavior for the deferred stream modes on BIG-IP.`\n\nCurrent task status JSON:\n{\n  \"task_id\": \"TASK-010\",\n  \"title\": \"Implement passthrough and chunk-gated SSE inspection redesign\",\n  \"source_prd_id\": \"CPRD-001\",\n  \"requirement_refs\": [\n    \"§Accepted Scope Change\",\n    \"§Follow-On Work\"\n  ],\n  \"dependencies\": [\n    \"TASK-006\"\n  ],\n  \"status\": \"in_progress\",\n  \"priority\": 10,\n  \"agent_id\": \"AGENT-AUTO-TASK-010-B\",\n  \"assignment_id\": \"ASN-010\",\n  \"session_id\": \"SESSION-2026-03-24-010\",\n  \"created_at\": \"2026-03-24T07:22:00Z\",\n  \"updated_at\": \"2026-03-24T07:35:23.512Z\",\n  \"progress_notes\": [\n    \"Task created from CPRD-001 to carry deferred passthrough and chunk-gated SSE work.\",\n    \"Task is ready after dependencies completed.\",\n    \"Assigned to AGENT-AUTO-TASK-010 through ASN-009.\",\n    \"Work started in session SESSION-2026-03-24-009.\",\n    \"Read the packet, PRD, manifest, task status, assignment, and current stream iRule before editing.\",\n    \"Patched app/irules/guardrails_stream_irule.tcl to branch on responseStreamBufferingMode and responseStreamChunkGatingEnabled instead of hard-failing passthrough.\",\n    \"Created app/validation/end_to_end_matrix.md with buffer, passthrough, and chunk-gated cases plus the no-promote guardrail for /Common/TestVs.\",\n    \"Task handed off to AGENT-AUTO-TASK-010-B through ASN-010.\",\n    \"Implemented a conservative transport-aware redesign in app/irules/guardrails_stream_irule.tcl that recognizes passthrough and chunk-gated SSE modes, keeps the JSON handle safety pattern intact, and preserves buffered handling. Added app/validation/end_to_end_matrix.md to document disposable-path validation before any /Common/TestVs promotion.\"\n  ],\n  \"artifacts_changed\": [\n    \"projects/f5-ai-guardrails-irules/tasks/task-status/TASK-010.json\",\n    \"projects/f5-ai-guardrails-irules/tasks/manifests/TM-002-sse-buffer-mode-rebaseline.md\",\n    \"projects/f5-ai-guardrails-irules/prds/changes/CPRD-001-sse-buffer-mode-rebaseline.md\",\n    \"projects/f5-ai-guardrails-irules/app/irules/guardrails_stream_irule.tcl\",\n    \"projects/f5-ai-guardrails-irules/app/validation/end_to_end_matrix.md\"\n  ],\n  \"blocked_by\": [],\n  \"next_steps\": [\n    \"Design and validate a safe transport-specific path for passthrough and chunk-gated SSE inspection.\",\n    \"Avoid the known TMOS crash patterns around the prior SSE collect path and proc-returned JSON element handles.\",\n    \"Run disposable-path live validation on BIG-IP for passthrough and chunk-gated SSE modes.\",\n    \"If the transport branch stays stable, promote the validated configuration to /Common/TestVs and capture /var/log/ltm evidence.\",\n    \"Rerun orchestrator review after live validation is recorded.\"\n  ],\n  \"handoff_summary\": \"Hand off for live validation on a disposable virtual server, then promote to /Common/TestVs only after the stream path is verified.\",\n  \"done_criteria\": [\n    \"Passthrough and chunk-gated SSE inspection are implemented without reintroducing the known crash patterns.\",\n    \"Live validation proves pass/block behavior for the deferred stream modes on BIG-IP.\"\n  ],\n  \"worker_requirements\": {\n    \"required_skills\": [\n      \"f5-bigip-icontrol-rest\",\n      \"f5-bigip-irules\"\n    ],\n    \"requires_live_validation\": true,\n    \"validation_instructions\": [\n      \"Deploy the redesigned stream iRule to BIG-IP and validate passthrough and chunk-gated SSE modes on a disposable path before promoting it to /Common/TestVs.\"\n    ],\n    \"target_identifiers\": [\n      \"/Common/TestVs\",\n      \"stream inspection passthrough redesign\"\n    ]\n  }\n}\n\nRequired skills:\n[\n  \"f5-bigip-icontrol-rest\",\n  \"f5-bigip-irules\"\n]\n\nRequires live validation:\ntrue\n\nValidation instructions:\n[\n  \"Deploy the redesigned stream iRule to BIG-IP and validate passthrough and chunk-gated SSE modes on a disposable path before promoting it to /Common/TestVs.\"\n]\n\nTarget identifiers:\n[\n  \"/Common/TestVs\",\n  \"stream inspection passthrough redesign\"\n]\n\nWrite the worker result JSON to:\n/home/ubuntu/prd_workflow/projects/f5-ai-guardrails-irules/agents/sessions/worker-results/TASK-010-ASN-010-result.json\n\nReturn JSON with:\n- outcome: completed | progress | blocked | failed | handoff_needed\n- summary\n- progress_notes\n- artifacts_changed\n- next_steps\n- blocked_by\n- handoff_recommendation\n- confidence: high | medium | low\n- validation_evidence: array of { kind, target, status, check, evidence, artifact_paths }\n- optional final_status: done | review\n"
+}

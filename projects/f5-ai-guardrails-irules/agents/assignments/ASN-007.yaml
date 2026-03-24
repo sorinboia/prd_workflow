@@ -1,0 +1,23 @@
+assignment_id: ASN-007
+task_id: TASK-006
+agent_id: AGENT-AUTO-TASK-006
+agent_role: worker
+status: completed
+started_at: '2026-03-19T09:24:24.100Z'
+updated_at: '2026-03-24T07:22:00Z'
+session_id: SESSION-2026-03-19-007
+source_prd_id: PRD-BASE-001
+requires_handoff: false
+handoff_to: ''
+handoff_summary: >-
+  TASK-006 completed under accepted change PRD CPRD-001. Live validation on BIG-IP confirmed that the dangling
+  JSON-handle bug was a real crash source, and that a revised buffered SSE design using a single response
+  `HTTP::collect` is stable on this appliance. `/Common/guardrails_stream_irule` now buffers SSE responses, assembles
+  stream text, slices chunks in memory, scans via sideband, and returns the blocking response for flagged streams;
+  `/Common/TestVs` passes a clean stream fixture and blocks a flagged stream fixture without a new `tmm` core.
+  Deferred passthrough and chunk-gated SSE modes moved to TASK-010.
+constraints:
+  - This assignment is orchestrator-managed.
+  - Return structured worker results and do not mutate workflow state directly.
+  - Respect owned files and interface contracts from the manifest.
+artifacts_expected: []
